@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13-р бүлгийн дасгал – Шугаман бус динамик ба хаос</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ans-2.html" rel="next">
+<link href="./13-6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Олдсонгүй",
+    "search-matching-documents-text": "хуудас олдлоо",
+    "search-copy-link-title": "Хайлтын холбоосыг хуулах",
+    "search-hide-matches-text": "Нэмэлт илэрцийг нуух",
+    "search-more-match-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-more-matches-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-clear-button-title": "Арилгах",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Болих",
+    "search-submit-button-title": "Хайх",
+    "search-label": "Хайх"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Үндсэн агуулга руу очих</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Хэрэгслийн мөр">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Гарчгийг нээх, хаах" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Байрлал"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-0.html">13. Курамотогийн загвар</a></li><li class="breadcrumb-item"><a href="./13-ex.html">13-р бүлгийн дасгал</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Хайх" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Номын гарчиг">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Шугаман бус динамик ба хаос</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Харанхуй горим" aria-label="Харанхуй горим"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Хайх"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Тойм</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.0 Хаос, фрактал, динамик</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Динамикийн товч түүх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Шугаман бус байхын ач холбогдол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Ертөнцийг динамикийн өнцгөөс харах нь</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Шулуун дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Геометрээр сэтгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Үл хөдлөх цэг ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Популяцын өсөлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Шугаман тогтворжилтын шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Хэлбэлзэл боломжгүй болох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.7 Потенциал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.8 Тэгшитгэлийг компьютероор бодох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Бифуркац</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Эмээл–зангилааны бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Транскритик бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Лазерын босго</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Эргэлдэх цагираг дээрх хэт замхралтай сувс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Төгс бус бифуркац ба катастроф</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Шавжийн олшрол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Тойрог дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Жишээ ба тодорхойлолт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Жигд осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Жигд бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 Хэт замхралтай дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 Галт цох</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Хэт дамжуулагч Жозефсоны контакт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Тодорхойлолт ба жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Шугаман системийн ангилал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Хайр дурлалын харилцаа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Фазын хавтгай</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Оршин байх, цор ганц байх чанар ба топологийн үр дагавар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Үл хөдлөх цэг ба шугаманчлал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Туулай ба хонь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Консерватив систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.6 Эргэх чанартай систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.7 Дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.8 Индексийн онол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Хязгаарын цикл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Битүү орбитыг үгүйсгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Пуанкаре–Бендиксоны теорем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Льенарын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Релаксацын хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Сул шугаман бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Бифуркацыг дахин авч үзэх нь</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Эмээл–зангилааны, транскритик, сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Хопфын бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Хэлбэлздэг химийн урвалууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Циклийн глобал бифуркацууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Хөтлөгчтэй дүүжин ба Жозефсоны контакт дахь гистерезис</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Холбоост осцилляторууд ба квази үелэх чанар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.7 Пуанкарегийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Лоренцийн тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Хаост усан хүрд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Лоренцийн тэгшитгэлийн энгийн шинжүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Гайхалтай аттрактор дээрх хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Лоренцийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Параметрийн огторгуйг судлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хаосыг ашиглан нууц мессеж илгээх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Нэг хэмжээст буулгалт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Үл хөдлөх цэг ба аалзны тор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Логистик буулгалт: тоон туршилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Логистик буулгалт: шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Үелэх цонхнууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Ляпуновын илтгэгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.6 Универсал чанар ба туршилтууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.7 Ренормчлол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">11. Фрактал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.1 Тоологдох ба тоологдохгүй олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.2 Канторын олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3 Өөртэйгөө төстэй фракталын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.4 Хайрцган хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5 Цэгэн ба корреляцын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">12. Гайхалтай аттрактор</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.1 Хамгийн энгийн жишээнүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.2 Эноны буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.3 Рёсслерийн систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.4 Химийн хаос ба аттракторыг сэргээн байгуулах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.5 Хөтлөгчтэй хоёр нүхтэй осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">13. Курамотогийн загвар</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.1 Удирдах тэгшитгэлүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.2 Дүрслэл ба эрэмбийн параметр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.3 Дундаж талбайн холбоос ба эргэлдэх тооллын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.4 Тогтворжсон төлөв</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.5 Өөртэйгөө нийцтэй байх нөхцөл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.6 Үлдсэн асуултууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-ex.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">13-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Дасгалын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#s13-ex-1" id="toc-s13-ex-1" class="nav-link active" data-scroll-target="#s13-ex-1">13.1 Удирдах тэгшитгэлүүд</a></li>
+  <li><a href="#s13-ex-2" id="toc-s13-ex-2" class="nav-link" data-scroll-target="#s13-ex-2">13.2 Дүрслэл ба эрэмбийн параметр</a></li>
+  <li><a href="#s13-ex-3" id="toc-s13-ex-3" class="nav-link" data-scroll-target="#s13-ex-3">13.3 Дундаж талбайн холбоос ба эргэлдэх тооллын систем</a></li>
+  <li><a href="#s13-ex-4" id="toc-s13-ex-4" class="nav-link" data-scroll-target="#s13-ex-4">13.4 Тогтворжсон төлөв</a></li>
+  <li><a href="#s13-ex-5" id="toc-s13-ex-5" class="nav-link" data-scroll-target="#s13-ex-5">13.5 Өөртэйгөө нийцтэй байх нөхцөл</a></li>
+  <li><a href="#s13-ex-6" id="toc-s13-ex-6" class="nav-link" data-scroll-target="#s13-ex-6">13.6 Үлдсэн асуултууд</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Байрлал"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-0.html">13. Курамотогийн загвар</a></li><li class="breadcrumb-item"><a href="./13-ex.html">13-р бүлгийн дасгал</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s13-ex" class="quarto-section-identifier">13-р бүлгийн дасгал</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="s13-ex-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-1">13.1 Удирдах тэгшитгэлүүд</h2>
+<p><span id="p13-1-1"><strong>13.1.1.</strong></span> (Фазын огторгуй) Курамотогийн загварын фазын огторгуй юу вэ? <span class="math inline">\(\Theta_1, \ldots, \Theta_N\)</span>-ийг бодит тоо эсвэл нэгж тойргийн цэг гэж үзэж байгаагаа тодорхой хэл. <a href="./ans-13.html#h13-1-1" class="ans-btn">Хариу</a></p>
+<p><span id="p13-1-2"><strong>13.1.2.</strong></span> (Дундаж фаз) <a href="./13-1.html#e13-1-1">(13.1.1)</a> Курамотогийн загварыг авч үзье. Осцилляторууд ижил фазаас эхэлсэн гэж үз: бүх <span class="math inline">\(i\)</span>-д <span class="math inline">\(\Theta_i(0) = 0\)</span>.</p>
+<p>(a) Дундаж фазын</p>
+<p><span class="math display">\[
+\langle\Theta\rangle = \frac1N\sum_{j=1}^N\Theta_j
+\]</span></p>
+<p>хугацааны өөрчлөлтийн дифференциал тэгшитгэлийг ол.</p>
+<p>(b) (a)-д олсон тэгшитгэлийг анхны нөхцөлтэй нь бод. <a href="./ans-13.html#h13-1-2" class="ans-btn">Хариу</a></p>
+<p><span id="p13-1-3"><strong>13.1.3.</strong></span> (Гинж) <a href="./13-1.html#f13-1-3">Зураг 13.1.3</a>-т үзүүлсэн Курамотогийн дөрвөн осцилляторын гинжийн удирдах тэгшитгэлүүдийг бич.</p>
+<p><span id="p13-1-4"><strong>13.1.4.</strong></span> (Цагираг) <a href="./13-1.html#f13-1-3">Зураг 13.1.3</a>-т үзүүлсэн Курамотогийн таван осцилляторын цагирагийн удирдах тэгшитгэлүүдийг бич.</p>
+<p><span id="p13-1-5"><strong>13.1.5.</strong></span> (Одон сүлжээ) <em>Одон</em> топологиор холбогдсон Курамотогийн осцилляторуудын сүлжээг авч үзье: төвийн <span class="math inline">\(\Theta_0\)</span> осцилляторыг захын <span class="math inline">\(N\)</span> осциллятор <span class="math inline">\(\Theta_1, \ldots, \Theta_N\)</span> тойрно. Захын осциллятор бүр төвтэй «хигээсээр» холбогдоно. Тэгэхээр бүтэн зураг нь од тэмдэг (*) шиг харагдана. Хигээс бүрийн дагуу холбоосын хүч <span class="math inline">\(K &gt; 0\)</span> ижил гэж үз.</p>
+<p>(a) Сүлжээний бүтцийг зур.</p>
+<p>(b) Удирдах тэгшитгэлүүдийг бич.</p>
+<p>(c) Бүх захын осциллятор ижил <span class="math inline">\(\Omega\)</span> давтамжтай, төвийн осциллятор <span class="math inline">\(\nu\)</span> давтамжтай тусгай тохиолдолд динамикийг шинжил. Систем урт хугацаанд ямар байх вэ, хариу нь <span class="math inline">\(N\)</span>, <span class="math inline">\(K\)</span>, <span class="math inline">\(\Omega\)</span>, <span class="math inline">\(\nu\)</span>-ээс хэрхэн хамаарах вэ? Жишээ нь, <span class="math inline">\(K\)</span> хангалттай их бол захын осцилляторууд үргэлж хоорондоо синхрончлогдох уу?</p>
+<p>(d) Анхны Курамотогийн загварын санаагаар одооноос <span class="math inline">\(\Omega_1, \ldots, \Omega_N\)</span> давтамжуудыг хонх хэлбэртэй <span class="math inline">\(G(\Omega)\)</span> нягтаас хамааралгүй санамсаргүй сонгосон гэж үз. <span class="math inline">\(N\)</span>, <span class="math inline">\(K\)</span>, <span class="math inline">\(G(\Omega)\)</span>, анхны нөхцлүүдийн янз бүрийн сонголтод юу болдгийг мэдрэхийн тулд системийг симуляцла.</p>
+<p><span id="p13-1-6"><strong>13.1.6.</strong></span> (Бага <span class="math inline">\(N\)</span>) <span class="math inline">\(N\)</span> бага үед Курамотогийн загварыг <a href="./4-3.html">4.3</a>, <a href="./8-6.html">8.6-р хэсэгт</a> боловсруулсан аргуудаар шинжилж болно.</p>
+<p>(a) <a href="./13-1.html#e13-1-1">(13.1.1)</a> тэгшитгэлийг <span class="math inline">\(N = 2\)</span> осцилляторын тохиолдолд шинжил. Өгөгдсөн <span class="math inline">\(\Omega_1 &gt; 0\)</span>, <span class="math inline">\(\Omega_2 &gt; 0\)</span> утгуудад <span class="math inline">\(K\)</span>-г өөрчлөхөд ямар бифуркац гарах вэ? <span class="math inline">\(\Omega_1\)</span>, <span class="math inline">\(\Omega_2\)</span>, <span class="math inline">\(K\)</span> параметрийн чанарын хувьд ялгаатай бүх мужид системийн урт хугацааны төрхийг тодорхойл.</p>
+<p>(b) <span class="math inline">\(N = 3\)</span> осцилляторын тохиолдлыг шинжил. Хаос хэзээ нэгэн цагт гарч чадах уу?</p>
+<p>(c) <span class="math inline">\(N = 3\)</span>, <span class="math inline">\(N = 4\)</span>-ийн динамик баялаг. Maistrenko et al.&nbsp;(2005) өгүүллийг уншиж, гол үр дүнгийн нь тухай товч тайлан бич. Тухайлбал, тэд «Черригийн урсгал» (Cherry flow) гэж юуг хэлж байгааг тайлбарла.</p>
+<p><span id="p13-1-7"><strong>13.1.7.</strong></span> (Курамотогийн загварыг ван дер Полоос гаргах нь) Курамотогийн загвар заримдаа бусад динамик системийн хөндөлтийн хязгаар болж гардаг. Жишээ нь, ван дер Полийн осцилляторуудын дараах системийг авч үзье:</p>
+<p><span class="math display">\[
+\ddot x_i + \epsilon(x_i^2 - 1)\dot x_i + (1 + \epsilon\omega_i)x_i = \epsilon\frac\kappa N\sum_{j=1}^N\dot x_j, \qquad i = 1, \ldots, N.
+\]</span></p>
+<p>Тэгдүгээр эрэмбэд (<span class="math inline">\(\epsilon = 0\)</span>) энэ нь холбоогүй, замхралгүй, ижил шугаман осцилляторуудын цуглуулга. <span class="math inline">\(0 &lt; \epsilon \ll 1\)</span>-д <a href="./7-6.html">7.6-р хэсэгт</a> судалсан төрлийн сул шугаман бус осцилляторуудын систем байна.</p>
+<p>Систем нөлөө нь <span class="math inline">\(T = \epsilon t\)</span> удаан хугацааны масштабт хуримтлагддаг гурван бага хөндөлт агуулна. Нэгдүгээрт, <span class="math inline">\(\epsilon(x_i^2 - 1)\dot x_i\)</span> ван дер Полийн гишүүний ачаар осцилляторууд <span class="math inline">\(2 + O(\epsilon)\)</span> радиустай тойрог хязгаарын цикл рүү сул татагдана. (Энэ үр дүн танил бус бол <a href="./7-6.html#ex7-6-2">Жишээ 7.6.2</a>, <a href="./7-6.html#ex7-6-3">Жишээ 7.6.3</a>-ыг үз.) Хоёрдугаарт, осцилляторууд <span class="math inline">\(\epsilon\omega_i\)</span> гишүүнээр дамжин ижил байхаас бага зэрэг зөрнө. Гуравдугаарт, систем баруун талын <span class="math inline">\(\epsilon\kappa\)</span> гишүүнээр дамжин бүгд бүгдтэй хэлбэрээр сул холбогдсон.</p>
+<p>Энэ дасгалын зорилго нь холбоос, давтамжийн зөрүү хязгаарын цикл рүү татах хүчтэй харьцуулахад хангалттай сул бол системийн урт хугацааны төрх Курамотогийн загвараар удирдагддагийг харуулах явдал.</p>
+<p>(a) <a href="./7-6.html">7.6-р хэсгийн</a> арга, тэмдэглэгээг ашиглан <span class="math inline">\(x_i(t)\)</span>-г <span class="math inline">\(\tau = t\)</span> хурдан, <span class="math inline">\(T = \epsilon t\)</span> удаан гэсэн хоёр хугацааны масштабын функцээр ойролцоолж, <span class="math inline">\(x_i(\tau, T) \sim r_i(T)\cos(\tau + \phi_i(T))\)</span>, <span class="math inline">\(\dot x_i(\tau, T) \sim -r_i(T)\sin(\tau + \phi_i(T))\)</span> гэж бич. Холбоост системийн дундажилсан тэгшитгэлүүд нь</p>
+<p><span class="math display">\[
+\begin{aligned}
+r_i' &amp;= \frac{r_i}2 - \frac18r_i^3 + \frac\kappa{2N}\sum_{j=1}^Nr_j\cos(\phi_j - \phi_i) \\
+r_i\phi_i' &amp;= \frac{\omega_ir_i}2 + \frac\kappa{2N}\sum_{j=1}^Nr_j\sin(\phi_j - \phi_i)
+\end{aligned}
+\]</span></p>
+<p>болохыг харуул, энд зураас нь <span class="math inline">\(T\)</span> удаан хугацаагаар дифференциалчлахыг тэмдэглэнэ.</p>
+<p>(b) <span class="math inline">\(0 &lt; \kappa \ll 1\)</span> бол <span class="math inline">\(T \to \infty\)</span> үед <span class="math inline">\(r_i \to 2\)</span> далайцтай болохыг харуул. Тэгвэл урт хугацааны динамик яагаад Курамотогийн загвараар удирдагддагийг тайлбарла. Энэ дүгнэлт хүчинтэй байхад яагаад бас <span class="math inline">\(0 &lt; \omega_i \ll 1\)</span> хэрэгтэй вэ?</p>
+<p>(c) <span class="math inline">\(0 &lt; \kappa \ll 1\)</span>, <span class="math inline">\(0 &lt; \omega_i \ll 1\)</span> нөхцлүүд яагаад «холбоос, давтамжийн зөрүү хязгаарын цикл рүү татах хүчтэй харьцуулахад хангалттай сул» гэсэн өгүүлбэртэй эквивалент болохыг тайлбарла.</p>
+</section>
+<section id="s13-ex-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-2">13.2 Дүрслэл ба эрэмбийн параметр</h2>
+<p><span id="p13-2-1"><strong>13.2.1.</strong></span> (Холбоогүй хоёр осциллятор) Фаз нь</p>
+<p><span class="math display">\[
+\dot\Theta_1 = \mu - \omega, \qquad \dot\Theta_2 = \mu + \omega
+\]</span></p>
+<p>дагуу өөрчлөгдөх хамааралгүй хоёр жигд осцилляторыг авч үзье, энд <span class="math inline">\(0 &lt; \omega &lt; \mu\)</span>. Тэд хамтдаа <span class="math inline">\(\Theta_1(0) = \Theta_2(0) = 0\)</span>-ээс эхэлсэн гэж үз.</p>
+<p>(a) Энэ хоёр осциллятортой системийн комплекс эрэмбийн параметрийн хэмжээ <span class="math inline">\(r(t)\)</span>-г ол.</p>
+<p>(b) Комплекс эрэмбийн параметрийн фаз <span class="math inline">\(\Psi(t)\)</span>-г ол.</p>
+<p><span id="p13-2-2"><strong>13.2.2.</strong></span> (<span class="math inline">\(r = 0\)</span>-ийг дүрслэх нь) Курамотогийн <span class="math inline">\(N\)</span> осцилляторын системд <span class="math inline">\(r = 0\)</span> бол энэ нь <span class="math inline">\(e^{i\Theta_1}, e^{i\Theta_2}, \ldots, e^{i\Theta_N}\)</span> цэгүүд нэгж тойрог дээр хаана байх ёстойг юу гэж хэлэх вэ?</p>
+<p>(a) Хоёр осциллятороос эхэл. Эрэмбийн параметр нь <span class="math inline">\(r = 0\)</span> бол <span class="math inline">\(e^{i\Theta_1}\)</span>, <span class="math inline">\(e^{i\Theta_2}\)</span> тойрог дээр хэрхэн байрлах ёстойг тодорхойл.</p>
+<p>(b) Одоо гурван осциллятор. Тэд нэгж тойрог дээр хаана байх ёстой вэ?</p>
+<p>(c) Дөрвөн осциллятор <span class="math inline">\(r = 0\)</span>-тэй бөгөөд нэгж тойрог дээрх дөрвөн цэгийг нь шулуунаар холбовол ямар дөрвөн өнцөгт гарах ёстой вэ? <a href="./ans-13.html#h13-2-2" class="ans-btn">Хариу</a></p>
+<p><span id="p13-2-3"><strong>13.2.3.</strong></span> (Гауссын тархалтад <span class="math inline">\(K_c\)</span>-г үнэлэх нь) <span class="math inline">\(\mu = 5\)</span> дундаж, <span class="math inline">\(\sigma = 1\)</span> стандарт хазайлттай давтамжийн Гауссын тархалт гэж үзээд, <span class="math inline">\(K\)</span> холбоосын хүчний янз бүрийн утгад <a href="./13-1.html#e13-1-1">(13.1.1)</a> Курамотогийн загварыг тоогоор интегралчил. <span class="math inline">\(r(t)\)</span>-ийн цэвэрхэн график гарахаар хангалттай их, гэхдээ симуляц хэт удаан ажиллахааргүй <span class="math inline">\(N\)</span> сонго.</p>
+<p>(a) <span class="math inline">\(K\)</span>-гийн хэд хэдэн утгад <span class="math inline">\(r_\infty(K)\)</span>-г үнэл.</p>
+<p>(b) Үр дүн тань <a href="./13-2.html#ex13-2-5">Жишээ 13.2.5</a>, <a href="./13-2.html#ex13-2-6">Жишээ 13.2.6</a>-тай нийцэж байна уу?</p>
+<p>(c) <span class="math inline">\(K_c\)</span>-г үнэл.</p>
+<p><span id="p13-2-4"><strong>13.2.4.</strong></span> (<span class="math inline">\(r_\infty\)</span> орчмын төгсгөлөг <span class="math inline">\(N\)</span>-ийн хэлбэлзэл) <span class="math inline">\(N\)</span> системийн хэмжээний янз бүрийн утгад <a href="./13-1.html#e13-1-1">(13.1.1)</a> Курамотогийн загварыг тоогоор интегралчил. <span class="math inline">\(N\)</span>-ийг өөрчлөхдөө бусад параметрийг тогтмол барь. <a href="./13-2.html#ex13-2-6">Жишээ 13.2.6</a>-ын үр дүнтэй харьцуулах боломжтой байлгахын тулд <span class="math inline">\(K = 2.5\)</span> холбоосын хүч, <span class="math inline">\(\sigma = 1\)</span> стандарт хазайлт, <span class="math inline">\(\mu = 5\)</span> дундажтай хувийн давтамжийн Гауссын тархалт ашигла. (Үнэндээ <span class="math inline">\(\mu = 0\)</span> гэж авч болно; энэ нь амархан бөгөөд <a href="./13-3.html">13.3-р хэсэгт</a> тайлбарласан шалтгаанаар аль ч тохиолдолд ижил <span class="math inline">\(r(t)\)</span> гарах ёстой. Эргэлзэж байвал тоогоор шалга.) Дуртай анхны нөхцлөө ашиглаж, шилжилтийн үе замхарч, <span class="math inline">\(r(t)\)</span> нь <span class="math inline">\(K\)</span>-гийн энэ утгад <span class="math inline">\(r_\infty\)</span> тогтмол утгынхаа ойролцоо ханах хүртэл симуляцыг хангалттай удаан ажиллуул.</p>
+<p>(a) <span class="math inline">\(r_\infty\)</span>-г үнэл. Ямар статистик процедур ашиглаж байгаагаа тайлбарлаж, яагаад тохиромжтойг үндэсл.</p>
+<p>(b) <span class="math inline">\(r(t)\)</span>-ийн <span class="math inline">\(r_\infty\)</span> орчмын хэлбэлзлийн ердийн хэмжээг тоогоор илэрхийл. «Ердийн» хэмжээг яг юу гэж тодорхойлж байна вэ?</p>
+<p>(c) Хэлбэлзлийн ердийн хэмжээг <span class="math inline">\(N\)</span>-ээс хамааруулан дүрсэл. Лог-лог график ашиглах нь тусалж магадгүй; яагаад гэдгийг тайлбарла.</p>
+<p>(d) Үр дүн тань <span class="math inline">\(N \to \infty\)</span> үед хэлбэлзэл тэг рүү замхардаг гэж сэжүүлж байна уу? <span class="math inline">\(1/\sqrt N\)</span> шиг замхрах уу, эсвэл <span class="math inline">\(N\)</span>-ээс өөрөөр хамаарах уу?</p>
+<p><span id="p13-2-5"><strong>13.2.5.</strong></span> (Тойрог дээрх <span class="math inline">\(N\)</span> санамсаргүй цэгийн <span class="math inline">\(r^2\)</span>-ийн хүлээгдэх утга) <span class="math inline">\(K &lt; K_c\)</span> үеийн (систем фазын шилжилтээс доош, когерент бус байна гэж таамаглагдах) Курамотогийн загварын симуляцуудад <span class="math inline">\(r(t)\)</span> эрэмбийн параметр <span class="math inline">\(r \approx 1/\sqrt N\)</span> ердийн хэмжээтэй төгсгөлөг <span class="math inline">\(N\)</span>-ийн хэлбэлзэл үзүүлдэг. Энэ дасгал хэлбэлзэл <span class="math inline">\(N\)</span>-ээс ингэж хамаарах нь яагаад ядаж үнэмшилтэйг харуулах магадлалын тооцоогоор чиглүүлнэ.</p>
+<p>(a) Дараахыг харуул:</p>
+<p><span class="math display">\[
+(e^{i\Theta_1} + e^{i\Theta_2})(e^{-i\Theta_1} + e^{-i\Theta_2}) = 2 + 2\cos(\Theta_1 - \Theta_2).
+\]</span></p>
+<p>(b) (a)-гийн томьёог <span class="math inline">\(N\)</span> осцилляторт ерөнхийл.</p>
+<p>(c) (b)-д гаргасан ерөнхий томьёогоо ашиглан</p>
+<p><span class="math display">\[
+r^2 = \frac1N + \frac2{N^2}\sum_{j=1}^N\sum_{k&gt;j}^N\cos(\Theta_j - \Theta_k)
+\]</span></p>
+<p>болохыг харуул.</p>
+<p>(d) <span class="math inline">\(\Theta_1, \ldots, \Theta_N\)</span> фазуудыг тус бүр <span class="math inline">\([0, 2\pi]\)</span> завсарт жигд тархсан хамааралгүй санамсаргүй хувьсагчид гэж үз. <span class="math inline">\(re^{i\Psi}\)</span>-ийн хүлээгдэх утга 0, <span class="math inline">\(r^2\)</span>-ийн хүлээгдэх утга <span class="math inline">\(1/N\)</span> болохыг харуул.</p>
+<p>(e) (d)-ийн үр дүн <span class="math inline">\(r(t)\)</span>-ийн хэлбэлзлийн <span class="math inline">\(N\)</span>-ээс хамаарах хамаарлын тухай юу сэжүүлэх вэ? Магадлалын үр дүнгээ динамик симуляцтай харьцуулахдаа ямар таамаглал хийж байна вэ? Харьцуулалт <span class="math inline">\(K = 0\)</span>-д чанд үндэслэлтэй юу? <span class="math inline">\(0 &lt; K &lt; K_c\)</span>-д ямар байдалтай вэ?</p>
+</section>
+<section id="s13-ex-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-3">13.3 Дундаж талбайн холбоос ба эргэлдэх тооллын систем</h2>
+<p><span id="p13-3-1"><strong>13.3.1.</strong></span> (Холбоосын гишүүнийг тригонометрээр дахин бичих нь) Эх бичвэрт бид комплекс тоо ашиглан</p>
+<p><span class="math display">\[
+\frac1N\sum_{j=1}^N\sin(\Theta_j - \Theta_i) = r\sin(\Psi - \Theta_i)
+\]</span></p>
+<p>адилтгалыг гаргасан. <span class="math inline">\(\sin(\Theta_j - \Theta_i)\)</span>-ийн тригонометрийн адилтгал ашиглан өөрөөр гарга.</p>
+<p><span class="math display">\[
+re^{i\Psi} = \frac1N\sum_{j=1}^Ne^{i\Theta_j}
+\]</span></p>
+<p>-ийн бодит, хуурмаг хэсгийг ч уншиж авах хэрэгтэй болно.</p>
+<p><span id="p13-3-2"><strong>13.3.2.</strong></span> (Эргэлтийн тэгш хэм) <span class="math inline">\(\{\Theta_1(t), \ldots, \Theta_N(t)\}\)</span> нь <a href="./13-1.html#e13-1-1">(13.1.1)</a> Курамотогийн загварын шийд бол дурын тогтмол <span class="math inline">\(\Phi\)</span>-д <span class="math inline">\(\{\Theta_1(t) + \Phi, \ldots, \Theta_N(t) + \Phi\}\)</span> мөн шийд болохыг харуул.</p>
+<p><span id="p13-3-3"><strong>13.3.3.</strong></span> (Нэгэн төрлийн Курамотогийн загвар) Бүх осциллятор ижил <span class="math inline">\(\Omega_i = \Omega\)</span> хувийн давтамжтай бол <a href="./13-1.html#e13-1-1">(13.1.1)</a> Курамотогийн загварыг <strong><em>нэгэн төрлийн</em></strong> гэнэ. Тэгвэл удирдах тэгшитгэлүүд</p>
+<p><span class="math display">\[
+\dot\Theta_i = \Omega + \frac KN\sum_{j=1}^N\sin(\Theta_j - \Theta_i), \qquad i = 1, \ldots, N
+\]</span></p>
+<p>болно.</p>
+<p>(a) Хугацааны масштабыг өөрчилж, эргэлдэх тооллын систем сонгосноор нэгэн төрлийн Курамотогийн загварыг</p>
+<p><span class="math display">\[
+\dot\theta_i = \frac1N\sum_{j=1}^N\sin(\theta_j - \theta_i)
+\]</span></p>
+<p>гэж бичиж болохыг харуул, энд дээрх цэг одоо масштабласан хугацаагаар дифференциалчлахыг тэмдэглэнэ. Иймд нэгэн төрлийн Курамотогийн загвартай ажиллахдаа ерөнхий чанарыг алдалгүйгээр <span class="math inline">\(\Omega = 0\)</span>, <span class="math inline">\(K = 1\)</span> гэж авч болно. (Мэдээж тэгвэл динамикийг эргэлдэх тооллын системд харж байгаагаа санах хэрэгтэй.)</p>
+<p>(b) <span class="math inline">\(\theta_i^* = 0\)</span> үл хөдлөх цэгийн шугаман тогтворжилтыг шинжил.</p>
+<p>(c) Эргэлдэх тооллын систем дэх бусад үл хөдлөх цэгийг олж, тогтворжилтыг нь хэлэлц.</p>
+</section>
+<section id="s13-ex-4" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-4">13.4 Тогтворжсон төлөв</h2>
+<p><span id="p13-4-1"><strong>13.4.1.</strong></span> (Цагираг дээрх мушгирсан төлөвүүд) <span class="math inline">\(\Theta_i\)</span> фаз, ижил <span class="math inline">\(\Omega_i = \Omega\)</span> хувийн давтамж, <span class="math inline">\(K &gt; 0\)</span> хүчтэй хамгийн ойрын хөршийн холбоостой Курамотогийн <span class="math inline">\(N\)</span> осцилляторын <em>цагирагийг</em> авч үзье.</p>
+<p>(a) <span class="math inline">\(\Theta_i\)</span>-ийн удирдах тэгшитгэлүүдийг бич.</p>
+<p>(b) Тэгшитгэлүүд</p>
+<p><span class="math display">\[
+\Theta_i(t) = \Omega t + 2\pi iq/N, \qquad i = 1, \ldots, N
+\]</span></p>
+<p>хэлбэрийн яг шийдүүдтэй болохыг харуул, энд <span class="math inline">\(q\)</span> дурын бүхэл тоо.</p>
+<p>(c) <span class="math inline">\(q\)</span>-г яагаад ийм шийдийн «мушгиа» (twist) гэж нэрлэдгийг тайлбарла.</p>
+<p>(d) <span class="math inline">\(q\)</span> яагаад бүхэл тоо байх хэрэгтэй вэ?</p>
+<p>(e) <span class="math inline">\(N\)</span>-ийн дунд зэргийн утгад, жишээ нь <span class="math inline">\(N = 20\)</span> эсвэл <span class="math inline">\(N = 50\)</span>-д осцилляторын цагирагийг симуляцла. Олон өөр санамсаргүй анхны нөхцлийг турш. Тоон туршилтдаа ямар аттракторуудыг ажиглаж байна вэ? (Заавар: Динамикийг эргэлдэх тооллын системд харах нь хамгийн амархан байх биз. Үүнтэй эквивалентаар эхнээсээ <span class="math inline">\(\Omega = 0\)</span> гэж ав, энэ нь ерөнхий чанарыг алдагдуулахгүйг өөртөө батал.)</p>
+<p><span id="p13-4-2"><strong>13.4.2.</strong></span> (<span class="math inline">\(N = 4\)</span> цагирагийн гэнэтийн зүйлс) <a href="#p13-4-1">Дасгал 13.4.1</a>-ийн адил Курамотогийн <span class="math inline">\(N\)</span> ижил осцилляторын цагирагийг авч үзье. <span class="math inline">\(N = 4\)</span> тусгай тохиолдол маш онцгой болж таардаг. Яагаад гэдгийг харахын тулд судал. Тухайлбал, эргэлдэх тооллын систем дэх бүх үл хөдлөх цэгийг бод. Тэдэнд юу нь өвөрмөц вэ?</p>
+<p><span id="p13-4-3"><strong>13.4.3.</strong></span> (Осцилляторын гинж) Хэрэглээний математикчид хөхтний гэдэсний мэдрэл булчингийн долгионоос (Ermentrout, Kopell 1984, Winfree 1980) эхлээд ногоон ургамлын навчны амсрын хэлбэлзэл (Rand et al.&nbsp;1982) хүртэлх олон янзын биологийн үзэгдлийг загварчлахад фазын осцилляторын гинжийг ашигласан. Хамгийн алдартай хэрэглээний нэг нь минож хэмээх, мэдрэл судлаачдын ихэд хайрладаг ч бараг өөр хэн ч дургүй, аймшигтай харагдах могой загас шиг амьтантай холбоотой. Миножийн долгиолж сэлэх хэмнэлийг булчингаас ирэх мэдрэхүйн дохионы хамт «төв хэв маягийн үүсгүүр» зохицуулдаг бөгөөд энэ нь биеийн дагуу цахилгаан идэвхжлийн долгион үүсгэдэг мэдрэлийн сүлжээ юм. Энэ төв хэв маягийн үүсгүүрийг осцилляторын гинж гэж үзээд Rand et al.&nbsp;(1988) дараах хялбаршуулсан загварыг авч үзсэн:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\dot\theta_1 &amp;= \omega_1 + a\sin(\theta_2 - \theta_1), \\
+\dot\theta_i &amp;= \omega_i + a\sin(\theta_{i-1} - \theta_i) + a\sin(\theta_{i+1} - \theta_i), \quad i = 2, \ldots, N - 1 \\
+\dot\theta_N &amp;= \omega_N + a\sin(\theta_{N-1} - \theta_N),
+\end{aligned}
+\]</span></p>
+<p>энд <span class="math inline">\(a &gt; 0\)</span> нь гинжийн дагуух хөрш осцилляторуудын хоорондох холбоосын хүч.</p>
+<p>(a) <em>Фазаараа түгжигдсэн</em> төлөвийн</p>
+<p><span class="math display">\[
+\theta_i(t) = \Omega t + \phi_i
+\]</span></p>
+<p>хэлбэрийн гүйгч долгионы шийд хай, энд <span class="math inline">\(\phi_i\)</span> тогтмолууд. Ийм шийд оршдог бол тэд заавал</p>
+<p><span class="math display">\[
+\Omega = \bar\omega = \frac1N\sum_{i=1}^N\omega_i
+\]</span></p>
+<p>байх ёстойг харуул, энд <span class="math inline">\(\bar\omega\)</span> нь осцилляторуудын дундаж хувийн давтамж.</p>
+<p>(b) Фазаараа түгжигдсэн шийдүүд бүх <span class="math inline">\(k = 1, \ldots, N\)</span>-д</p>
+<p><span class="math display">\[
+\left|k\bar\omega - \sum_{i=1}^k\omega_i\right| \le a
+\]</span></p>
+<p>байвал, зөвхөн тэгвэл оршдогийг харуул.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>(c) Одооноос гинжийн дагуу давтамжийн шугаман градиент байна гэж үз: бүх <span class="math inline">\(i\)</span>-д</p>
+<p><span class="math display">\[
+\omega_i - \omega_{i+1} = \Delta.
+\]</span></p>
+<p><span class="math inline">\(N = 6\)</span>-д <span class="math inline">\(|\Delta/a| \le 2/9\)</span> үед, зөвхөн тэр үед фазаараа түгжигдсэн шийдүүд оршдогийг харуул.</p>
+<p>(d) (c) хэсгийн үр дүнг дурын <span class="math inline">\(N\)</span>-д ерөнхийл.</p>
+<p>Миножийн төв хэв маягийн үүсгүүрийн тухай туршилтын үр дүн, сайжруулсан загваруудыг оролцуулан дэлгэрэнгүйг Cohen et al.&nbsp;(1982, 1992), Kopell (1988)-ээс үз. <a href="./ans-13.html#h13-4-3" class="ans-btn">Хариу</a></p>
+<p><span id="p13-4-4"><strong>13.4.4.</strong></span> (Санамсаргүй бэхэлгээтэй холбоост спинүүд) Локал бэхлэх (pinning) талбаруудад байгаа глобал холбоост соронзон спинүүдийн том цуглуулгын төрхийг</p>
+<p><span class="math display">\[
+\dot\theta_i = \sin(\alpha_i - \theta_i) + \frac KN\sum_{j=1}^N\sin(\theta_j - \theta_i), \qquad i = 1, \ldots, N
+\]</span></p>
+<p>динамик системээр загварчилсан. <span class="math inline">\(\theta_1, \ldots, \theta_N\)</span> хувьсагчид спин векторуудын чиглэлийг илэрхийлэх ба нэгж тойргийн цэгүүд болгон хийсвэрлэсэн. Загварыг сонирхолтой болгодог зүйл нь зөрчилдөх хоёр хүчийг сөргүүлдэгт оршино: нэгж хүчтэй бэхлэх хүч <span class="math inline">\(\theta_i\)</span> бүрийг өөрийн дуртай <span class="math inline">\(\alpha_i\)</span> чиглэл рүү заалгах гэж, <span class="math inline">\(K \ge 0\)</span> хүчтэй холбоосын хүч бүх <span class="math inline">\(\theta_i\)</span>-г ижил болгох гэж оролдоно. <span class="math inline">\(\alpha_1, \ldots, \alpha_N\)</span> дуртай өнцгүүд популяц даяар их ялгаатай бол асуудал гарна; тэгвэл бүгдийг баярлуулах боломжгүй. Хүний хэлээр бол энэ нь хамт хооллохыг хүссэн ч хүн бүр өөр хоолонд дуртай тул ресторан сонгож чадахгүй байгаа найзуудын эргэлзээтэй адил.</p>
+<p>(a) <span class="math inline">\(\alpha_i\)</span> дуртай өнцгүүд тойргоор жигд зайтай гэе:</p>
+<p><span class="math display">\[
+\alpha_i = \frac{2\pi i}N, \qquad i = 1, \ldots, N.
+\]</span></p>
+<p><span class="math display">\[
+\theta_i = \alpha_i
+\]</span></p>
+<p>нь динамик системийн үл хөдлөх цэг болохыг харуул. Үүнийг «бэхлэгдсэн төлөв» гэе.</p>
+<p>(b) <span class="math inline">\(N\)</span>-ийн боломжийн том утгад системийг тоогоор интегралчилж, төрхийг нь судал. <span class="math inline">\(K\)</span>-гийн ямар утгуудад бэхлэгдсэн төлөв тогтвортой мэт вэ?</p>
+<p>(c) Хангалттай их <span class="math inline">\(K\)</span>-д бэхлэгдсэн төлөв тогтворжилтоо алдана. Тэгвэл систем урт хугацаанд юу хийх вэ?</p>
+<p>(d) Дараах тэгшитгэл яагаад анхны загварын төгсгөлгүй <span class="math inline">\(N\)</span>-ийн хязгаарыг илэрхийлдгийг тайлбарла:</p>
+<p><span class="math display">\[
+\dot\theta_\alpha = \sin(\alpha - \theta_\alpha) + \frac K{2\pi}\int_0^{2\pi}\sin(\theta_\beta - \theta_\alpha)\,d\beta, \qquad 0 \le \alpha \le 2\pi.
+\]</span></p>
+<p>Үүнийг «тасралтгүй загвар» гэе.</p>
+<p>(e) Одоо бэхлэгдсэн төлөв</p>
+<p><span class="math display">\[
+\theta_\alpha = \alpha, \qquad 0 \le \alpha \le 2\pi
+\]</span></p>
+<p>болно. Энэ нь тасралтгүй загварын үл хөдлөх цэг болохыг харуул.</p>
+<p>(f) Бэхлэгдсэн төлөв шугаман тогтвортой байх <span class="math inline">\(K\)</span>-гийн утгуудыг тодорхойлохын тулд дараах байдлаар явна.</p>
+<p><span class="math display">\[
+\theta_\alpha(t) = \alpha + \phi_\alpha(t)
+\]</span></p>
+<p>гэе, энд <span class="math inline">\(\phi_\alpha\)</span> нь бэхлэгдсэн төлөвөөс хазайсан бага хазайлт. Энэ <span class="math inline">\(\theta_\alpha\)</span>-г тасралтгүй загварт орлуулж, бүх гишүүнийг бага <span class="math inline">\(\phi_\alpha\)</span> хэмжигдэхүүний зэргээр задал. Квадратлаг ба түүнээс дээш бага гишүүдийг орхиж, <span class="math inline">\(\phi_\alpha\)</span>-ийн шугаманчилсан өөрчлөлтийн тэгшитгэлийг гарга. Энэ нь</p>
+<p><span class="math display">\[
+\dot\phi_\alpha = -\phi_\alpha + K\cos\alpha\,\langle\phi_\beta\cos\beta\rangle + K\sin\alpha\,\langle\phi_\beta\sin\beta\rangle
+\]</span></p>
+<p>болж хялбарчлагдахыг харуул, энд өнцөгт хаалт дунджийг тэмдэглэнэ:</p>
+<p><span class="math display">\[
+\langle f\rangle = \frac1{2\pi}\int_0^{2\pi}f(\beta)\,d\beta.
+\]</span></p>
+<p>Шугаманчилсан тэгшитгэлийг</p>
+<p><span class="math display">\[
+\phi_\alpha(t) = A(t)\cos\alpha + B(t)\sin\alpha
+\]</span></p>
+<p>хэлбэрийн шийд тааж бод. Өөрийн олох ёстой ямар нэг <span class="math inline">\(K_c\)</span> утгад <span class="math inline">\(K &lt; K_c\)</span> бол <span class="math inline">\(A(t), B(t) \to 0\)</span> болохыг харуул.</p>
+<p>Санамсаргүй бэхэлгээний энэ загварыг динамик системийн үүднээс дэлгэрэнгүй Mirollo, Strogatz (1990a), Strogatz et al.&nbsp;(1989)-ээс үз. Статистик физикийн ном зохиолд энэ загварыг тэг температур дахь <em>санамсаргүй талбайт XY загварын дундаж талбайн ойролцоолол</em> гэдэг. <a href="./ans-13.html#h13-4-4" class="ans-btn">Хариу</a></p>
+</section>
+<section id="s13-ex-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-5">13.5 Өөртэйгөө нийцтэй байх нөхцөл</h2>
+<p><span id="p13-5-1"><strong>13.5.1.</strong></span> <span class="math inline">\(\omega = Kr\sin\theta\)</span> түгжигдэх нөхцөл, <span class="math inline">\(g(\omega)\)</span>-ийн тэгш чанарыг ашиглан <span class="math inline">\(\langle\sin\theta\rangle_{\text{түгжсэн}} = 0\)</span> болохыг аналитикаар харуул.</p>
+<p><span id="p13-5-2"><strong>13.5.2.</strong></span> (Гулсагчид хувь нэмэр оруулдаггүйн Курамотогийн баталгаа) Kuramoto (1984) гулсагч осцилляторуудын стационар тархалт бүх <span class="math inline">\(\theta\)</span> болон бүх <span class="math inline">\(|\omega| &gt; Kr\)</span>-д дараах тэгш хэмийг хангадгийг тэмдэглэсэн:</p>
+<p><span class="math display">\[
+\rho(\theta, \omega) = \rho(\theta + \pi, -\omega).
+\]</span></p>
+<p><span class="math inline">\(g(\omega)\)</span> тэгш гэсэн таамаглалын дор энэ тэгш хэмийг ашиглан тогтворжсон төлөвт</p>
+<p><span class="math display">\[
+\langle e^{i\theta}\rangle_{\text{гулсагч}} = 0
+\]</span></p>
+<p>болохыг батал.</p>
+<p><span id="p13-5-3"><strong>13.5.3.</strong></span> (<span class="math inline">\(K_c\)</span>-ийн ойролцоо <span class="math inline">\(r\)</span>-ийн квадрат язгуур өсөлт) Энэ дасгалын зорилго нь нэг оройтой <span class="math inline">\(g\)</span> нягт гөлгөр функцүүдэд түгээмэл <em>квадратлаг максимумтай</em> бол <span class="math inline">\(K_c\)</span>-ээс арай их <span class="math inline">\(K\)</span>-д <span class="math inline">\(r_\infty(K)\)</span> нь <span class="math inline">\((K - K_c)^{1/2}\)</span> шиг өсдөгийг харуулах явдал.</p>
+<p>(a) <span class="math inline">\(K_c\)</span>-ийн ойролцоо <span class="math inline">\(r\)</span>-ийн төрхийг ойролцоолохын тулд эхлээд бага <span class="math inline">\(\omega\)</span>-д <span class="math inline">\(g(\omega)\)</span>-г Тейлорын цуваанд задал. <span class="math inline">\(g\)</span> тэгш, <span class="math inline">\(\omega = 0\)</span> дээр максимумтайг сана. Тейлорын цувааны хэрэг болох хэдэн гишүүнийг л авч үлд, түүнээс илүүг бүү ав.</p>
+<p>(b) <span class="math inline">\(\omega\)</span>-г бага гэж үзэх нь яагаад зохистой вэ? Энэ таамаглалын утга юу вэ?</p>
+<p>(c) (a)-гийн Тейлорын цувааны томьёондоо <span class="math inline">\(\omega = Kr\sin\theta\)</span> орлуул. Энэ орлуулга юу гэсэн үг, яагаад хүчинтэйг тайлбарла.</p>
+<p>(d) <span class="math inline">\(K\)</span> нь <span class="math inline">\(K_c\)</span>-ийн ойролцоо үед <span class="math inline">\(r\)</span> бага гэж үзээд, <a href="./13-5.html#e13-5-10">(13.5.10)</a> өөртэйгөө нийцтэй тэгшитгэлээс</p>
+<p><span class="math display">\[
+r \approx b\sqrt{K - K_c}
+\]</span></p>
+<p>гардгийг харуулж, <span class="math inline">\(b\)</span> үржигдэхүүнийг <span class="math inline">\(K_c\)</span>, <span class="math inline">\(g''(0)\)</span>-ээр ил ол.</p>
+<p><span id="p13-5-4"><strong>13.5.4.</strong></span> (Түгжигдсэн хувь) <span class="math inline">\(r &gt; 0\)</span> байх тогтворжсон төлөвүүдийн когерент салаан дээр осцилляторын популяцын ямар <span class="math inline">\(f\)</span> хувь түгжигдсэн байх вэ?</p>
+<p>(a) <span class="math inline">\(g(\omega)\)</span> тэгш хэмтэй, нэг оройтой, төгсгөлгүй сүүлтэй, <span class="math inline">\(K &gt; K_c\)</span> гэж үзээд <span class="math inline">\(f\)</span> түгжигдсэн хувийн ерөнхий томьёог гарга.</p>
+<p>(b) Томьёогоо ашиглан</p>
+<p><span class="math display">\[
+g(\omega) = \frac\gamma{\pi(\omega^2 + \gamma^2)}
+\]</span></p>
+<p>Лоренцын тархалтын тусгай тохиолдолд <span class="math inline">\(f(K)\)</span> түгжигдсэн хувийг бод.</p>
+<p><span id="p13-5-5"><strong>13.5.5.</strong></span> (Когерент салааны параметрт тэгшитгэл) <a href="./13-5.html#ex13-5-3">Жишээ 13.5.3</a>-т хийсэн шиг <span class="math inline">\(r_\infty(K)\)</span>-ийн ил томьёог олох нь ховор. Өөртэйгөө нийцтэй</p>
+<p><span class="math display">\[
+1 = K\int_{-\frac\pi2}^{\frac\pi2}\cos^2\theta\,g(Kr\sin\theta)\,d\theta
+\]</span></p>
+<p>тэгшитгэлийн интегралыг бодож чадсан ч гарсан трансцендент тэгшитгэлээс <span class="math inline">\(r\)</span>-ийг <span class="math inline">\(K\)</span>-гаар ихэвчлэн олж чадахгүй. Гэсэн ч когерент салааны яг томьёог гаргаж болно; зөвхөн <em>параметрт тэгшитгэлүүдийн</em> хэлбэрээр бичих хэрэгтэй. Үүнийг ингэж хийнэ.</p>
+<p>(a) Дээрх өөртэйгөө нийцтэй тэгшитгэлд</p>
+<p><span class="math display">\[
+u = Kr
+\]</span></p>
+<p>гэж аваад,</p>
+<p><span class="math display">\[
+f(u) = \int_{-\frac\pi2}^{\frac\pi2}\cos^2\theta\,g(u\sin\theta)\,d\theta
+\]</span></p>
+<p>гэж тодорхойл. <span class="math inline">\(r\)</span>, <span class="math inline">\(K\)</span>-г <span class="math inline">\(u\)</span>, <span class="math inline">\(f(u)\)</span>-аар илэрхийл.</p>
+<p>(b) Параметрт тэгшитгэлтэй аливаа бодлогын адил параметр гүйх завсрыг заах хэрэгтэй. <span class="math inline">\(u\)</span>-ийн ямар завсар когерент салааг бүхэлд нь зурах боломж олгох вэ?</p>
+<p>(c) <a href="./13-5.html#e13-5-12">(13.5.12)</a> Лоренцын нягтад энэ арга</p>
+<p><span class="math display">\[
+\begin{aligned}
+K(u) &amp;= \gamma + \sqrt{u^2 + \gamma^2} \\
+r(u) &amp;= u/K(u)
+\end{aligned}
+\]</span></p>
+<p>параметрт тэгшитгэлүүдийг өгдгийг харуул.</p>
+<p>(d) (c)-ийн үр дүн <a href="./13-5.html#ex13-5-3">Жишээ 13.5.3</a>-т аль хэдийн олсон үр дүнтэй, өөрөөр хэлбэл <span class="math inline">\(K &gt; K_c = 2\gamma\)</span>-д</p>
+<p><span class="math display">\[
+r = r_\infty(K) = \sqrt{1 - \frac{2\gamma}K}
+\]</span></p>
+<p>-тай эквивалент болохыг шалга.</p>
+<p><span id="p13-5-6"><strong>13.5.6.</strong></span> (Гауссын тархалт) <a href="#p13-5-5">Дасгал 13.5.5</a>-ын параметрт тэгшитгэлийн аргыг 0 дундаж, <span class="math inline">\(\sigma\)</span> стандарт хазайлттай Гауссын</p>
+<p><span class="math display">\[
+g(\omega) = \frac1{\sqrt{2\pi}\,\sigma}\exp\left(-\frac{\omega^2}{2\sigma^2}\right)
+\]</span></p>
+<p>тохиолдолд хэрэглэ. <span class="math inline">\(f(u)\)</span>-ийн интегралд туслуулахаар компьютерын алгебрын систем ашиглаж болно. Та</p>
+<p><span class="math display">\[
+f(u) = \frac12\sqrt{\frac\pi2}\,e^{-\frac{u^2}4}\left[I_0\left(\frac{u^2}4\right) + I_1\left(\frac{u^2}4\right)\right]
+\]</span></p>
+<p>гэж олох ёстой.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Энд <span class="math inline">\(I_0\)</span>, <span class="math inline">\(I_1\)</span> нь «нэгдүгээр төрлийн модификацилагдсан Бесселийн функц» гэдэг тусгай функцүүд. Томьёонууд маань жаахан ээдрээтэй болж эхэлж байгааг анзаар; олон зохиогч Курамотогийн загварын судалгаандаа хэвийн (Гауссын) тархалтын оронд Лоренцын тархалтыг илүүд үздэгийн нэг шалтгаан энэ.</p>
+<p>(a) <span class="math inline">\(r(u)\)</span>, <span class="math inline">\(K(u)\)</span>-ийн ил параметрт тэгшитгэлүүдийг бич.</p>
+<p>(b) <span class="math inline">\(r(K)\)</span>-г дүрсэл.</p>
+<p><span id="p13-5-7"><strong>13.5.7.</strong></span> (Парабол хэлбэрийн <span class="math inline">\(g\)</span>-ийн түгжигдэх босго) Урвуу парабол хэлбэртэй нягтыг авч үзье: <span class="math inline">\(-1 \le \omega \le 1\)</span>-д</p>
+<p><span class="math display">\[
+g(\omega) = \frac34\left(1 - \omega^2\right),
+\]</span></p>
+<p><span class="math inline">\(|\omega| \ge 1\)</span>-д <span class="math inline">\(g(\omega) = 0\)</span>. Нягт төгсгөлгүй сүүлгүй ийм тохиолдолд Курамотогийн загвар <em>хоёр</em> синхрончлолын шилжилтийг дамжина: <span class="math inline">\(K = K_c\)</span> дээр когерент бус байдлаас хэсэгчлэн түгжигдэх шилжилт, дараа нь <span class="math inline">\(K = K_L \ge K_c\)</span> дээр хэсэгчилсэн түгжигдлээс бүрэн түгжигдэх шилжилт. Энэ дасгалын зорилго нь тэр хоёр шилжилтийн цэгийг бодож, дараа нь хэсэгчлэн, бүрэн түгжигдсэн тогтворжсон төлөвүүдийн <span class="math inline">\(r_\infty(K)\)</span> когерент чанарыг олох явдал.</p>
+<p>(a) <a href="./13-5.html#e13-5-10">(13.5.10)</a> өөртэйгөө нийцтэй тэгшитгэлийг бодож, хэсэгчлэн түгжигдсэн төлөв <span class="math inline">\(K_c &lt; K &lt; K_L\)</span>-д оршдогийг харуул, энд <span class="math inline">\(K_c = 8/3\pi\)</span>, <span class="math inline">\(K_L = 32/9\pi\)</span>.</p>
+<p>(b) Хэсэгчлэн түгжигдсэн төлөвүүдийн эрэмбийн параметр</p>
+<p><span class="math display">\[
+r_\infty(K) = \frac2K\sqrt{1 - \frac8{3\pi K}}
+\]</span></p>
+<p>гэж өгөгддөгийг харуул.</p>
+<p>(c) <span class="math inline">\(K &gt; K_L\)</span>-д систем бүрэн түгжигдсэн. Шинэ зүйл нь түгжигдсэн осцилляторуудын фаз бүтэн <span class="math inline">\(|\theta| \le \pi/2\)</span> хагас тойргийг хамрахаа больсон явдал. Тэд одоо түүнээс илүү шигүү шахагдана. <span class="math inline">\(\omega = Kr\sin\theta\)</span> түгжигдэх нөхцөл, <span class="math inline">\(g(\omega)\)</span>-ийн зөвшөөрөх максимум давтамжийг ашиглан <span class="math inline">\(\theta_{\max}\)</span> максимум түгжигдсэн фазыг ол.</p>
+<p>(d) Бүрэн түгжигдсэн төлөвүүдийн <span class="math inline">\(r_\infty(K)\)</span>-г бодохдоо <a href="#p13-5-5">Дасгал 13.5.5</a>-ын параметрт тэгшитгэлийн аргыг дараах байдлаар ашиглаж болно. <span class="math inline">\(u = Kr\)</span> гэе. <span class="math inline">\(\theta_{\max}\)</span>-ийг <span class="math inline">\(u\)</span>-гээр дахин бичиж, <a href="./13-5.html#e13-5-10">(13.5.10)</a> өөртэйгөө нийцтэй тэгшитгэлийн интегралчлах хилийг зохих ёсоор өөрчил. Дараа нь <span class="math inline">\(f(u)\)</span>-д мөн адил хий. Дараахыг харуул:</p>
+<p><span class="math display">\[
+f(u) = \frac3{16}\left[\frac{\sqrt{u^2 - 1}\left(u^2 + 2\right)}{u^2} - \left(u^2 - 4\right)\csc^{-1}(u)\right].
+\]</span></p>
+<p>(e) (d)-ийн үр дүндээ үндэслэн <span class="math inline">\(r(u)\)</span>, <span class="math inline">\(K(u)\)</span>-г олж, тэдгээрээр бүрэн түгжигдсэн төлөвүүдийн <span class="math inline">\(r(K)\)</span>-г дүрсэл.</p>
+<p>Бүрэн түгжигдлийн тухай дэлгэрэнгүйг Ermentrout (1985)-аас үз.</p>
+<p><span id="p13-5-8"><strong>13.5.8.</strong></span> (Жигд тархалт) <span class="math inline">\(-1 \le \omega \le 1\)</span>-д</p>
+<p><span class="math display">\[
+g(\omega) = 1/2,
+\]</span></p>
+<p><span class="math inline">\(|\omega| \ge 1\)</span>-д <span class="math inline">\(g(\omega) = 0\)</span> гэж өгөгдөх давтамжийн жигд тархалтыг авч үзье. Энэ нь хэн ч турших гэж бодох эхний тархалтуудын нэг боловч хэд хэдэн гэнэтийн зүйл агуулдаг.</p>
+<p>(a) Төгсгөлгүй <span class="math inline">\(N\)</span>-тэй Курамотогийн загварт <span class="math inline">\(K = 4/\pi\)</span> дээр <span class="math inline">\(r_\infty(K)\)</span> нь <span class="math inline">\(r = 0\)</span>-ээс <span class="math inline">\(r = \pi/4\)</span> рүү <em>үсэрдгийг</em> батал.</p>
+<p>(b) <span class="math inline">\(K_c = K_L\)</span> болохыг харуул. Өөрөөр хэлбэл, систем хэсэгчилсэн түгжигдлийн завсрын төлөвөөр дамжилгүйгээр когерент бус байдлаас шууд бүрэн түгжигдэл рүү үсэрнэ!</p>
+<p>(c) Бүх <span class="math inline">\(K &gt; K_L\)</span>-д <span class="math inline">\(r_\infty(K)\)</span>-г бод. (Заавар: <a href="#p13-5-5">Дасгал 13.5.5</a>-ын аргыг ашигла. <span class="math inline">\(r\)</span>, <span class="math inline">\(K\)</span>-г <span class="math inline">\(u\)</span>-ийн параметрт тэгшитгэлээр илэрхийлж, энэ жигд <span class="math inline">\(g(\omega)\)</span>-д <span class="math inline">\(f(u)\)</span> функц</p>
+<p><span class="math display">\[
+f(u) = \frac12\left[\frac{\sqrt{u^2 - 1}}{u^2} + \csc^{-1}(u)\right]
+\]</span></p>
+<p>болохыг харуул.)</p>
+<p>(d) Ном зохиолын хайлт хийж, жигд тархсан санамсаргүй давтамжтай төгсгөлөг <span class="math inline">\(N\)</span>-тэй Курамотогийн загварын зарим сонин үр дүнгийн тухай товч тайлан бич. Эхлэх цэг нь Pazó (2005).</p>
+<p><span id="p13-5-9"><strong>13.5.9.</strong></span> (Дэлгэмэл төлөвүүд) Жозефсоны контактын том массивын судалгаандаа Tsang et al.&nbsp;(1991) дараах системийг авч үзсэн:</p>
+<p><span class="math display">\[
+\frac{d\phi_k}{dt} = \Omega + a\sin\phi_k + \frac1N\sum_{j=1}^N\sin\phi_j, \qquad k = 1, \ldots, N,
+\]</span></p>
+<p>энд <span class="math inline">\(a &gt; 0\)</span>, <span class="math inline">\(\Omega &gt; 0\)</span>. Бид энэ системтэй <a href="./8-7.html#ex8-7-4">Жишээ 8.7.4</a>-т танилцаж, төгс синхрончлолын төлөвт харгалзах <span class="math inline">\(\phi_1(t) = \phi_2(t) = \ldots = \phi_N(t)\)</span> ижил фазын үелэх шийдийн тогтворжилтыг судалсан. Одоо хоёр осцилляторын эсрэг фазын шийдтэй адил, <span class="math inline">\(N\)</span> осциллятор боломжит хамгийн их зөрсөн өөр төрлийн үелэх шийдийг авч үзье. Tsang et al.&nbsp;(1991) осцилляторууд хугацаагаар «дэлгэгдсэн» (splayed) тул үүнийг <strong><em>дэлгэмэл төлөв</em></strong> (splay state) гэж нэрлэсэн. Илүү нарийн хэлбэл, дэлгэмэл төлөвт бүх осциллятор ижил долгионы хэлбэртэй боловч хугацаагаар циклийн тогтмол хувиар зөрнө: <span class="math inline">\(k = 1, \ldots, N\)</span>-д</p>
+<p><span class="math display">\[
+\phi_k(t) = \Phi(t + kT/N).
+\]</span></p>
+<p>Энд <span class="math inline">\(\Phi\)</span> нь нийтлэг долгионы хэлбэр, <span class="math inline">\(T\)</span> нь бүх <span class="math inline">\(t\)</span>-д <span class="math inline">\(\Phi(t + T) = \Phi(t) + 2\pi\)</span> байх утгаараа хэлбэлзлийн үе.</p>
+<p>(a) <span class="math inline">\(N \to \infty\)</span> хязгаарт дэлгэмэл төлөв оршдог бол</p>
+<p><span class="math display">\[
+\frac{d\Phi}{dt} = \Omega + a\sin\Phi + \frac1T\int_0^T\sin\Phi(\tau)\,d\tau
+\]</span></p>
+<p>хангадгийг харуул.</p>
+<p>(b) Өөртэйгөө нийцтэй аргаар, одооноос <span class="math inline">\(N \to \infty\)</span> гэж үзээд,</p>
+<p><span class="math display">\[
+\sqrt{a(a + 2)} &lt; \Omega &lt; a + 1
+\]</span></p>
+<p>бол <em>хоёр</em> дэлгэмэл төлөв оршдогийг харуул.</p>
+<p>(c) <span class="math inline">\(\Omega\)</span>-г өөрчлөхөд дэлгэмэл төлөвүүдийн бифуркацыг судал.</p>
+<p><span id="p13-5-10"><strong>13.5.10.</strong></span> (Санамсаргүй бэхэлгээг дахин авч үзэх нь) <a href="#p13-4-4">Дасгал 13.4.4</a>-т авч үзсэн төгсгөлгүй хэмжээст</p>
+<p><span class="math display">\[
+\dot\theta_\alpha = \sin(\alpha - \theta_\alpha) + \frac K{2\pi}\int_0^{2\pi}\sin(\theta_\beta - \theta_\alpha)\,d\beta, \qquad 0 \le \alpha \le 2\pi
+\]</span></p>
+<p>системийг сана. Энэ дасгалын зорилго нь Курамотогийн загварт хийсэнтэй төстэй өөртэйгөө нийцтэй шинжилгээг энэ системийн тогтворжсон төлөвүүдэд хийх явдал.</p>
+<p>(a) <span class="math inline">\(re^{i\psi}\)</span> комплекс эрэмбийн параметр хугацаанаас хамаарахгүй гэж үз. <span class="math inline">\(\exp(i\theta_\alpha)\)</span>-ийн тогтворжсон утгыг <span class="math inline">\(K\)</span>, <span class="math inline">\(\alpha\)</span> болон таамагласан <span class="math inline">\(r\)</span>, <span class="math inline">\(\psi\)</span> утгуудаар ол. (Заавар: Тооллын системийг ухаалаг сонгож, ерөнхий чанарыг алдалгүй тэр системд яагаад ажиллаж болохыг тайлбарла.)</p>
+<p>(b) <span class="math inline">\(r\)</span>, <span class="math inline">\(\psi\)</span>-ийн өөртэйгөө нийцтэй тэгшитгэлүүдийг ол.</p>
+<p>(c) <span class="math inline">\(u = Kr\)</span> гэж аваад, <a href="#p13-5-5">Дасгал 13.5.5</a>-ын параметрт тэгшитгэлийн аргаар өөртэйгөө нийцтэй тэгшитгэлүүдийг аналитикаар бод. <span class="math inline">\(r(u)\)</span>-ийн <span class="math inline">\(K(u)\)</span>-ээс хамаарах муруйг дүрсэлж, когерент төлөвүүдийн бүтэн салааг зур.</p>
+<p>(d) Когерент салаа (<span class="math inline">\(r &gt; 0\)</span>) бэхлэгдсэн төлөвөөс (<span class="math inline">\(r = 0\)</span>) хаана салаалдгийг бодож, фазын шилжилт гарах <span class="math inline">\(K\)</span>-гийн критик утга <span class="math inline">\(K_c\)</span>-г ол.</p>
+<p>(e) Бифуркац <em>субкритик</em> болохыг харуул. (Статистик физикийн хэллэгээр <span class="math inline">\(K_c\)</span> дээр «нэгдүгээр төрлийн фазын шилжилт» гарна.)</p>
+<p>(f) Боломжийн том <span class="math inline">\(N\)</span>-д, жишээ нь <span class="math inline">\(N = 100\)</span>-д <a href="#p13-4-4">Дасгал 13.4.4</a>-ийн төгсгөлөг <span class="math inline">\(N\)</span>-тэй спиний загварыг симуляцла. <span class="math inline">\(K\)</span>-г <span class="math inline">\(K_c\)</span>-ээр дээш доош дайруулж, субкритик бифуркацад хүлээгддэг шиг <em>гистерезис</em> гарч байгаа эсэхийг шалга.</p>
+</section>
+<section id="s13-ex-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s13-ex-6">13.6 Үлдсэн асуултууд</h2>
+<p><span id="p13-6-1"><strong>13.6.1.</strong></span> <em>Сүлжээн дээрх</em> нэгэн төрлийн Курамотогийн загвар нь</p>
+<p><span class="math display">\[
+\dot\Theta_i = \Omega + K\sum_{j=1}^Na_{ij}\sin(\Theta_j - \Theta_i), \qquad i = 1, \ldots, N.
+\]</span></p>
+<p>Энд <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span> осцилляторууд холбогдсон бол <span class="math inline">\(a_{ij} = a_{ji} = 1\)</span>; энэ үед тэднийг илэрхийлэх <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span> зангилааны хооронд ирмэг зурна. Эс бөгөөс <span class="math inline">\(a_{ij} = a_{ji} = 0\)</span>. <span class="math inline">\(ij\)</span>-р элемент нь <span class="math inline">\(a_{ij}\)</span> байх матрицыг сүлжээний <strong><em>хөршлөлийн матриц</em></strong> (adjacency matrix) гэнэ. Энэ нь хэн хэнтэй холбогдсоныг кодлоно. <span class="math inline">\(\Omega\)</span>, <span class="math inline">\(K\)</span> параметрүүд осцилляторуудын давтамж, холбоосын хүчийг илэрхийлнэ.</p>
+<p>(a) Эргэлдэх тооллын системд орж, хугацааны масштабыг өөрчилснөөр загварыг</p>
+<p><span id="e13-ex-1"><span class="math display">\[
+\dot\theta_i = \sum_{j=1}^Na_{ij}\sin(\theta_j - \theta_i), \qquad i = 1, \ldots, N \tag{1}
+\]</span></span></p>
+<p>гэж бичиж болохыг харуул.</p>
+<p>(b) <a href="#e13-ex-1">(1)</a> систем нь ямар нэг <span class="math inline">\(V(\theta_1, \ldots, \theta_N)\)</span> потенциал функцийн хувьд</p>
+<p><span class="math display">\[
+\dot\theta_i = -\frac{\partial V}{\partial\theta_i}
+\]</span></p>
+<p>байх утгаараа <em>градиент урсгал</em> болохыг харуул. <span class="math inline">\(V\)</span>-г ил бод.</p>
+<p>(c) <span class="math inline">\(a_{ij}\)</span>-ийн тухай бидний таамаглалаас <span class="math inline">\((A)_{ij} = a_{ij}\)</span> байх <span class="math inline">\(A\)</span> хөршлөлийн матриц <em>тэгш хэмтэй</em> гэж гарна. <span class="math inline">\(A\)</span> тэгш хэмгүй байсан бол <a href="#e13-ex-1">(1)</a> систем градиент урсгал <em>биш</em> байх байсныг батал.</p>
+<p>(d) Матриц <em>тэгш хэмгүй</em> байх нь графын онолын хувьд юу гэсэн үг вэ?</p>
+<p>(e) Жижиг сүлжээн дээр загварыг тоогоор судал. <span class="math inline">\(A\)</span> матриц тэгш хэмтэй эсэхээс хамаарч системийн урт хугацааны төрхөд ямар ялгаа харж байна вэ? <a href="./ans-13.html#h13-6-1" class="ans-btn">Хариу</a></p>
+<p><span id="p13-6-2"><strong>13.6.2.</strong></span> (Санамсаргүй граф дээрх глобал синхрончлол) Энэ номыг бичиж байх үед Курамотогийн загварын <em>дурын</em> сүлжээн дээрх динамикийн тухай, осцилляторууд нь ижил байх нэгэн төрлийн <a href="#e13-ex-1">(1)</a> загварт хүртэл маш бага зүйл мэдэгдэж байна.</p>
+<p><a href="#e13-ex-1">(1)</a> загварын тухай хамгийн их анхаарал татсан асуулт нь «ижил фазтай» буюу «синхрончлогдсон» төлөвийн (бүх <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span>-д <span class="math inline">\(\theta_i = \theta_j\)</span> байх аливаа төлөвийн) глобал тогтворжилттой холбоотой. Янз бүрийн хэмжээ, холболтын схемтэй сүлжээнүүд дээр юу болох вэ? Зарим сүлжээ бусдаасаа илүү сайн синхрончлогддог уу?</p>
+<p>2019 онд Ling et al.&nbsp;(2019) <span class="math inline">\(N\)</span> хэмжээтэй сүлжээний «дундаж тохиолдлын хувилбар» гэж өөрсдийн нэрлэсэн зүйлийг судалсан. Үүний тулд тэд аливаа хос зангилаа <span class="math inline">\(p\)</span> магадлалтай холбогддог <strong><em>Эрдёш–Реньийн санамсаргүй графуудыг</em></strong> авч үзсэн. Өөрөөр хэлбэл, <span class="math inline">\(a_{ij} = 1\)</span> байх магадлал <span class="math inline">\(p\)</span>, <span class="math inline">\(a_{ij} = 0\)</span> байх магадлал <span class="math inline">\(1 - p\)</span>. Бүх <span class="math inline">\(a_{ij}\)</span>-г <span class="math inline">\(a_{ij} = a_{ji}\)</span> тэгш хэмийн нөхцөлтэйгөөр хамааралгүй санамсаргүй сонгоно. Энд <span class="math inline">\(0 \le p \le 1\)</span> нь граф хэр шигүү холбогдсоныг удирдах тохируулж болох параметр. Энэ дасгалд <span class="math inline">\(p\)</span>, <span class="math inline">\(N\)</span>-ийг өөрчлөхөд <a href="#e13-ex-1">(1)</a> системийн урт хугацааны төрхийг тоон симуляцаар судална.</p>
+<p>(a) <span class="math inline">\(N\)</span>-ийн бага утгуудыг, жишээ нь 5-аас 100-гийн хооронд турш, <span class="math inline">\(p\)</span>-г 0-ээс 1 хүртэл бага алхмаар өөрчил. <span class="math inline">\((N, p)\)</span> хос бүрд 50 симуляц ажиллуулж, хэд нь ижил фазтай төлөвт төгсөхийг тэмдэглэ.</p>
+<p>(b) Үр дүнгээ Ling et al.&nbsp;(2019, 5-р зураг)-ийнхтэй харьцуул.</p>
+<p>(c) Санамсаргүй граф дахь фазын шилжилтийн тухай судал. Эрдёш, Реньи нар юу нээсэн бэ? Тэдний үр дүн (a), (b) хэсэгт олсонтой хэрхэн холбогдох вэ?</p>
+<p>Агуу төгсгөл болгож, Курамотогийн загварын тухай бидний ойлголтод сүүлийн 50 жилд гарсан магадгүй хамгийн том дэвшилд хүргэх гурван дасгалаар өндөрлөе. Үүнийг <strong><em>Отт–Антонсены анзац</em></strong> (Ott–Antonsen ansatz) гэдэг. Энэ нь Курамотогийн загвар, түүний ойрын олон төрлийг удирдах тэгшитгэл нь төгсгөлгүй хэмжээст байсан ч <em>бага</em> хэмжээст динамик систем рүү <em>яг</em> хялбарчилж болохыг харуулна! Энэ ажил, түүний нөлөөний тухай дэлгэрэнгүйг Ott, Antonsen (2008)-ий анхны өгүүлэл, мөн Pikovsky, Rosenblum (2015), Bick et al.&nbsp;(2020) нарын тоймоос үз.</p>
+<p><span id="p13-6-3"><strong>13.6.3.</strong></span> (Нягтын дүрслэл) <span class="math inline">\(N \to \infty\)</span> үед Курамотогийн загвар</p>
+<p><span id="e13-ex-2"><span class="math display">\[
+\frac{\partial f}{\partial t} + \frac\partial{\partial\theta}(fv) = 0 \tag{2}
+\]</span></span></p>
+<p>тасралтгүйн тэгшитгэлээр удирдагдана. Энд <span class="math inline">\(f(\theta, \omega, t)\,d\theta\,d\omega\)</span> нь <span class="math inline">\(t\)</span> хугацаанд фаз нь <span class="math inline">\(\theta\)</span> ба <span class="math inline">\(\theta + d\theta\)</span>-ийн хооронд, давтамж нь <span class="math inline">\(\omega\)</span> ба <span class="math inline">\(\omega + d\omega\)</span>-ийн хооронд байх осцилляторуудын хувийг тэмдэглэнэ. Нэгж тойрог дээрх хурдны талбар нь</p>
+<p><span id="e13-ex-3"><span class="math display">\[
+\begin{aligned}
+v(\theta, \omega, t) &amp;= \omega \\
+&amp;+ K\int_0^{2\pi}\!\!\int_{-\infty}^\infty\sin(\theta' - \theta)f(\theta', \omega', t)\,d\omega'\,d\theta'.
+\end{aligned} \tag{3}
+\]</span></span></p>
+<p>(a) Дараах нь яагаад үнэнийг тайлбарла:</p>
+<p><span class="math display">\[
+\int_{-\infty}^\infty\int_0^{2\pi}f(\theta, \omega, t)\,d\theta\,d\omega = 1.
+\]</span></p>
+<p>(b) Дараах нь яагаад үнэнийг тайлбарла:</p>
+<p><span class="math display">\[
+\int_0^{2\pi}f(\theta, \omega, t)\,d\theta = g(\omega).
+\]</span></p>
+<p>(c) <span class="math inline">\(\rho(\theta, \omega, t)\)</span>-г <span class="math inline">\(\rho(\theta, \omega, t)g(\omega) = f(\theta, \omega, t)\)</span> байхаар тодорхойл. <span class="math inline">\(\rho(\theta, \omega, t)\)</span> функцийн зөн совингийн утга юу вэ? Ямар чухал шинжүүдтэй вэ? (Дор хаяж хоёрыг нэрлэ.)</p>
+<p>(d) Комплекс эрэмбийн параметрийг</p>
+<p><span id="e13-ex-4"><span class="math display">\[
+z(t) = \int_0^{2\pi}\!\!\int_{-\infty}^\infty e^{i\theta'}f(\theta', \omega', t)\,d\omega'\,d\theta' \tag{4}
+\]</span></span></p>
+<p>гэж тодорхойл. <a href="#e13-ex-3">(3)</a> дахь холбоосын гишүүн</p>
+<p><span class="math display">\[
+K\int_0^{2\pi}\!\!\int_{-\infty}^\infty\sin(\theta' - \theta)f(\theta', \omega', t)\,d\omega'\,d\theta' = \frac K{2i}\left(ze^{-i\theta} - z^*e^{i\theta}\right)
+\]</span></p>
+<p>болж хялбарчлагдахыг харуул.</p>
+<p><span id="p13-6-4"><strong>13.6.4.</strong></span> (Далайцын тэгшитгэлүүд) Дээрх үр дүнгээс <a href="#e13-ex-2">(2)</a> тасралтгүйн тэгшитгэл</p>
+<p><span id="e13-ex-5"><span class="math display">\[
+\frac{\partial f}{\partial t} + \frac\partial{\partial\theta}\left(f\left[\omega + \frac K{2i}\left(ze^{-i\theta} - z^*e^{i\theta}\right)\right]\right) = 0 \tag{5}
+\]</span></span></p>
+<p>болно. <a href="#e13-ex-4">(4)</a>, <a href="#e13-ex-5">(5)</a>-аас гарах <span class="math inline">\(f\)</span>-ийн динамикийг тодруулахын тулд Фурьегийн горимуудынх нь <em>далайцын тэгшитгэлүүдийг</em> гаргая. Энэ стратеги хаост усан хүрдний шинжилгээнд (<a href="./9-1.html">9.1-р хэсэг</a>) тусалсан бөгөөд энд ч мөн адил үнэ цэнтэй. Тэгэхээр <span class="math inline">\(f\)</span>-г комплекс Фурьегийн цуваанд задал:</p>
+<p><span id="e13-ex-6"><span class="math display">\[
+f(\theta, \omega, t) = \rho(\theta, \omega, t)\,g(\omega) \tag{6}
+\]</span></span></p>
+<p><span id="e13-ex-7"><span class="math display">\[
+\phantom{f(\theta, \omega, t)} = \left[\frac1{2\pi}\sum_{n=-\infty}^\infty\rho_n(\omega, t)e^{in\theta}\right]g(\omega) \tag{7}
+\]</span></span></p>
+<p><span id="e13-ex-8"><span class="math display">\[
+\phantom{f(\theta, \omega, t)} = \frac{g(\omega)}{2\pi}\left\{1 + \left[\sum_{n=1}^\infty\rho_n(\omega, t)e^{in\theta} + \text{c.c.}\right]\right\}, \tag{8}
+\]</span></span></p>
+<p>энд c.c. нь хосмог комплексийг тэмдэглэнэ.</p>
+<p>(a) <a href="#e13-ex-7">(7)</a>-оос <a href="#e13-ex-8">(8)</a> руу шилжихдээ <span class="math inline">\(\rho_0 = 1\)</span> гэж үзсэнийг анзаар. Энэ яагаад хүчинтэй вэ? Мөн <span class="math inline">\(\rho_{-n} = \rho_n^*\)</span> гэдгийг бид яаж мэдэх вэ?</p>
+<p>(b) <a href="#e13-ex-8">(8)</a>-ыг <a href="#e13-ex-5">(5)</a>-д орлуулж, далайцын тэгшитгэлүүд <span class="math inline">\(n = 1, 2, \ldots\)</span>-д</p>
+<p><span id="e13-ex-9"><span class="math display">\[
+\dot\rho_n + n\left[i\omega\rho_n + \frac{Kz}2\rho_{n+1} - \frac{Kz^*}2\rho_{n-1}\right] = 0 \tag{9}
+\]</span></span></p>
+<p>болохыг харуул. (Сөрөг <span class="math inline">\(n\)</span>-ийн тэгшитгэлүүд нь <a href="#e13-ex-9">(9)</a>-ийн хосмог комплекс; тэд нэмэлт мэдээлэл агуулахгүй.)</p>
+<p><span id="p13-6-5"><strong>13.6.5.</strong></span> (Отт–Антонсены анзац) <a href="#e13-ex-9">(9)</a> нь төгсгөлгүй хэмжээст шугаман бус систем. Бидний ихэнх үүнийг ойртож боломгүй гэж харах байсан ч Эд Отт надад дөрвөлжин хаалтын өмнөх <span class="math inline">\(n\)</span> үржигдэхүүнийг анзаарснаа хэлсэн. Энэ нь түүнд ямар нэг үл мэдэгдэх <span class="math inline">\(\alpha\)</span> функцийн хувьд</p>
+<p><span id="e13-ex-10"><span class="math display">\[
+\rho_n(\omega, t) = [\alpha(\omega, t)]^n \tag{10}
+\]</span></span></p>
+<p>гэж таах санаа төрүүлжээ, учир нь ийм <span class="math inline">\(n\)</span>-р зэргийг дифференциалчлахад <span class="math inline">\(n\)</span> үржигдэхүүн бууж ирээд нөгөө <span class="math inline">\(n\)</span>-ийг хасна.</p>
+<p>(a) Ямар нэг үл мэдэгдэх <span class="math inline">\(\alpha\)</span> функцийн хувьд <span class="math inline">\(\rho_n(\omega, t) = [\alpha(\omega, t)]^n\)</span> бол <em>бүх</em> далайцын тэгшитгэл</p>
+<p><span id="e13-ex-11"><span class="math display">\[
+\dot\alpha + i\omega\alpha + \frac{Kz}2\alpha^2 - \frac{Kz^*}2 = 0 \tag{11}
+\]</span></span></p>
+<p>болохыг харуул. Гайхалтай! Энэ нэг тэгшитгэл хангагдвал <span class="math inline">\(\rho_n\)</span>-ийн (төгсгөлгүй олон) <em>бүх</em> далайцын тэгшитгэл нэгэн зэрэг хангагдана.</p>
+<p>Гэсэн ч <span class="math inline">\(-\infty &lt; \omega &lt; \infty\)</span> тул <span class="math inline">\(\alpha\)</span>-ийн <a href="#e13-ex-11">(11)</a> тэгшитгэл төгсгөлгүй хэмжээст хэвээр; үнэндээ энэ нь <span class="math inline">\(\omega\)</span> бүрд нэг байх тэгшитгэлүүдийн тоологдохгүй бүл юм. Гэхдээ одоо бид ядаж функцийн огторгуй дахь нягтуудын өчүүхэн зүсмэгт (ихэвчлэн <strong><em>ОА цогцлон</em></strong> гэдэг) анхаарлаа хязгаарлаж байна. Тэдгээр нягт</p>
+<p><span class="math display">\[
+f(\theta, \omega, t) = \frac{g(\omega)}{2\pi}\left\{1 + \left[\sum_{n=1}^\infty\alpha^ne^{in\theta} + \text{c.c.}\right]\right\}
+\]</span></p>
+<p>хэлбэртэй.</p>
+<p>(b) <span class="math inline">\(f\)</span> дэх нийлбэрүүд геометр цуваа. Цуваа нийлэхийн тулд бүх <span class="math inline">\(\omega\)</span>, <span class="math inline">\(t\)</span>-д <span class="math inline">\(|\alpha(\omega, t)| \le 1\)</span> гэж үзээд яг нийлбэрлэ. Үр дүнгээ хялбарчилж, <span class="math inline">\(f(\theta, \omega, t)\)</span>-ийн энгийн томьёог гарга.</p>
+<p>(c) <a href="#e13-ex-11">(11)</a> систем <span class="math inline">\(z\)</span>, <span class="math inline">\(z^*\)</span>-аар дамжин холбогдсон хэвээр. <span class="math inline">\(z\)</span>-г <span class="math inline">\(\alpha\)</span>-гаар</p>
+<p><span id="e13-ex-12"><span class="math display">\[
+z = \int_{-\infty}^\infty g(\omega)\,\alpha^*(\omega, t)\,d\omega \tag{12}
+\]</span></span></p>
+<p>гэж илэрхийлж болохыг харуул.</p>
+<p>Суут ухааны эцсийн цохилтоор Ott, Antonsen (2008) <span class="math inline">\(g(\omega)\)</span>, <span class="math inline">\(\alpha(\omega, t)\)</span> нь <span class="math inline">\(\omega\)</span>-ийн хувьд (энд <span class="math inline">\(\omega\)</span>-г одоо комплекс хувьсагч гэж үзнэ) тодорхой сайн аналитик шинж, туйлын бүтэцтэй бол <span class="math inline">\(z\)</span>-ийн <a href="#e13-ex-12">(12)</a> интегралыг контурын интегралчлалаар бодож болохыг ойлгосон. Энэ нь системийг <span class="math inline">\(z\)</span> комплекс эрэмбийн параметрийн маш бага хэмжээст өөрчлөлтийн тэгшитгэл болгон хялбарчилна. За, тулаанд бэлдэцгээе!</p>
+<p>(d) Хувийн давтамжуудын Лоренцын тархалтыг авч үз:</p>
+<p><span class="math display">\[
+g(\omega) = \frac\gamma\pi\frac1{\omega^2 + \gamma^2}.
+\]</span></p>
+<p>Мөн <span class="math inline">\(\alpha(\omega, t)\)</span> хангалттай сайн төрхтэй тул <span class="math inline">\(z(t)\)</span>-ийн интегралыг хасагдлын теоремоор бодохдоо контурыг доод хагас хавтгай дахь <span class="math inline">\(R\)</span> радиустай аварга хагас тойрог болгон гажуудуулж болно гэж үз. Цаашилбал, <span class="math inline">\(R \to \infty\)</span> үед хагас тойргийн дагуух интеграл алга болно гэж үз. Тэгвэл</p>
+<p><span id="e13-ex-13"><span class="math display">\[
+z(t) = \alpha^*(-i\gamma, t) \tag{13}
+\]</span></span></p>
+<p>болохыг харуул.</p>
+<p>(e) <a href="#e13-ex-13">(13)</a>-т <span class="math inline">\(\omega = -i\gamma\)</span> гол дүрд тоглож байгаа тул <a href="#e13-ex-11">(11)</a>-ийг <span class="math inline">\(\omega = -i\gamma\)</span> үед авч үз. Эндээс <span class="math inline">\(z\)</span>-ийн дараах хоёр хэмжээст динамик гардгийг харуул:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\dot z &amp;= -\gamma z - \frac K2z|z|^2 + \frac K2z \\
+&amp;= \left(\frac K2 - \gamma\right)z - \frac K2z|z|^2.
+\end{aligned}
+\]</span></p>
+<p>(f) Ердийнх шигээ <span class="math inline">\(z = re^{i\psi}\)</span> гэе. Дараахыг харуул:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\dot r &amp;= \left(\frac K2 - \gamma\right)r - \frac K2r^3 \\
+\dot\psi &amp;= 0.
+\end{aligned}
+\]</span></p>
+<p>Иймд <span class="math inline">\(r\)</span> эрэмбийн параметр (ядаж ОА цогцлон дээр орших нягтуудад) <em>яг</em> нэг хэмжээст урсгалаар удирдагдана.</p>
+<p>(g) <span class="math inline">\(K &gt; K_c = 2\gamma\)</span> үед <span class="math inline">\(t \to \infty\)</span>-д <span class="math inline">\(r(t)\)</span> эрэмбийн параметр</p>
+<p><span id="e13-ex-14"><span class="math display">\[
+r_\infty(K) = \sqrt{1 - \frac{2\gamma}K} \tag{14}
+\]</span></span></p>
+<p>рүү тэмүүлдгийг харуул. Энэ үр дүн Курамотогийн өөртэйгөө нийцтэй аргын таамаглалтай таарна (<a href="./13-5.html#e13-5-13">(13.5.13)</a> тэгшитгэлийг сана). Том ялгаа нь тогтворжсон төлөв <em>тогтвортой</em> болох нь одоо харуулагдсан явдал.</p>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Эх номын 527-р хуудсанд нийлбэр доорх индексийг <span class="math inline">\(\omega_k\)</span> гэж хэвлэсэн нь алдаа; <span class="math inline">\(\omega_i\)</span> байх ёстой. (Орч.)<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Энэ томьёо <span class="math inline">\(\sigma = 1\)</span> үед бичигдсэн. Дурын <span class="math inline">\(\sigma\)</span>-д <span class="math inline">\(u\)</span>-г <span class="math inline">\(u/\sigma\)</span>-аар сольж, илэрхийллийг <span class="math inline">\(\sigma\)</span>-д хуваана. (Орч.)<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
+// Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
+// (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.tippy) return;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
+  const pages = {};
+  const here = location.href.split("#")[0];
+
+  function page(url) {
+    if (url === here) return Promise.resolve(document);
+    if (!pages[url]) {
+      pages[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+      pages[url].catch(function () { delete pages[url]; });
+    }
+    return pages[url];
+  }
+
+  // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
+  function problem(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
+  function preview(doc, id) {
+    let el = doc.getElementById(id);
+    if (!el) return null;
+    if (id.startsWith("int-")) el = el.closest("p") || el;
+    const box = document.createElement("div");
+    box.className = "xref-preview";
+    (el.tagName === "SPAN" && /^[ph]/.test(id) ? problem(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
+    box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
+    box.querySelectorAll("[id]").forEach(function (n) {
+      if (!n.closest("svg")) n.removeAttribute("id");
+    });
+    return box;
+  }
+
+  document.querySelectorAll('main a[href*="#"]').forEach(function (a) {
+    const id = decodeURIComponent(a.hash.slice(1));
+    if (!isTarget.test(id) || a.origin !== location.origin) return;
+    const url = a.href.split("#")[0];
+    let ready = false, loading = false, tapped = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
+      interactive: true, interactiveBorder: 10, placement: "bottom-start",
+      appendTo: function () { return document.body; },
+      touch: answer,
+      onShow: function (tip) {
+        if (ready) return;
+        if (!loading) {
+          loading = true;
+          page(url).then(function (doc) {
+            const box = preview(doc, id);
+            if (!box) return;
+            tip.setContent(box);
+            ready = true;
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () {}).finally(function () { loading = false; });
+        }
+        return false;
+      },
+      onMount: function (tip) {
+        // Бусад хуудаснаас авсан томьёог зурна
+        const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
+          return !m.querySelector("mjx-container");
+        });
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        try {
+          MathJax.typeset([tip.popper]);
+          done();
+        } catch (e) {
+          MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
+        }
+      }
+    });
+    if (!answer) return;
+    a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: «Хариу» дээр хүрэхэд хуудас солихгүй, цонхыг нээнэ
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; });
+    a.addEventListener("click", function (e) {
+      if (!tapped) return;
+      e.preventDefault();
+      tip.show();
+    });
+  });
+});
+
+// Мөрөнд багтахгүй урт томьёог (утасны дэлгэцэд) дотор нь гүйлгэдэг болгоно.
+window.addEventListener("load", function () {
+  const main = document.querySelector("main");
+  if (!main || !window.MathJax || !MathJax.startup) return;
+  function mark() {
+    const all = Array.from(main.querySelectorAll("span.math.inline"));
+    all.forEach(function (m) { m.classList.remove("math-wide"); });
+    const wide = all.filter(function (m) {
+      const c = m.querySelector("mjx-container"), box = m.closest("p, li, td, th, div");
+      if (!c || !box || m.closest("table")) return false;
+      const edge = box.getBoundingClientRect().right + 2;
+      return Array.from(c.querySelectorAll("mjx-math, mjx-math > *")).concat(c).some(function (e) {
+        return e.getBoundingClientRect().right > edge;
+      });
+    });
+    wide.forEach(function (m) { m.classList.add("math-wide"); });
+  }
+  MathJax.startup.promise.then(mark);
+  let width = window.innerWidth, timer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(mark, 300);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Харанхуй горим");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Харанхуй горим");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Хууллаа!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Хууллаа!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(шинэ tab-д нээгдэнэ)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Гүйлгэж үзэх код","output":"Гүйлгэж үзэх үр дүн"};
+  </script>
+<nav class="page-navigation" aria-label="Өмнөх ба дараах хуудас">
+  <div class="nav-page nav-page-previous">
+      <a href="./13-6.html" class="pagination-link" aria-label="13.6 Үлдсэн асуултууд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">13.6 Үлдсэн асуултууд</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ans-2.html" class="pagination-link" aria-label="2-р бүлгийн дасгалын хариу">
+        <span class="nav-page-text">2-р бүлгийн дасгалын хариу</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

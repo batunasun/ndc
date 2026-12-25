@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Нэр томьёоны толь – Шугаман бус динамик ба хаос</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./refs.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Олдсонгүй",
+    "search-matching-documents-text": "хуудас олдлоо",
+    "search-copy-link-title": "Хайлтын холбоосыг хуулах",
+    "search-hide-matches-text": "Нэмэлт илэрцийг нуух",
+    "search-more-match-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-more-matches-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-clear-button-title": "Арилгах",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Болих",
+    "search-submit-button-title": "Хайх",
+    "search-label": "Хайх"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Үндсэн агуулга руу очих</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Хэрэгслийн мөр">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Гарчгийг нээх, хаах" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Байрлал"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./glossary.html">Нэр томьёоны толь</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Хайх" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Номын гарчиг">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Шугаман бус динамик ба хаос</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Харанхуй горим" aria-label="Харанхуй горим"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Хайх"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Тойм</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.0 Хаос, фрактал, динамик</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Динамикийн товч түүх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Шугаман бус байхын ач холбогдол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Ертөнцийг динамикийн өнцгөөс харах нь</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Шулуун дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Геометрээр сэтгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Үл хөдлөх цэг ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Популяцын өсөлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Шугаман тогтворжилтын шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Хэлбэлзэл боломжгүй болох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.7 Потенциал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.8 Тэгшитгэлийг компьютероор бодох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Бифуркац</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Эмээл–зангилааны бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Транскритик бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Лазерын босго</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Эргэлдэх цагираг дээрх хэт замхралтай сувс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Төгс бус бифуркац ба катастроф</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Шавжийн олшрол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Тойрог дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Жишээ ба тодорхойлолт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Жигд осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Жигд бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 Хэт замхралтай дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 Галт цох</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Хэт дамжуулагч Жозефсоны контакт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Тодорхойлолт ба жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Шугаман системийн ангилал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Хайр дурлалын харилцаа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Фазын хавтгай</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Оршин байх, цор ганц байх чанар ба топологийн үр дагавар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Үл хөдлөх цэг ба шугаманчлал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Туулай ба хонь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Консерватив систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.6 Эргэх чанартай систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.7 Дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.8 Индексийн онол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Хязгаарын цикл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Битүү орбитыг үгүйсгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Пуанкаре–Бендиксоны теорем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Льенарын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Релаксацын хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Сул шугаман бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Бифуркацыг дахин авч үзэх нь</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Эмээл–зангилааны, транскритик, сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Хопфын бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Хэлбэлздэг химийн урвалууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Циклийн глобал бифуркацууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Хөтлөгчтэй дүүжин ба Жозефсоны контакт дахь гистерезис</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Холбоост осцилляторууд ба квази үелэх чанар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.7 Пуанкарегийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Лоренцийн тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Хаост усан хүрд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Лоренцийн тэгшитгэлийн энгийн шинжүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Гайхалтай аттрактор дээрх хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Лоренцийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Параметрийн огторгуйг судлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хаосыг ашиглан нууц мессеж илгээх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Нэг хэмжээст буулгалт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Үл хөдлөх цэг ба аалзны тор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Логистик буулгалт: тоон туршилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Логистик буулгалт: шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Үелэх цонхнууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Ляпуновын илтгэгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.6 Универсал чанар ба туршилтууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.7 Ренормчлол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">11. Фрактал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.1 Тоологдох ба тоологдохгүй олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.2 Канторын олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3 Өөртэйгөө төстэй фракталын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.4 Хайрцган хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5 Цэгэн ба корреляцын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">12. Гайхалтай аттрактор</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.1 Хамгийн энгийн жишээнүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.2 Эноны буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.3 Рёсслерийн систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.4 Химийн хаос ба аттракторыг сэргээн байгуулах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.5 Хөтлөгчтэй хоёр нүхтэй осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">13. Курамотогийн загвар</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.1 Удирдах тэгшитгэлүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.2 Дүрслэл ба эрэмбийн параметр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.3 Дундаж талбайн холбоос ба эргэлдэх тооллын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.4 Тогтворжсон төлөв</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.5 Өөртэйгөө нийцтэй байх нөхцөл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.6 Үлдсэн асуултууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Дасгалын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#gl-mn" id="toc-gl-mn" class="nav-link active" data-scroll-target="#gl-mn">Монгол – англи</a>
+  <ul class="collapse">
+  <li><a href="#gl-mn-0" id="toc-gl-mn-0" class="nav-link" data-scroll-target="#gl-mn-0">А</a></li>
+  <li><a href="#gl-mn-1" id="toc-gl-mn-1" class="nav-link" data-scroll-target="#gl-mn-1">Б</a></li>
+  <li><a href="#gl-mn-2" id="toc-gl-mn-2" class="nav-link" data-scroll-target="#gl-mn-2">В</a></li>
+  <li><a href="#gl-mn-3" id="toc-gl-mn-3" class="nav-link" data-scroll-target="#gl-mn-3">Г</a></li>
+  <li><a href="#gl-mn-4" id="toc-gl-mn-4" class="nav-link" data-scroll-target="#gl-mn-4">Д</a></li>
+  <li><a href="#gl-mn-5" id="toc-gl-mn-5" class="nav-link" data-scroll-target="#gl-mn-5">Е</a></li>
+  <li><a href="#gl-mn-7" id="toc-gl-mn-7" class="nav-link" data-scroll-target="#gl-mn-7">Ж</a></li>
+  <li><a href="#gl-mn-8" id="toc-gl-mn-8" class="nav-link" data-scroll-target="#gl-mn-8">З</a></li>
+  <li><a href="#gl-mn-9" id="toc-gl-mn-9" class="nav-link" data-scroll-target="#gl-mn-9">И</a></li>
+  <li><a href="#gl-mn-11" id="toc-gl-mn-11" class="nav-link" data-scroll-target="#gl-mn-11">К</a></li>
+  <li><a href="#gl-mn-12" id="toc-gl-mn-12" class="nav-link" data-scroll-target="#gl-mn-12">Л</a></li>
+  <li><a href="#gl-mn-13" id="toc-gl-mn-13" class="nav-link" data-scroll-target="#gl-mn-13">М</a></li>
+  <li><a href="#gl-mn-14" id="toc-gl-mn-14" class="nav-link" data-scroll-target="#gl-mn-14">Н</a></li>
+  <li><a href="#gl-mn-15" id="toc-gl-mn-15" class="nav-link" data-scroll-target="#gl-mn-15">О</a></li>
+  <li><a href="#gl-mn-16" id="toc-gl-mn-16" class="nav-link" data-scroll-target="#gl-mn-16">Ө</a></li>
+  <li><a href="#gl-mn-17" id="toc-gl-mn-17" class="nav-link" data-scroll-target="#gl-mn-17">П</a></li>
+  <li><a href="#gl-mn-18" id="toc-gl-mn-18" class="nav-link" data-scroll-target="#gl-mn-18">Р</a></li>
+  <li><a href="#gl-mn-19" id="toc-gl-mn-19" class="nav-link" data-scroll-target="#gl-mn-19">С</a></li>
+  <li><a href="#gl-mn-20" id="toc-gl-mn-20" class="nav-link" data-scroll-target="#gl-mn-20">Т</a></li>
+  <li><a href="#gl-mn-21" id="toc-gl-mn-21" class="nav-link" data-scroll-target="#gl-mn-21">У</a></li>
+  <li><a href="#gl-mn-22" id="toc-gl-mn-22" class="nav-link" data-scroll-target="#gl-mn-22">Ү</a></li>
+  <li><a href="#gl-mn-23" id="toc-gl-mn-23" class="nav-link" data-scroll-target="#gl-mn-23">Ф</a></li>
+  <li><a href="#gl-mn-24" id="toc-gl-mn-24" class="nav-link" data-scroll-target="#gl-mn-24">Х</a></li>
+  <li><a href="#gl-mn-25" id="toc-gl-mn-25" class="nav-link" data-scroll-target="#gl-mn-25">Ц</a></li>
+  <li><a href="#gl-mn-26" id="toc-gl-mn-26" class="nav-link" data-scroll-target="#gl-mn-26">Ч</a></li>
+  <li><a href="#gl-mn-27" id="toc-gl-mn-27" class="nav-link" data-scroll-target="#gl-mn-27">Ш</a></li>
+  <li><a href="#gl-mn-32" id="toc-gl-mn-32" class="nav-link" data-scroll-target="#gl-mn-32">Э</a></li>
+  <li><a href="#gl-mn-34" id="toc-gl-mn-34" class="nav-link" data-scroll-target="#gl-mn-34">Я</a></li>
+  </ul></li>
+  <li><a href="#gl-en" id="toc-gl-en" class="nav-link" data-scroll-target="#gl-en">Англи – монгол</a>
+  <ul class="collapse">
+  <li><a href="#gl-en-a" id="toc-gl-en-a" class="nav-link" data-scroll-target="#gl-en-a">A</a></li>
+  <li><a href="#gl-en-b" id="toc-gl-en-b" class="nav-link" data-scroll-target="#gl-en-b">B</a></li>
+  <li><a href="#gl-en-c" id="toc-gl-en-c" class="nav-link" data-scroll-target="#gl-en-c">C</a></li>
+  <li><a href="#gl-en-d" id="toc-gl-en-d" class="nav-link" data-scroll-target="#gl-en-d">D</a></li>
+  <li><a href="#gl-en-e" id="toc-gl-en-e" class="nav-link" data-scroll-target="#gl-en-e">E</a></li>
+  <li><a href="#gl-en-f" id="toc-gl-en-f" class="nav-link" data-scroll-target="#gl-en-f">F</a></li>
+  <li><a href="#gl-en-g" id="toc-gl-en-g" class="nav-link" data-scroll-target="#gl-en-g">G</a></li>
+  <li><a href="#gl-en-h" id="toc-gl-en-h" class="nav-link" data-scroll-target="#gl-en-h">H</a></li>
+  <li><a href="#gl-en-i" id="toc-gl-en-i" class="nav-link" data-scroll-target="#gl-en-i">I</a></li>
+  <li><a href="#gl-en-j" id="toc-gl-en-j" class="nav-link" data-scroll-target="#gl-en-j">J</a></li>
+  <li><a href="#gl-en-k" id="toc-gl-en-k" class="nav-link" data-scroll-target="#gl-en-k">K</a></li>
+  <li><a href="#gl-en-l" id="toc-gl-en-l" class="nav-link" data-scroll-target="#gl-en-l">L</a></li>
+  <li><a href="#gl-en-m" id="toc-gl-en-m" class="nav-link" data-scroll-target="#gl-en-m">M</a></li>
+  <li><a href="#gl-en-n" id="toc-gl-en-n" class="nav-link" data-scroll-target="#gl-en-n">N</a></li>
+  <li><a href="#gl-en-o" id="toc-gl-en-o" class="nav-link" data-scroll-target="#gl-en-o">O</a></li>
+  <li><a href="#gl-en-p" id="toc-gl-en-p" class="nav-link" data-scroll-target="#gl-en-p">P</a></li>
+  <li><a href="#gl-en-q" id="toc-gl-en-q" class="nav-link" data-scroll-target="#gl-en-q">Q</a></li>
+  <li><a href="#gl-en-r" id="toc-gl-en-r" class="nav-link" data-scroll-target="#gl-en-r">R</a></li>
+  <li><a href="#gl-en-s" id="toc-gl-en-s" class="nav-link" data-scroll-target="#gl-en-s">S</a></li>
+  <li><a href="#gl-en-t" id="toc-gl-en-t" class="nav-link" data-scroll-target="#gl-en-t">T</a></li>
+  <li><a href="#gl-en-u" id="toc-gl-en-u" class="nav-link" data-scroll-target="#gl-en-u">U</a></li>
+  <li><a href="#gl-en-v" id="toc-gl-en-v" class="nav-link" data-scroll-target="#gl-en-v">V</a></li>
+  <li><a href="#gl-en-w" id="toc-gl-en-w" class="nav-link" data-scroll-target="#gl-en-w">W</a></li>
+  <li><a href="#gl-en-z" id="toc-gl-en-z" class="nav-link" data-scroll-target="#gl-en-z">Z</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-glossary" class="quarto-section-identifier">Нэр томьёоны толь</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Энэ номд хэрэглэсэн нэр томьёог хоёр дарааллаар өгөв: <a href="#gl-mn">монгол цагаан толгойгоор</a>, дараа нь <a href="#gl-en">англи цагаан толгойгоор</a>. Мөрийн төгсгөлийн дугаар нь тухайн нэр томьёог тайлбарласан эсвэл анх хэрэглэсэн хэсэг рүү очно.</p>
+<section id="gl-mn" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="gl-mn">Монгол – англи</h2>
+<section id="gl-mn-0" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-0">А</h3>
+<ul>
+<li><strong>Аалзны тор</strong> (<em>Cobweb</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Автокатализ</strong> (<em>Autocatalysis</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Автоном бус систем</strong> (<em>Nonautonomous system</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Адиабат зайлуулалт</strong> (<em>Adiabatic elimination</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Албадмал осциллятор</strong> (<em>Forced oscillator</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Аллигийн нөлөө</strong> (<em>Allee effect</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Алхмын хэмжээ</strong> (<em>Step size</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Аналитик шийд</strong> (<em>Analytical solution</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Анхны нөхцөл</strong> (<em>Initial condition</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Анхны нөхцөлөөс мэдрэмтгий хамаарал</strong> (<em>Sensitive dependence on initial conditions</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Анхны нөхцөлтэй бодлого</strong> (<em>Initial value problem</em>) — <a href="./2-5.html">2.5</a></li>
+<li><strong>Анхны эргэн ирэлтийн буулгалт</strong> (<em>First-return map</em>) — <a href="./8-5.html">8.5</a></li>
+<li><strong>Аравтын шилжилтийн буулгалт</strong> (<em>Decimal shift map</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Асимптот тогтвортой</strong> (<em>Asymptotically stable</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Аттрактор</strong> (<em>Attractor</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Аттракторыг сэргээн байгуулах</strong> (<em>Attractor reconstruction</em>) — <a href="./12-4.html">12.4</a></li>
+</ul>
+</section>
+<section id="gl-mn-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-1">Б</h3>
+<ul>
+<li><strong>Бистабиль (хоёр тогтвортой төлөвт)</strong> (<em>Bistable</em>) — <a href="./2-7.html">2.7</a></li>
+<li><strong>Битүү муруйн индекс</strong> (<em>Index of a closed curve</em>) — <a href="./6-8.html">6.8</a></li>
+<li><strong>Битүү орбит</strong> (<em>Closed orbit</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Бифуркац</strong> (<em>Bifurcation</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Бифуркацын муруй</strong> (<em>Bifurcation curve</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Бөхсөн зангилаа</strong> (<em>Degenerate node</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Бөхсөн Хопфын бифуркац</strong> (<em>Degenerate Hopf bifurcation</em>) — <a href="./8-2.html">8.2</a></li>
+<li><strong>Буулгалт</strong> (<em>Map</em>) — <a href="./10-0.html">10.0</a></li>
+<li><strong>Буултын давтамж</strong> (<em>Compromise frequency</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Буцах цэг</strong> (<em>Cusp point</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Буцах цэгийн катастроф</strong> (<em>Cusp catastrophe</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Бүгд бүгдтэй холбоос</strong> (<em>All-to-all coupling</em>) — <a href="./13-1.html">13.1</a></li>
+<li><strong>Бүрэн граф</strong> (<em>Complete graph</em>) — <a href="./13-1.html">13.1</a></li>
+<li><strong>Бүтцийн тогтворжилт</strong> (<em>Structural stability</em>) — <a href="./6-3.html">6.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-2">В</h3>
+<ul>
+<li><strong>Ван дер Полийн тэгшитгэл</strong> (<em>Van der Pol equation</em>) — <a href="./7-1.html">7.1</a></li>
+<li><strong>Вектор орон</strong> (<em>Vector field</em>) — <a href="./2-1.html">2.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-3">Г</h3>
+<ul>
+<li><strong>Гайхалтай аттрактор</strong> (<em>Strange attractor</em>) — <a href="./1-1.html">1.1</a></li>
+<li><strong>Гайхалтай түлхэгч</strong> (<em>Strange repeller</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Гамильтоны систем</strong> (<em>Hamiltonian system</em>) — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Гетероклиник траектори</strong> (<em>Heteroclinic trajectory</em>) — <a href="./6-6.html">6.6</a></li>
+<li><strong>Гетероклиник цикл</strong> (<em>Heteroclinic cycle</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Гипербол үл хөдлөх цэг</strong> (<em>Hyperbolic fixed point</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Гистерезис</strong> (<em>Hysteresis</em>) — <a href="./3-4.html">3.4</a></li>
+<li><strong>Гликолиз</strong> (<em>Glycolysis</em>) — <a href="./7-3.html">7.3</a></li>
+<li><strong>Глобал бифуркац</strong> (<em>Global bifurcation</em>) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Глобал тогтвортой</strong> (<em>Globally stable</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Гомеоморфизм</strong> (<em>Homeomorphism</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Гомоклиник орбит</strong> (<em>Homoclinic orbit</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Гомоклиник (эмээл–гогцооны) бифуркац</strong> (<em>Homoclinic (saddle-loop) bifurcation</em>) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Гомперцийн хууль</strong> (<em>Gompertz law</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Градиент систем</strong> (<em>Gradient system</em>) — <a href="./7-2.html">7.2</a></li>
+<li><strong>Гулсагч осцилляторууд</strong> (<em>Drifting oscillators</em>) — <a href="./13-4.html">13.4</a></li>
+<li><strong>Гурван навчит зангидаа</strong> (<em>Trefoil knot</em>) — <a href="./8-6.html">8.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-4">Д</h3>
+<ul>
+<li><strong>Даац</strong> (<em>Carrying capacity</em>) — <a href="./2-3.html">2.3</a></li>
+<li><strong>Давталтат буулгалт</strong> (<em>Iterated map</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Давталтын хэв маяг (тэмдэгт дараалал)</strong> (<em>Iteration pattern (symbol sequence)</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Давтамжийн зөрүү (дунджаас)</strong> (<em>Detuning</em>) — <a href="./13-3.html">13.3</a></li>
+<li><strong>Далайцын тэгшитгэлүүд</strong> (<em>Amplitude equations</em>) — <a href="./9-1.html">9.1</a></li>
+<li><strong>Диагоналийн үндэслэл</strong> (<em>Diagonal argument</em>) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Дикритик зангилаа (од)</strong> (<em>Star node</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Динамик</strong> (<em>Dynamics</em>) — <a href="./1-0.html">1.0</a></li>
+<li><strong>Диссипатив систем</strong> (<em>Dissipative system</em>) — <a href="./9-2.html">9.2</a></li>
+<li><strong>Дохио далдлах</strong> (<em>Signal masking</em>) — <a href="./9-6.html">9.6</a></li>
+<li><strong>Дундаж талбайн холбоос</strong> (<em>Mean-field coupling</em>) — <a href="./13-3.html">13.3</a></li>
+<li><strong>Дундажлалын арга</strong> (<em>Method of averaging</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Дундажласан тэгшитгэл</strong> (<em>Averaged equations</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Дуффингийн тэгшитгэл</strong> (<em>Duffing equation</em>) — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Дэлгэмэл төлөв</strong> (<em>Splay state</em>) — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Дээд гармоник</strong> (<em>Higher harmonics</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Дюлакийн шалгуур</strong> (<em>Dulac’s criterion</em>) — <a href="./7-2.html">7.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-5">Е</h3>
+<ul>
+<li><strong>Ердийн дифференциал тэгшитгэл</strong> (<em>Ordinary differential equation</em>) — <a href="./1-2.html">1.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-7" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-7">Ж</h3>
+<ul>
+<li><strong>Жигд бус осциллятор</strong> (<em>Nonuniform oscillator</em>) — <a href="./4-3.html">4.3</a></li>
+<li><strong>Жигд осциллятор</strong> (<em>Uniform oscillator</em>) — <a href="./4-2.html">4.2</a></li>
+<li><strong>Жозефсоны контакт</strong> (<em>Josephson junction</em>) — <a href="./4-6.html">4.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-8" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-8">З</h3>
+<ul>
+<li><strong>Заагийн тохиолдол</strong> (<em>Borderline case</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Завсарлагат хаос</strong> (<em>Intermittent chaos</em>) — <a href="./9-5.html">9.5</a></li>
+<li><strong>Завсарлагат чанар</strong> (<em>Intermittency</em>) — <a href="./10-4.html">10.4</a></li>
+<li><strong>Замхралтай</strong> (<em>Damped</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Зангилаа</strong> (<em>Node</em>) — <a href="./5-1.html">5.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-9" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-9">И</h3>
+<ul>
+<li><strong>Ижил фазын шийд</strong> (<em>In-phase solution</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Изингийн загвар</strong> (<em>Ising model</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Инвариант олонлог</strong> (<em>Invariant set</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Индексийн онол</strong> (<em>Index theory</em>) — <a href="./6-8.html">6.8</a></li>
+<li><strong>Инжрийн мод</strong> (<em>Figtree</em>) — <a href="./10-7.html">10.7</a></li>
+<li><strong>Интеграл-дифференциал тэгшитгэл</strong> (<em>Integro-differential equation</em>) — <a href="./9-1.html">9.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-11" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-11">К</h3>
+<ul>
+<li><strong>Канторын олонлог</strong> (<em>Cantor set</em>) — <a href="./11-2.html">11.2</a></li>
+<li><strong>Катастроф</strong> (<em>Catastrophe</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Квази үелэх</strong> (<em>Quasiperiodic</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Когерент бус төлөв</strong> (<em>Incoherent state</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Когерент салаа</strong> (<em>Coherent branch</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Комплекс эрэмбийн параметр</strong> (<em>Complex order parameter</em>) — <a href="./13-2.html">13.2</a></li>
+<li><strong>Консерватив систем</strong> (<em>Conservative system</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Корреляцын хэмжээс</strong> (<em>Correlation dimension</em>) — <a href="./11-5.html">11.5</a></li>
+<li><strong>Ко-хэмжээс 2 бифуркац</strong> (<em>Codimension-2 bifurcation</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Кошийн (Лоренцын) тархалт</strong> (<em>Cauchy (Lorentzian) distribution</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Критик гүйдэл</strong> (<em>Critical current</em>) — <a href="./4-6.html">4.6</a></li>
+<li><strong>Критик удаашрал</strong> (<em>Critical slowing down</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Критик холбоос</strong> (<em>Critical coupling</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Курамотогийн загвар</strong> (<em>Kuramoto model</em>) — <a href="./13-1.html">13.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-12" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-12">Л</h3>
+<ul>
+<li><strong>Лазерын босго</strong> (<em>Laser threshold</em>) — <a href="./3-3.html">3.3</a></li>
+<li><strong>Лиссажугийн дүрс</strong> (<em>Lissajous figure</em>) — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Логистик буулгалт</strong> (<em>Logistic map</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Логистик тэгшитгэл</strong> (<em>Logistic equation</em>) — <a href="./2-3.html">2.3</a></li>
+<li><strong>Лозийн буулгалт</strong> (<em>Lozi map</em>) — <a href="./12-ex.html">12 дасгал</a></li>
+<li><strong>Локал тогтвортой</strong> (<em>Locally stable</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Лоренцийн буулгалт</strong> (<em>Lorenz map</em>) — <a href="./9-4.html">9.4</a></li>
+<li><strong>Лоренцийн огтлол</strong> (<em>Lorenz section</em>) — <a href="./12-3.html">12.3</a></li>
+<li><strong>Лоренцийн тэгшитгэл</strong> (<em>Lorenz equations</em>) — <a href="./9-0.html">9.0</a></li>
+<li><strong>Лотка–Вольтеррын загвар</strong> (<em>Lotka–Volterra model</em>) — <a href="./6-4.html">6.4</a></li>
+<li><strong>Льенарын тэгшитгэл</strong> (<em>Liénard’s equation</em>) — <a href="./7-4.html">7.4</a></li>
+<li><strong>Льенарын хавтгай</strong> (<em>Liénard plane</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Ляпуновын илтгэгч</strong> (<em>Liapunov exponent</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Ляпуновын утгаар тогтвортой</strong> (<em>Liapunov stable</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Ляпуновын функц</strong> (<em>Liapunov function</em>) — <a href="./7-2.html">7.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-13" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-13">М</h3>
+<ul>
+<li><strong>Майхан буулгалт</strong> (<em>Tent map</em>) — <a href="./9-ex.html">9 дасгал</a></li>
+<li><strong>Масс үйлчлэлийн хууль</strong> (<em>Law of mass action</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Масштабын муж</strong> (<em>Scaling region</em>) — <a href="./11-5.html">11.5</a></li>
+<li><strong>Масштабын хууль</strong> (<em>Scaling law</em>) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Матьегийн тэгшитгэл</strong> (<em>Mathieu equation</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Махчин–идшийн загвар</strong> (<em>Predator–prey model</em>) — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Мельниковын арга</strong> (<em>Melnikov’s method</em>) — <a href="./8-5.html">8.5</a></li>
+<li><strong>Менгерийн хөвөн</strong> (<em>Menger sponge</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Мөр (матрицын)</strong> (<em>Trace</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Мультифрактал</strong> (<em>Multifractal</em>) — <a href="./11-5.html">11.5</a></li>
+<li><strong>Мультифрактал спектр</strong> (<em>Multifractal spectrum</em>) — <a href="./11-5.html">11.5</a></li>
+<li><strong>Мушгиа</strong> (<em>Spiral</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Мушгирсан төлөв</strong> (<em>Twisted state</em>) — <a href="./13-ex.html">13 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-14" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-14">Н</h3>
+<ul>
+<li><strong>Налуугийн орон</strong> (<em>Slope field</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Нарийн цувилттай буулгалт</strong> (<em>Pastry map</em>) — <a href="./12-1.html">12.1</a></li>
+<li><strong>Нарийсал</strong> (<em>Bottleneck</em>) — <a href="./4-3.html">4.3</a></li>
+<li><strong>Нислэгийн хугацаа</strong> (<em>Time of flight</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Нормал хэлбэр</strong> (<em>Normal form</em>) — <a href="./3-1.html">3.1</a></li>
+<li><strong>Нугаралт</strong> (<em>Buckling</em>) — <a href="./3-0.html">3.0</a></li>
+<li><strong>Ньютоны арга</strong> (<em>Newton’s method</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Нэг оройтой буулгалт</strong> (<em>Unimodal map</em>) — <a href="./10-6.html">10.6</a></li>
+<li><strong>Нэг хэмжээст буулгалт</strong> (<em>One-dimensional map</em>) — <a href="./10-0.html">10.0</a></li>
+<li><strong>Нэг хэмжээст (нэгдүгээр эрэмбийн) систем</strong> (<em>One-dimensional (first-order) system</em>) — <a href="./2-0.html">2.0</a></li>
+<li><strong>Нэгдүгээр интеграл</strong> (<em>First integral</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Нэгэн холбоост</strong> (<em>Simply connected</em>) — <a href="./7-2.html">7.2</a></li>
+<li><strong>Нягт орбит</strong> (<em>Dense orbit</em>) — <a href="./8-6.html">8.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-15" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-15">О</h3>
+<ul>
+<li><strong>Огтлолын гадаргуу</strong> (<em>Surface of section</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Олшрол</strong> (<em>Outbreak</em>) — <a href="./3-7.html">3.7</a></li>
+<li><strong>Орбит</strong> (<em>Orbit</em>) — <a href="./10-0.html">10.0</a></li>
+<li><strong>Орбитын диаграмм</strong> (<em>Orbit diagram</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Ороолтын тоо</strong> (<em>Winding number</em>) — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Осциллятор</strong> (<em>Oscillator</em>) — <a href="./1-1.html">1.1</a></li>
+<li><strong>Отт–Антонсены анзац</strong> (<em>Ott–Antonsen ansatz</em>) — <a href="./13-ex.html">13 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-16" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-16">Ө</h3>
+<ul>
+<li><strong>Өдөөгддөг систем</strong> (<em>Excitable system</em>) — <a href="./4-ex.html">4 дасгал</a></li>
+<li><strong>Өнцөг давтамж</strong> (<em>Angular frequency</em>) — <a href="./4-2.html">4.2</a></li>
+<li><strong>Өөрийгөө тэтгэх хэлбэлзэл</strong> (<em>Self-sustained oscillation</em>) — <a href="./7-0.html">7.0</a></li>
+<li><strong>Өөртэйгөө нийцтэй</strong> (<em>Self-consistency</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Өөртэйгөө төстэй чанар</strong> (<em>Self-similarity</em>) — <a href="./10-7.html">10.7</a></li>
+<li><strong>Өрсөлдөөнт шахан гаргалтын зарчим</strong> (<em>Principle of competitive exclusion</em>) — <a href="./6-4.html">6.4</a></li>
+<li><strong>Өсөлтийн хурд</strong> (<em>Growth rate</em>) — <a href="./2-3.html">2.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-17" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-17">П</h3>
+<ul>
+<li><strong>Параметрийн огторгуй</strong> (<em>Parameter space</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Популяц</strong> (<em>Population</em>) — <a href="./2-3.html">2.3</a></li>
+<li><strong>Потенциал</strong> (<em>Potential</em>) — <a href="./2-7.html">2.7</a></li>
+<li><strong>Потенциал энерги</strong> (<em>Potential energy</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Прандтлийн тоо</strong> (<em>Prandtl number</em>) — <a href="./9-2.html">9.2</a></li>
+<li><strong>Пуанкаре–Бендиксоны теорем</strong> (<em>Poincaré–Bendixson theorem</em>) — <a href="./6-2.html">6.2</a></li>
+<li><strong>Пуанкарегийн буулгалт</strong> (<em>Poincaré map</em>) — <a href="./8-5.html">8.5</a></li>
+<li><strong>Пуанкарегийн огтлол</strong> (<em>Poincaré section</em>) — <a href="./12-3.html">12.3</a></li>
+<li><strong>Пуанкаре–Линдштедтийн арга</strong> (<em>Poincaré–Lindstedt method</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-18" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-18">Р</h3>
+<ul>
+<li><strong>Регуляр хөндөлтийн онол</strong> (<em>Regular perturbation theory</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Резонансын хүч</strong> (<em>Resonant forcing</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Релаксацын хэлбэлзэл</strong> (<em>Relaxation oscillation</em>) — <a href="./7-5.html">7.5</a></li>
+<li><strong>Ренормчлол</strong> (<em>Renormalization</em>) — <a href="./1-1.html">1.1</a></li>
+<li><strong>Рёсслерийн систем</strong> (<em>Rössler system</em>) — <a href="./10-6.html">10.6</a></li>
+<li><strong>Рунге–Куттын арга</strong> (<em>Runge–Kutta method</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Рэлейн тоо</strong> (<em>Rayleigh number</em>) — <a href="./9-1.html">9.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-19" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-19">С</h3>
+<ul>
+<li><strong>Саармаг тогтвортой</strong> (<em>Neutrally stable</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Савлалт</strong> (<em>Libration</em>) — <a href="./6-7.html">6.7</a></li>
+<li><strong>Сайжруулсан Эйлерийн арга</strong> (<em>Improved Euler method</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Санамсаргүй граф</strong> (<em>Random graph</em>) — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Санамсаргүй фрактал</strong> (<em>Random fractal</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Секуляр гишүүн</strong> (<em>Secular term</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Сепаратрис</strong> (<em>Separatrix</em>) — <a href="./6-4.html">6.4</a></li>
+<li><strong>Серпинскийн хивс</strong> (<em>Sierpinski carpet</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Сигмоид</strong> (<em>Sigmoid</em>) — <a href="./2-3.html">2.3</a></li>
+<li><strong>Сингуляр хөндөлтийн онол</strong> (<em>Singular perturbation theory</em>) — <a href="./3-5.html">3.5</a></li>
+<li><strong>Сингуляр хязгаар</strong> (<em>Singular limit</em>) — <a href="./3-5.html">3.5</a></li>
+<li><strong>Синусын буулгалт</strong> (<em>Sine map</em>) — <a href="./10-6.html">10.6</a></li>
+<li><strong>Синхрончлогдсон хаос</strong> (<em>Synchronized chaos</em>) — <a href="./9-6.html">9.6</a></li>
+<li><strong>Синхрончлол</strong> (<em>Synchronization</em>) — <a href="./4-5.html">4.5</a></li>
+<li><strong>Смейлийн тах</strong> (<em>Smale horseshoe</em>) — <a href="./12-ex.html">12 дасгал</a></li>
+<li><strong>Стандарт буулгалт</strong> (<em>Standard map</em>) — <a href="./12-ex.html">12 дасгал</a></li>
+<li><strong>Субкритик</strong> (<em>Subcritical</em>) — <a href="./3-4.html">3.4</a></li>
+<li><strong>Субкритик Хопфын бифуркац</strong> (<em>Subcritical Hopf bifurcation</em>) — <a href="./8-2.html">8.2</a></li>
+<li><strong>Сул шугаман бус осциллятор</strong> (<em>Weakly nonlinear oscillator</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Сунгалт ба нугалалт</strong> (<em>Stretching and folding</em>) — <a href="./12-1.html">12.1</a></li>
+<li><strong>Суперкритик</strong> (<em>Supercritical</em>) — <a href="./3-4.html">3.4</a></li>
+<li><strong>Суперкритик Хопфын бифуркац</strong> (<em>Supercritical Hopf bifurcation</em>) — <a href="./8-2.html">8.2</a></li>
+<li><strong>Суперпозиц</strong> (<em>Superposition</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Супертогтвортой</strong> (<em>Superstable</em>) — <a href="./10-1.html">10.1</a></li>
+<li><strong>Сүнс (үл хөдлөх цэгийн үлдэгдэл)</strong> (<em>Ghost</em>) — <a href="./4-3.html">4.3</a></li>
+<li><strong>Сэргээх хүч</strong> (<em>Restoring force</em>) — <a href="./2-6.html">2.6</a></li>
+<li><strong>Сэрээ хэлбэрийн бифуркац</strong> (<em>Pitchfork bifurcation</em>) — <a href="./3-4.html">3.4</a></li>
+</ul>
+</section>
+<section id="gl-mn-20" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-20">Т</h3>
+<ul>
+<li><strong>Талбай хадгалах буулгалт</strong> (<em>Area-preserving map</em>) — <a href="./12-1.html">12.1</a></li>
+<li><strong>Талбай шахах буулгалт</strong> (<em>Area-contracting map</em>) — <a href="./12-2.html">12.2</a></li>
+<li><strong>Талхчны буулгалт</strong> (<em>Baker’s map</em>) — <a href="./12-1.html">12.1</a></li>
+<li><strong>Тарган фрактал</strong> (<em>Fat fractal</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Тасралтгүйн тэгшитгэл</strong> (<em>Continuity equation</em>) — <a href="./9-1.html">9.1</a></li>
+<li><strong>Татагдах муж</strong> (<em>Basin of attraction</em>) — <a href="./6-4.html">6.4</a></li>
+<li><strong>Татагдах мужийн фрактал хил</strong> (<em>Fractal basin boundary</em>) — <a href="./12-5.html">12.5</a></li>
+<li><strong>Татагдах мужийн хил</strong> (<em>Basin boundary</em>) — <a href="./6-4.html">6.4</a></li>
+<li><strong>Татагч үл хөдлөх цэг</strong> (<em>Attracting fixed point</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Татагч хязгаарын цикл</strong> (<em>Attracting limit cycle</em>) — <a href="./7-0.html">7.0</a></li>
+<li><strong>Тахал</strong> (<em>Epidemic</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Тогтворгүй үл хөдлөх цэг</strong> (<em>Unstable fixed point</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Тогтворгүй цогцлон</strong> (<em>Unstable manifold</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Тогтворжилтын диаграмм</strong> (<em>Stability diagram</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Тогтворжилтын солилцоо</strong> (<em>Exchange of stabilities</em>) — <a href="./3-2.html">3.2</a></li>
+<li><strong>Тогтворжсон төлөв</strong> (<em>Steady state</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Тогтворжсон хурд</strong> (<em>Terminal velocity</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Тогтвортой үл хөдлөх цэг</strong> (<em>Stable fixed point</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Тогтвортой цогцлон</strong> (<em>Stable manifold</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Тоймлолтын алдаа</strong> (<em>Round-off error</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Тойрог дээрх вектор орон</strong> (<em>Vector field on the circle</em>) — <a href="./4-0.html">4.0</a></li>
+<li><strong>Тоологдох олонлог</strong> (<em>Countable set</em>) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Тоологдохгүй олонлог</strong> (<em>Uncountable set</em>) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Тоон интегралчлал</strong> (<em>Numerical integration</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Топологийн Канторын олонлог</strong> (<em>Topological Cantor set</em>) — <a href="./11-3.html">11.3</a></li>
+<li><strong>Топологийн эквивалент чанар</strong> (<em>Topological equivalence</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Тор</strong> (<em>Torus</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Торын зангидаа</strong> (<em>Torus knot</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Төв</strong> (<em>Center</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Төвийн цогцлонгийн онол</strong> (<em>Center manifold theory</em>) — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Төгс бус байдлын параметр</strong> (<em>Imperfection parameter</em>) — <a href="./3-6.html">3.6</a></li>
+<li><strong>Төгсгөлгүй үет бифуркац</strong> (<em>Infinite-period bifurcation</em>) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Төлөв</strong> (<em>State</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Төстэй байдлын хэмжээс</strong> (<em>Similarity dimension</em>) — <a href="./11-3.html">11.3</a></li>
+<li><strong>Траектори</strong> (<em>Trajectory</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Транскритик бифуркац</strong> (<em>Transcritical bifurcation</em>) — <a href="./3-2.html">3.2</a></li>
+<li><strong>Трикритик бифуркац</strong> (<em>Tricritical bifurcation</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Туйлын координат</strong> (<em>Polar coordinates</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Тухайн уламжлалт дифференциал тэгшитгэл</strong> (<em>Partial differential equation</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Түгжигдэх босго</strong> (<em>Locking threshold</em>) — <a href="./13-5.html">13.5</a></li>
+<li><strong>Түлхэгч</strong> (<em>Repeller</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Тэг изоклин</strong> (<em>Nullcline</em>) — <a href="./6-1.html">6.1</a></li>
+<li><strong>Тэг хувийн утгын бифуркац</strong> (<em>Zero-eigenvalue bifurcation</em>) — <a href="./8-1.html">8.1</a></li>
+<li><strong>Тэгш хэм</strong> (<em>Symmetry</em>) — <a href="./3-4.html">3.4</a></li>
+<li><strong>Тэнцвэрийн шийд</strong> (<em>Equilibrium solution</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Тэсрэлт (төгсгөлөг хугацаанд)</strong> (<em>Blow-up</em>) — <a href="./2-5.html">2.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-21" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-21">У</h3>
+<ul>
+<li><strong>Угаалгын самбарын потенциал</strong> (<em>Washboard potential</em>) — <a href="./4-ex.html">4 дасгал</a></li>
+<li><strong>Удаан өөрчлөгдөх далайц ба фаз</strong> (<em>Slowly-varying amplitude and phase</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Универсал дараалал (U-дараалал)</strong> (<em>U-sequence</em>) — <a href="./10-6.html">10.6</a></li>
+<li><strong>Универсал функц</strong> (<em>Universal function</em>) — <a href="./10-7.html">10.7</a></li>
+<li><strong>Универсал чанар</strong> (<em>Universality</em>) — <a href="./1-1.html">1.1</a></li>
+<li><strong>Урсгал</strong> (<em>Flow</em>) — <a href="./2-1.html">2.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-22" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-22">Ү</h3>
+<ul>
+<li><strong>Үе хоёрчлогдолт</strong> (<em>Period-doubling</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Үе хоёрчлогдох бифуркац</strong> (<em>Period-doubling bifurcation</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Үелэх бус</strong> (<em>Aperiodic</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Үелэх цонх</strong> (<em>Periodic window</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Үелэх шийд</strong> (<em>Periodic solution</em>) — <a href="./2-6.html">2.6</a></li>
+<li><strong>Үет цикл (p үет)</strong> (<em>Period-p cycle</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Үл хөдлөх цэг</strong> (<em>Fixed point</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Үржигдэхүүн</strong> (<em>Multiplier</em>) — <a href="./10-1.html">10.1</a></li>
+<li><strong>Үүсгэгч</strong> (<em>Source</em>) — <a href="./2-1.html">2.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-23" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-23">Ф</h3>
+<ul>
+<li><strong>Фазаараа түгжигдсэн осцилляторууд</strong> (<em>Phase-locked oscillators</em>) — <a href="./13-4.html">13.4</a></li>
+<li><strong>Фазын гулсалт</strong> (<em>Phase drift</em>) — <a href="./4-5.html">4.5</a></li>
+<li><strong>Фазын зөрүү</strong> (<em>Phase difference</em>) — <a href="./4-2.html">4.2</a></li>
+<li><strong>Фазын зураг</strong> (<em>Phase portrait</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Фазын когерент чанар</strong> (<em>Phase coherence</em>) — <a href="./13-2.html">13.2</a></li>
+<li><strong>Фазын огторгуй</strong> (<em>Phase space</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Фазын түгжилт</strong> (<em>Phase locking</em>) — <a href="./4-5.html">4.5</a></li>
+<li><strong>Фазын хавтгай</strong> (<em>Phase plane</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Фазын цэг</strong> (<em>Phase point</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Фазын шилжилт</strong> (<em>Phase transition</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Фазын шингэн</strong> (<em>Phase fluid</em>) — <a href="./2-2.html">2.2</a></li>
+<li><strong>Ферромагнит</strong> (<em>Ferromagnet</em>) — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Флип бифуркац</strong> (<em>Flip bifurcation</em>) — <a href="./10-3.html">10.3</a></li>
+<li><strong>Фон Кохын муруй</strong> (<em>von Koch curve</em>) — <a href="./11-3.html">11.3</a></li>
+<li><strong>Фрактал</strong> (<em>Fractal</em>) — <a href="./1-0.html">1.0</a></li>
+<li><strong>Функциональ тэгшитгэл</strong> (<em>Functional equation</em>) — <a href="./10-7.html">10.7</a></li>
+<li><strong>Фурьегийн коэффициентүүд</strong> (<em>Fourier coefficients</em>) — <a href="./7-6.html">7.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-24" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-24">Х</h3>
+<ul>
+<li><strong>Хагас тогтвортой</strong> (<em>Half-stable</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Хагас тогтвортой хязгаарын цикл</strong> (<em>Half-stable limit cycle</em>) — <a href="./7-0.html">7.0</a></li>
+<li><strong>Хадгалагдах хэмжигдэхүүн</strong> (<em>Conserved quantity</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Хазайлтын гүйдэл</strong> (<em>Bias current</em>) — <a href="./4-6.html">4.6</a></li>
+<li><strong>Хайрцган хэмжээс (багтаамж)</strong> (<em>Box dimension (capacity)</em>) — <a href="./11-4.html">11.4</a></li>
+<li><strong>Хамтын төрх</strong> (<em>Collective behavior</em>) — <a href="./13-0.html">13.0</a></li>
+<li><strong>Хаос</strong> (<em>Chaos</em>) — <a href="./1-0.html">1.0</a></li>
+<li><strong>Хаост аттрактор</strong> (<em>Chaotic attractor</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Хаост систем</strong> (<em>Chaotic system</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Характеристик тэгшитгэл</strong> (<em>Characteristic equation</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Характеристик (Флокегийн) үржигдэхүүн</strong> (<em>Characteristic (Floquet) multiplier</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Харилцан нэг утгатай харгалзаа</strong> (<em>One-to-one correspondence</em>) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Хартман–Гробманы теорем</strong> (<em>Hartman–Grobman theorem</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Хатуурах / зөөлрөх пүрш</strong> (<em>Hardening / softening spring</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Хаусдорфын хэмжээс</strong> (<em>Hausdorff dimension</em>) — <a href="./11-4.html">11.4</a></li>
+<li><strong>Хашигч муж</strong> (<em>Trapping region</em>) — <a href="./7-3.html">7.3</a></li>
+<li><strong>Химийн осциллятор</strong> (<em>Chemical oscillator</em>) — <a href="./8-3.html">8.3</a></li>
+<li><strong>Хоёр дахин давтсан буулгалт</strong> (<em>Second-iterate map</em>) — <a href="./10-3.html">10.3</a></li>
+<li><strong>Хоёр нүдний өрсөлдөөн</strong> (<em>Binocular rivalry</em>) — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Хоёр нүхтэй потенциал</strong> (<em>Double-well potential</em>) — <a href="./2-7.html">2.7</a></li>
+<li><strong>Хоёр хугацааны арга</strong> (<em>Two-timing</em>) — <a href="./7-6.html">7.6</a></li>
+<li><strong>Хоёртын шилжилтийн буулгалт</strong> (<em>Binary shift map</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Холбоост осцилляторууд</strong> (<em>Coupled oscillators</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Холбоосын хүч</strong> (<em>Coupling strength</em>) — <a href="./8-6.html">8.6</a></li>
+<li><strong>Хопфын бифуркац</strong> (<em>Hopf bifurcation</em>) — <a href="./8-2.html">8.2</a></li>
+<li><strong>Хоргодох түвшин</strong> (<em>Refuge level</em>) — <a href="./3-7.html">3.7</a></li>
+<li><strong>Хосмог чанар</strong> (<em>Conjugacy</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Хөндөлт</strong> (<em>Perturbation</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Хөршлөлийн матриц</strong> (<em>Adjacency matrix</em>) — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Хөтлөгчтэй хоёр нүхтэй осциллятор</strong> (<em>Forced double-well oscillator</em>) — <a href="./12-5.html">12.5</a></li>
+<li><strong>Хөтлөлт</strong> (<em>Entrainment</em>) — <a href="./4-5.html">4.5</a></li>
+<li><strong>Хөтлөлтийн муж</strong> (<em>Range of entrainment</em>) — <a href="./4-5.html">4.5</a></li>
+<li><strong>Хувийн вектор</strong> (<em>Eigenvector</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Хувийн давтамж</strong> (<em>Natural frequency</em>) — <a href="./13-1.html">13.1</a></li>
+<li><strong>Хувийн утга</strong> (<em>Eigenvalue</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Хувийн чиглэл (удаан / хурдан)</strong> (<em>Eigendirection (slow / fast)</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Хувийн шийд</strong> (<em>Eigensolution</em>) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Хувьсагч ялгах арга</strong> (<em>Separation of variables</em>) — <a href="./2-5.html">2.5</a></li>
+<li><strong>Хугацааг эргүүлэх тэгш хэм</strong> (<em>Time-reversal symmetry</em>) — <a href="./6-6.html">6.6</a></li>
+<li><strong>Хугацааны масштабын ялгаа</strong> (<em>Separation of time scales</em>) — <a href="./3-7.html">3.7</a></li>
+<li><strong>Хугацааны характеристик масштаб</strong> (<em>Characteristic time scale</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Хугацааны хоцролт</strong> (<em>Time delay</em>) — <a href="./12-4.html">12.4</a></li>
+<li><strong>Хугацааны хязгаар</strong> (<em>Time horizon</em>) — <a href="./9-3.html">9.3</a></li>
+<li><strong>Хугацааны цуваа</strong> (<em>Time series</em>) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Хэлбэлзэл</strong> (<em>Oscillation</em>) — <a href="./2-6.html">2.6</a></li>
+<li><strong>Хэмжүүр</strong> (<em>Measure</em>) — <a href="./11-2.html">11.2</a></li>
+<li><strong>Хэмжээс</strong> (<em>Dimension</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Хэмжээсгүй бүлэг</strong> (<em>Dimensionless group</em>) — <a href="./3-5.html">3.5</a></li>
+<li><strong>Хэсэгчлэн түгжигдсэн төлөв</strong> (<em>Partially locked state</em>) — <a href="./13-4.html">13.4</a></li>
+<li><strong>Хэт дамжуулагч</strong> (<em>Superconductor</em>) — <a href="./4-6.html">4.6</a></li>
+<li><strong>Хэт замхралтай дүүжин</strong> (<em>Overdamped pendulum</em>) — <a href="./4-4.html">4.4</a></li>
+<li><strong>Хэт замхралтай систем</strong> (<em>Overdamped system</em>) — <a href="./2-6.html">2.6</a></li>
+<li><strong>Хэт замхралтай хязгаар</strong> (<em>Overdamped limit</em>) — <a href="./3-5.html">3.5</a></li>
+<li><strong>Хязгаарын цикл</strong> (<em>Limit cycle</em>) — <a href="./1-3.html">1.3</a></li>
+<li><strong>Хямрал</strong> (<em>Crisis</em>) — <a href="./10-ex.html">10 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-25" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-25">Ц</h3>
+<ul>
+<li><strong>Цасан ширхгийн муруй</strong> (<em>Snowflake curve</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Циклийн граф</strong> (<em>Cycle graph</em>) — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Циклийн эмээл–зангилааны бифуркац (нугалаа)</strong> (<em>Saddle-node bifurcation of cycles (fold)</em>) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Цор ганц биш байх</strong> (<em>Nonuniqueness</em>) — <a href="./2-5.html">2.5</a></li>
+<li><strong>Цохилт</strong> (<em>Beats</em>) — <a href="./4-2.html">4.2</a></li>
+<li><strong>Цэгэн хэмжээс</strong> (<em>Pointwise dimension</em>) — <a href="./11-5.html">11.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-26" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-26">Ч</h3>
+<ul>
+<li><strong>Чадал (олонлогийн)</strong> (<em>Cardinality</em>) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Чиглэлийн орон</strong> (<em>Direction field</em>) — <a href="./6-1.html">6.1</a></li>
+<li><strong>Чөтгөрийн шат</strong> (<em>Devil’s staircase</em>) — <a href="./11-ex.html">11 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-27" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-27">Ш</h3>
+<ul>
+<li><strong>Шигтгээний хэмжээс</strong> (<em>Embedding dimension</em>) — <a href="./12-4.html">12.4</a></li>
+<li><strong>Шийд оршин байх ба цор ганц байх</strong> (<em>Existence and uniqueness of solutions</em>) — <a href="./2-5.html">2.5</a></li>
+<li><strong>Шилжилтийн үе</strong> (<em>Transient</em>) — <a href="./2-6.html">2.6</a></li>
+<li><strong>Шилжилтийн хаос</strong> (<em>Transient chaos</em>) — <a href="./9-5.html">9.5</a></li>
+<li><strong>Шингээгч</strong> (<em>Sink</em>) — <a href="./2-1.html">2.1</a></li>
+<li><strong>Шугаман бус систем</strong> (<em>Nonlinear system</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Шугаман систем</strong> (<em>Linear system</em>) — <a href="./1-2.html">1.2</a></li>
+<li><strong>Шугаман тогтворжилтын шинжилгээ</strong> (<em>Linear stability analysis</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Шугаманчилсан буулгалт</strong> (<em>Linearized map</em>) — <a href="./10-1.html">10.1</a></li>
+<li><strong>Шугаманчилсан Пуанкарегийн буулгалт</strong> (<em>Linearized Poincaré map</em>) — <a href="./8-7.html">8.7</a></li>
+<li><strong>Шугаманчилсан систем</strong> (<em>Linearized system</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Шугаманчлал</strong> (<em>Linearization</em>) — <a href="./2-4.html">2.4</a></li>
+<li><strong>Шуугиант үелэх чанар</strong> (<em>Noisy periodicity</em>) — <a href="./9-5.html">9.5</a></li>
+<li><strong>Шүргэлтийн бифуркац</strong> (<em>Tangent bifurcation</em>) — <a href="./10-4.html">10.4</a></li>
+</ul>
+</section>
+<section id="gl-mn-32" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-32">Э</h3>
+<ul>
+<li><strong>Эерэг тодорхойлогдсон</strong> (<em>Positive definite</em>) — <a href="./7-2.html">7.2</a></li>
+<li><strong>Эзлэхүүний агшилт</strong> (<em>Volume contraction</em>) — <a href="./9-2.html">9.2</a></li>
+<li><strong>Эйлерийн арга</strong> (<em>Euler’s method</em>) — <a href="./2-8.html">2.8</a></li>
+<li><strong>Эллипс интеграл</strong> (<em>Elliptic integral</em>) — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Эмээл–зангилааны бифуркац</strong> (<em>Saddle-node bifurcation</em>) — <a href="./3-1.html">3.1</a></li>
+<li><strong>Эмээлийн цикл</strong> (<em>Saddle cycle</em>) — <a href="./9-2.html">9.2</a></li>
+<li><strong>Эмээлийн цэг</strong> (<em>Saddle point</em>) — <a href="./5-1.html">5.1</a></li>
+<li><strong>Эмээлүүдийн холбоос</strong> (<em>Saddle connection</em>) — <a href="./6-6.html">6.6</a></li>
+<li><strong>Энергийн балансын загвар</strong> (<em>Energy-balance model</em>) — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Энергийн гадаргуу</strong> (<em>Energy surface</em>) — <a href="./6-5.html">6.5</a></li>
+<li><strong>Эноны буулгалт</strong> (<em>Hénon map</em>) — <a href="./12-2.html">12.2</a></li>
+<li><strong>Эргүүлэх момент</strong> (<em>Torque</em>) — <a href="./4-4.html">4.4</a></li>
+<li><strong>Эргэлдэх тооллын систем</strong> (<em>Rotating frame</em>) — <a href="./13-3.html">13.3</a></li>
+<li><strong>Эргэлт (дүүжингийн)</strong> (<em>Rotation (pendulum)</em>) — <a href="./6-7.html">6.7</a></li>
+<li><strong>Эргэх чанартай систем</strong> (<em>Reversible system</em>) — <a href="./6-6.html">6.6</a></li>
+<li><strong>Эсрэг фазын синхрончлол</strong> (<em>Antiphase synchronization</em>) — <a href="./8-ex.html">8 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-mn-34" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-34">Я</h3>
+<ul>
+<li><strong>Якобийн матриц</strong> (<em>Jacobian matrix</em>) — <a href="./6-3.html">6.3</a></li>
+<li><strong>Ялгаварт тэгшитгэл</strong> (<em>Difference equation</em>) — <a href="./10-0.html">10.0</a></li>
+</ul>
+</section>
+</section>
+<section id="gl-en" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="gl-en">Англи – монгол</h2>
+<section id="gl-en-a" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-a">A</h3>
+<ul>
+<li><strong>Adiabatic elimination</strong> — Адиабат зайлуулалт — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Adjacency matrix</strong> — Хөршлөлийн матриц — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Allee effect</strong> — Аллигийн нөлөө — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>All-to-all coupling</strong> — Бүгд бүгдтэй холбоос — <a href="./13-1.html">13.1</a></li>
+<li><strong>Amplitude equations</strong> — Далайцын тэгшитгэлүүд — <a href="./9-1.html">9.1</a></li>
+<li><strong>Analytical solution</strong> — Аналитик шийд — <a href="./2-1.html">2.1</a></li>
+<li><strong>Angular frequency</strong> — Өнцөг давтамж — <a href="./4-2.html">4.2</a></li>
+<li><strong>Antiphase synchronization</strong> — Эсрэг фазын синхрончлол — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Aperiodic</strong> — Үелэх бус — <a href="./9-3.html">9.3</a></li>
+<li><strong>Area-contracting map</strong> — Талбай шахах буулгалт — <a href="./12-2.html">12.2</a></li>
+<li><strong>Area-preserving map</strong> — Талбай хадгалах буулгалт — <a href="./12-1.html">12.1</a></li>
+<li><strong>Asymptotically stable</strong> — Асимптот тогтвортой — <a href="./5-1.html">5.1</a></li>
+<li><strong>Attracting fixed point</strong> — Татагч үл хөдлөх цэг — <a href="./5-1.html">5.1</a></li>
+<li><strong>Attracting limit cycle</strong> — Татагч хязгаарын цикл — <a href="./7-0.html">7.0</a></li>
+<li><strong>Attractor</strong> — Аттрактор — <a href="./2-1.html">2.1</a></li>
+<li><strong>Attractor reconstruction</strong> — Аттракторыг сэргээн байгуулах — <a href="./12-4.html">12.4</a></li>
+<li><strong>Autocatalysis</strong> — Автокатализ — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Averaged equations</strong> — Дундажласан тэгшитгэл — <a href="./7-6.html">7.6</a></li>
+</ul>
+</section>
+<section id="gl-en-b" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-b">B</h3>
+<ul>
+<li><strong>Baker’s map</strong> — Талхчны буулгалт — <a href="./12-1.html">12.1</a></li>
+<li><strong>Basin boundary</strong> — Татагдах мужийн хил — <a href="./6-4.html">6.4</a></li>
+<li><strong>Basin of attraction</strong> — Татагдах муж — <a href="./6-4.html">6.4</a></li>
+<li><strong>Beats</strong> — Цохилт — <a href="./4-2.html">4.2</a></li>
+<li><strong>Bias current</strong> — Хазайлтын гүйдэл — <a href="./4-6.html">4.6</a></li>
+<li><strong>Bifurcation</strong> — Бифуркац — <a href="./2-4.html">2.4</a></li>
+<li><strong>Bifurcation curve</strong> — Бифуркацын муруй — <a href="./3-6.html">3.6</a></li>
+<li><strong>Binary shift map</strong> — Хоёртын шилжилтийн буулгалт — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Binocular rivalry</strong> — Хоёр нүдний өрсөлдөөн — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Bistable</strong> — Бистабиль (хоёр тогтвортой төлөвт) — <a href="./2-7.html">2.7</a></li>
+<li><strong>Blow-up</strong> — Тэсрэлт (төгсгөлөг хугацаанд) — <a href="./2-5.html">2.5</a></li>
+<li><strong>Borderline case</strong> — Заагийн тохиолдол — <a href="./5-2.html">5.2</a></li>
+<li><strong>Bottleneck</strong> — Нарийсал — <a href="./4-3.html">4.3</a></li>
+<li><strong>Box dimension (capacity)</strong> — Хайрцган хэмжээс (багтаамж) — <a href="./11-4.html">11.4</a></li>
+<li><strong>Buckling</strong> — Нугаралт — <a href="./3-0.html">3.0</a></li>
+</ul>
+</section>
+<section id="gl-en-c" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-c">C</h3>
+<ul>
+<li><strong>Cantor set</strong> — Канторын олонлог — <a href="./11-2.html">11.2</a></li>
+<li><strong>Cardinality</strong> — Чадал (олонлогийн) — <a href="./11-1.html">11.1</a></li>
+<li><strong>Carrying capacity</strong> — Даац — <a href="./2-3.html">2.3</a></li>
+<li><strong>Catastrophe</strong> — Катастроф — <a href="./3-6.html">3.6</a></li>
+<li><strong>Cauchy (Lorentzian) distribution</strong> — Кошийн (Лоренцын) тархалт — <a href="./13-5.html">13.5</a></li>
+<li><strong>Center</strong> — Төв — <a href="./5-2.html">5.2</a></li>
+<li><strong>Center manifold theory</strong> — Төвийн цогцлонгийн онол — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Chaos</strong> — Хаос — <a href="./1-0.html">1.0</a></li>
+<li><strong>Chaotic attractor</strong> — Хаост аттрактор — <a href="./9-3.html">9.3</a></li>
+<li><strong>Chaotic system</strong> — Хаост систем — <a href="./9-3.html">9.3</a></li>
+<li><strong>Characteristic equation</strong> — Характеристик тэгшитгэл — <a href="./5-2.html">5.2</a></li>
+<li><strong>Characteristic (Floquet) multiplier</strong> — Характеристик (Флокегийн) үржигдэхүүн — <a href="./8-7.html">8.7</a></li>
+<li><strong>Characteristic time scale</strong> — Хугацааны характеристик масштаб — <a href="./2-4.html">2.4</a></li>
+<li><strong>Chemical oscillator</strong> — Химийн осциллятор — <a href="./8-3.html">8.3</a></li>
+<li><strong>Closed orbit</strong> — Битүү орбит — <a href="./5-1.html">5.1</a></li>
+<li><strong>Cobweb</strong> — Аалзны тор — <a href="./8-7.html">8.7</a></li>
+<li><strong>Codimension-2 bifurcation</strong> — Ко-хэмжээс 2 бифуркац — <a href="./3-6.html">3.6</a></li>
+<li><strong>Coherent branch</strong> — Когерент салаа — <a href="./13-5.html">13.5</a></li>
+<li><strong>Collective behavior</strong> — Хамтын төрх — <a href="./13-0.html">13.0</a></li>
+<li><strong>Complete graph</strong> — Бүрэн граф — <a href="./13-1.html">13.1</a></li>
+<li><strong>Complex order parameter</strong> — Комплекс эрэмбийн параметр — <a href="./13-2.html">13.2</a></li>
+<li><strong>Compromise frequency</strong> — Буултын давтамж — <a href="./8-6.html">8.6</a></li>
+<li><strong>Conjugacy</strong> — Хосмог чанар — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Conservative system</strong> — Консерватив систем — <a href="./6-5.html">6.5</a></li>
+<li><strong>Conserved quantity</strong> — Хадгалагдах хэмжигдэхүүн — <a href="./6-5.html">6.5</a></li>
+<li><strong>Continuity equation</strong> — Тасралтгүйн тэгшитгэл — <a href="./9-1.html">9.1</a></li>
+<li><strong>Correlation dimension</strong> — Корреляцын хэмжээс — <a href="./11-5.html">11.5</a></li>
+<li><strong>Countable set</strong> — Тоологдох олонлог — <a href="./11-1.html">11.1</a></li>
+<li><strong>Coupled oscillators</strong> — Холбоост осцилляторууд — <a href="./8-6.html">8.6</a></li>
+<li><strong>Coupling strength</strong> — Холбоосын хүч — <a href="./8-6.html">8.6</a></li>
+<li><strong>Crisis</strong> — Хямрал — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Critical coupling</strong> — Критик холбоос — <a href="./13-5.html">13.5</a></li>
+<li><strong>Critical current</strong> — Критик гүйдэл — <a href="./4-6.html">4.6</a></li>
+<li><strong>Critical slowing down</strong> — Критик удаашрал — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Cusp catastrophe</strong> — Буцах цэгийн катастроф — <a href="./3-6.html">3.6</a></li>
+<li><strong>Cusp point</strong> — Буцах цэг — <a href="./3-6.html">3.6</a></li>
+<li><strong>Cycle graph</strong> — Циклийн граф — <a href="./7-ex.html">7 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-en-d" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-d">D</h3>
+<ul>
+<li><strong>Damped</strong> — Замхралтай — <a href="./1-2.html">1.2</a></li>
+<li><strong>Decimal shift map</strong> — Аравтын шилжилтийн буулгалт — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Degenerate Hopf bifurcation</strong> — Бөхсөн Хопфын бифуркац — <a href="./8-2.html">8.2</a></li>
+<li><strong>Degenerate node</strong> — Бөхсөн зангилаа — <a href="./5-2.html">5.2</a></li>
+<li><strong>Dense orbit</strong> — Нягт орбит — <a href="./8-6.html">8.6</a></li>
+<li><strong>Detuning</strong> — Давтамжийн зөрүү (дунджаас) — <a href="./13-3.html">13.3</a></li>
+<li><strong>Devil’s staircase</strong> — Чөтгөрийн шат — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Diagonal argument</strong> — Диагоналийн үндэслэл — <a href="./11-1.html">11.1</a></li>
+<li><strong>Difference equation</strong> — Ялгаварт тэгшитгэл — <a href="./10-0.html">10.0</a></li>
+<li><strong>Dimension</strong> — Хэмжээс — <a href="./1-2.html">1.2</a></li>
+<li><strong>Dimensionless group</strong> — Хэмжээсгүй бүлэг — <a href="./3-5.html">3.5</a></li>
+<li><strong>Direction field</strong> — Чиглэлийн орон — <a href="./6-1.html">6.1</a></li>
+<li><strong>Dissipative system</strong> — Диссипатив систем — <a href="./9-2.html">9.2</a></li>
+<li><strong>Double-well potential</strong> — Хоёр нүхтэй потенциал — <a href="./2-7.html">2.7</a></li>
+<li><strong>Drifting oscillators</strong> — Гулсагч осцилляторууд — <a href="./13-4.html">13.4</a></li>
+<li><strong>Duffing equation</strong> — Дуффингийн тэгшитгэл — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Dulac’s criterion</strong> — Дюлакийн шалгуур — <a href="./7-2.html">7.2</a></li>
+<li><strong>Dynamics</strong> — Динамик — <a href="./1-0.html">1.0</a></li>
+</ul>
+</section>
+<section id="gl-en-e" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-e">E</h3>
+<ul>
+<li><strong>Eigendirection (slow / fast)</strong> — Хувийн чиглэл (удаан / хурдан) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Eigensolution</strong> — Хувийн шийд — <a href="./5-2.html">5.2</a></li>
+<li><strong>Eigenvalue</strong> — Хувийн утга — <a href="./5-2.html">5.2</a></li>
+<li><strong>Eigenvector</strong> — Хувийн вектор — <a href="./5-2.html">5.2</a></li>
+<li><strong>Elliptic integral</strong> — Эллипс интеграл — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Embedding dimension</strong> — Шигтгээний хэмжээс — <a href="./12-4.html">12.4</a></li>
+<li><strong>Energy surface</strong> — Энергийн гадаргуу — <a href="./6-5.html">6.5</a></li>
+<li><strong>Energy-balance model</strong> — Энергийн балансын загвар — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Entrainment</strong> — Хөтлөлт — <a href="./4-5.html">4.5</a></li>
+<li><strong>Epidemic</strong> — Тахал — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Equilibrium solution</strong> — Тэнцвэрийн шийд — <a href="./2-2.html">2.2</a></li>
+<li><strong>Euler’s method</strong> — Эйлерийн арга — <a href="./2-8.html">2.8</a></li>
+<li><strong>Exchange of stabilities</strong> — Тогтворжилтын солилцоо — <a href="./3-2.html">3.2</a></li>
+<li><strong>Excitable system</strong> — Өдөөгддөг систем — <a href="./4-ex.html">4 дасгал</a></li>
+<li><strong>Existence and uniqueness of solutions</strong> — Шийд оршин байх ба цор ганц байх — <a href="./2-5.html">2.5</a></li>
+</ul>
+</section>
+<section id="gl-en-f" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-f">F</h3>
+<ul>
+<li><strong>Fat fractal</strong> — Тарган фрактал — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Ferromagnet</strong> — Ферромагнит — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Figtree</strong> — Инжрийн мод — <a href="./10-7.html">10.7</a></li>
+<li><strong>First integral</strong> — Нэгдүгээр интеграл — <a href="./6-5.html">6.5</a></li>
+<li><strong>First-return map</strong> — Анхны эргэн ирэлтийн буулгалт — <a href="./8-5.html">8.5</a></li>
+<li><strong>Fixed point</strong> — Үл хөдлөх цэг — <a href="./2-1.html">2.1</a></li>
+<li><strong>Flip bifurcation</strong> — Флип бифуркац — <a href="./10-3.html">10.3</a></li>
+<li><strong>Flow</strong> — Урсгал — <a href="./2-1.html">2.1</a></li>
+<li><strong>Forced double-well oscillator</strong> — Хөтлөгчтэй хоёр нүхтэй осциллятор — <a href="./12-5.html">12.5</a></li>
+<li><strong>Forced oscillator</strong> — Албадмал осциллятор — <a href="./1-2.html">1.2</a></li>
+<li><strong>Fourier coefficients</strong> — Фурьегийн коэффициентүүд — <a href="./7-6.html">7.6</a></li>
+<li><strong>Fractal</strong> — Фрактал — <a href="./1-0.html">1.0</a></li>
+<li><strong>Fractal basin boundary</strong> — Татагдах мужийн фрактал хил — <a href="./12-5.html">12.5</a></li>
+<li><strong>Functional equation</strong> — Функциональ тэгшитгэл — <a href="./10-7.html">10.7</a></li>
+</ul>
+</section>
+<section id="gl-en-g" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-g">G</h3>
+<ul>
+<li><strong>Ghost</strong> — Сүнс (үл хөдлөх цэгийн үлдэгдэл) — <a href="./4-3.html">4.3</a></li>
+<li><strong>Global bifurcation</strong> — Глобал бифуркац — <a href="./8-4.html">8.4</a></li>
+<li><strong>Globally stable</strong> — Глобал тогтвортой — <a href="./2-2.html">2.2</a></li>
+<li><strong>Glycolysis</strong> — Гликолиз — <a href="./7-3.html">7.3</a></li>
+<li><strong>Gompertz law</strong> — Гомперцийн хууль — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Gradient system</strong> — Градиент систем — <a href="./7-2.html">7.2</a></li>
+<li><strong>Growth rate</strong> — Өсөлтийн хурд — <a href="./2-3.html">2.3</a></li>
+</ul>
+</section>
+<section id="gl-en-h" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-h">H</h3>
+<ul>
+<li><strong>Half-stable</strong> — Хагас тогтвортой — <a href="./2-4.html">2.4</a></li>
+<li><strong>Half-stable limit cycle</strong> — Хагас тогтвортой хязгаарын цикл — <a href="./7-0.html">7.0</a></li>
+<li><strong>Hamiltonian system</strong> — Гамильтоны систем — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Hardening / softening spring</strong> — Хатуурах / зөөлрөх пүрш — <a href="./7-6.html">7.6</a></li>
+<li><strong>Hartman–Grobman theorem</strong> — Хартман–Гробманы теорем — <a href="./6-3.html">6.3</a></li>
+<li><strong>Hausdorff dimension</strong> — Хаусдорфын хэмжээс — <a href="./11-4.html">11.4</a></li>
+<li><strong>Heteroclinic cycle</strong> — Гетероклиник цикл — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Heteroclinic trajectory</strong> — Гетероклиник траектори — <a href="./6-6.html">6.6</a></li>
+<li><strong>Higher harmonics</strong> — Дээд гармоник — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Hénon map</strong> — Эноны буулгалт — <a href="./12-2.html">12.2</a></li>
+<li><strong>Homeomorphism</strong> — Гомеоморфизм — <a href="./6-3.html">6.3</a></li>
+<li><strong>Homoclinic orbit</strong> — Гомоклиник орбит — <a href="./6-5.html">6.5</a></li>
+<li><strong>Homoclinic (saddle-loop) bifurcation</strong> — Гомоклиник (эмээл–гогцооны) бифуркац — <a href="./8-4.html">8.4</a></li>
+<li><strong>Hopf bifurcation</strong> — Хопфын бифуркац — <a href="./8-2.html">8.2</a></li>
+<li><strong>Hyperbolic fixed point</strong> — Гипербол үл хөдлөх цэг — <a href="./6-3.html">6.3</a></li>
+<li><strong>Hysteresis</strong> — Гистерезис — <a href="./3-4.html">3.4</a></li>
+</ul>
+</section>
+<section id="gl-en-i" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-i">I</h3>
+<ul>
+<li><strong>Imperfection parameter</strong> — Төгс бус байдлын параметр — <a href="./3-6.html">3.6</a></li>
+<li><strong>Improved Euler method</strong> — Сайжруулсан Эйлерийн арга — <a href="./2-8.html">2.8</a></li>
+<li><strong>Incoherent state</strong> — Когерент бус төлөв — <a href="./13-5.html">13.5</a></li>
+<li><strong>Index of a closed curve</strong> — Битүү муруйн индекс — <a href="./6-8.html">6.8</a></li>
+<li><strong>Index theory</strong> — Индексийн онол — <a href="./6-8.html">6.8</a></li>
+<li><strong>Infinite-period bifurcation</strong> — Төгсгөлгүй үет бифуркац — <a href="./8-4.html">8.4</a></li>
+<li><strong>Initial condition</strong> — Анхны нөхцөл — <a href="./1-2.html">1.2</a></li>
+<li><strong>Initial value problem</strong> — Анхны нөхцөлтэй бодлого — <a href="./2-5.html">2.5</a></li>
+<li><strong>In-phase solution</strong> — Ижил фазын шийд — <a href="./8-7.html">8.7</a></li>
+<li><strong>Integro-differential equation</strong> — Интеграл-дифференциал тэгшитгэл — <a href="./9-1.html">9.1</a></li>
+<li><strong>Intermittency</strong> — Завсарлагат чанар — <a href="./10-4.html">10.4</a></li>
+<li><strong>Intermittent chaos</strong> — Завсарлагат хаос — <a href="./9-5.html">9.5</a></li>
+<li><strong>Invariant set</strong> — Инвариант олонлог — <a href="./9-3.html">9.3</a></li>
+<li><strong>Ising model</strong> — Изингийн загвар — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Iterated map</strong> — Давталтат буулгалт — <a href="./1-2.html">1.2</a></li>
+<li><strong>Iteration pattern (symbol sequence)</strong> — Давталтын хэв маяг (тэмдэгт дараалал) — <a href="./10-ex.html">10 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-en-j" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-j">J</h3>
+<ul>
+<li><strong>Jacobian matrix</strong> — Якобийн матриц — <a href="./6-3.html">6.3</a></li>
+<li><strong>Josephson junction</strong> — Жозефсоны контакт — <a href="./4-6.html">4.6</a></li>
+</ul>
+</section>
+<section id="gl-en-k" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-k">K</h3>
+<ul>
+<li><strong>Kuramoto model</strong> — Курамотогийн загвар — <a href="./13-1.html">13.1</a></li>
+</ul>
+</section>
+<section id="gl-en-l" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-l">L</h3>
+<ul>
+<li><strong>Laser threshold</strong> — Лазерын босго — <a href="./3-3.html">3.3</a></li>
+<li><strong>Law of mass action</strong> — Масс үйлчлэлийн хууль — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Liapunov exponent</strong> — Ляпуновын илтгэгч — <a href="./9-3.html">9.3</a></li>
+<li><strong>Liapunov function</strong> — Ляпуновын функц — <a href="./7-2.html">7.2</a></li>
+<li><strong>Liapunov stable</strong> — Ляпуновын утгаар тогтвортой — <a href="./5-1.html">5.1</a></li>
+<li><strong>Libration</strong> — Савлалт — <a href="./6-7.html">6.7</a></li>
+<li><strong>Limit cycle</strong> — Хязгаарын цикл — <a href="./1-3.html">1.3</a></li>
+<li><strong>Liénard plane</strong> — Льенарын хавтгай — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Liénard’s equation</strong> — Льенарын тэгшитгэл — <a href="./7-4.html">7.4</a></li>
+<li><strong>Linear stability analysis</strong> — Шугаман тогтворжилтын шинжилгээ — <a href="./2-4.html">2.4</a></li>
+<li><strong>Linear system</strong> — Шугаман систем — <a href="./1-2.html">1.2</a></li>
+<li><strong>Linearization</strong> — Шугаманчлал — <a href="./2-4.html">2.4</a></li>
+<li><strong>Linearized map</strong> — Шугаманчилсан буулгалт — <a href="./10-1.html">10.1</a></li>
+<li><strong>Linearized Poincaré map</strong> — Шугаманчилсан Пуанкарегийн буулгалт — <a href="./8-7.html">8.7</a></li>
+<li><strong>Linearized system</strong> — Шугаманчилсан систем — <a href="./6-3.html">6.3</a></li>
+<li><strong>Lissajous figure</strong> — Лиссажугийн дүрс — <a href="./8-ex.html">8 дасгал</a></li>
+<li><strong>Locally stable</strong> — Локал тогтвортой — <a href="./2-2.html">2.2</a></li>
+<li><strong>Locking threshold</strong> — Түгжигдэх босго — <a href="./13-5.html">13.5</a></li>
+<li><strong>Logistic equation</strong> — Логистик тэгшитгэл — <a href="./2-3.html">2.3</a></li>
+<li><strong>Logistic map</strong> — Логистик буулгалт — <a href="./10-2.html">10.2</a></li>
+<li><strong>Lorenz equations</strong> — Лоренцийн тэгшитгэл — <a href="./9-0.html">9.0</a></li>
+<li><strong>Lorenz map</strong> — Лоренцийн буулгалт — <a href="./9-4.html">9.4</a></li>
+<li><strong>Lorenz section</strong> — Лоренцийн огтлол — <a href="./12-3.html">12.3</a></li>
+<li><strong>Lotka–Volterra model</strong> — Лотка–Вольтеррын загвар — <a href="./6-4.html">6.4</a></li>
+<li><strong>Lozi map</strong> — Лозийн буулгалт — <a href="./12-ex.html">12 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-en-m" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-m">M</h3>
+<ul>
+<li><strong>Map</strong> — Буулгалт — <a href="./10-0.html">10.0</a></li>
+<li><strong>Mathieu equation</strong> — Матьегийн тэгшитгэл — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Mean-field coupling</strong> — Дундаж талбайн холбоос — <a href="./13-3.html">13.3</a></li>
+<li><strong>Measure</strong> — Хэмжүүр — <a href="./11-2.html">11.2</a></li>
+<li><strong>Melnikov’s method</strong> — Мельниковын арга — <a href="./8-5.html">8.5</a></li>
+<li><strong>Menger sponge</strong> — Менгерийн хөвөн — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Method of averaging</strong> — Дундажлалын арга — <a href="./7-6.html">7.6</a></li>
+<li><strong>Multifractal</strong> — Мультифрактал — <a href="./11-5.html">11.5</a></li>
+<li><strong>Multifractal spectrum</strong> — Мультифрактал спектр — <a href="./11-5.html">11.5</a></li>
+<li><strong>Multiplier</strong> — Үржигдэхүүн — <a href="./10-1.html">10.1</a></li>
+</ul>
+</section>
+<section id="gl-en-n" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-n">N</h3>
+<ul>
+<li><strong>Natural frequency</strong> — Хувийн давтамж — <a href="./13-1.html">13.1</a></li>
+<li><strong>Neutrally stable</strong> — Саармаг тогтвортой — <a href="./5-1.html">5.1</a></li>
+<li><strong>Newton’s method</strong> — Ньютоны арга — <a href="./10-ex.html">10 дасгал</a></li>
+<li><strong>Node</strong> — Зангилаа — <a href="./5-1.html">5.1</a></li>
+<li><strong>Noisy periodicity</strong> — Шуугиант үелэх чанар — <a href="./9-5.html">9.5</a></li>
+<li><strong>Nonautonomous system</strong> — Автоном бус систем — <a href="./1-2.html">1.2</a></li>
+<li><strong>Nonlinear system</strong> — Шугаман бус систем — <a href="./1-2.html">1.2</a></li>
+<li><strong>Nonuniform oscillator</strong> — Жигд бус осциллятор — <a href="./4-3.html">4.3</a></li>
+<li><strong>Nonuniqueness</strong> — Цор ганц биш байх — <a href="./2-5.html">2.5</a></li>
+<li><strong>Normal form</strong> — Нормал хэлбэр — <a href="./3-1.html">3.1</a></li>
+<li><strong>Nullcline</strong> — Тэг изоклин — <a href="./6-1.html">6.1</a></li>
+<li><strong>Numerical integration</strong> — Тоон интегралчлал — <a href="./2-8.html">2.8</a></li>
+</ul>
+</section>
+<section id="gl-en-o" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-o">O</h3>
+<ul>
+<li><strong>One-dimensional (first-order) system</strong> — Нэг хэмжээст (нэгдүгээр эрэмбийн) систем — <a href="./2-0.html">2.0</a></li>
+<li><strong>One-dimensional map</strong> — Нэг хэмжээст буулгалт — <a href="./10-0.html">10.0</a></li>
+<li><strong>One-to-one correspondence</strong> — Харилцан нэг утгатай харгалзаа — <a href="./11-1.html">11.1</a></li>
+<li><strong>Orbit</strong> — Орбит — <a href="./10-0.html">10.0</a></li>
+<li><strong>Orbit diagram</strong> — Орбитын диаграмм — <a href="./10-2.html">10.2</a></li>
+<li><strong>Ordinary differential equation</strong> — Ердийн дифференциал тэгшитгэл — <a href="./1-2.html">1.2</a></li>
+<li><strong>Oscillation</strong> — Хэлбэлзэл — <a href="./2-6.html">2.6</a></li>
+<li><strong>Oscillator</strong> — Осциллятор — <a href="./1-1.html">1.1</a></li>
+<li><strong>Ott–Antonsen ansatz</strong> — Отт–Антонсены анзац — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Outbreak</strong> — Олшрол — <a href="./3-7.html">3.7</a></li>
+<li><strong>Overdamped limit</strong> — Хэт замхралтай хязгаар — <a href="./3-5.html">3.5</a></li>
+<li><strong>Overdamped pendulum</strong> — Хэт замхралтай дүүжин — <a href="./4-4.html">4.4</a></li>
+<li><strong>Overdamped system</strong> — Хэт замхралтай систем — <a href="./2-6.html">2.6</a></li>
+</ul>
+</section>
+<section id="gl-en-p" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-p">P</h3>
+<ul>
+<li><strong>Parameter space</strong> — Параметрийн огторгуй — <a href="./3-6.html">3.6</a></li>
+<li><strong>Partial differential equation</strong> — Тухайн уламжлалт дифференциал тэгшитгэл — <a href="./1-2.html">1.2</a></li>
+<li><strong>Partially locked state</strong> — Хэсэгчлэн түгжигдсэн төлөв — <a href="./13-4.html">13.4</a></li>
+<li><strong>Pastry map</strong> — Нарийн цувилттай буулгалт — <a href="./12-1.html">12.1</a></li>
+<li><strong>Period-doubling</strong> — Үе хоёрчлогдолт — <a href="./10-2.html">10.2</a></li>
+<li><strong>Period-doubling bifurcation</strong> — Үе хоёрчлогдох бифуркац — <a href="./10-2.html">10.2</a></li>
+<li><strong>Periodic solution</strong> — Үелэх шийд — <a href="./2-6.html">2.6</a></li>
+<li><strong>Periodic window</strong> — Үелэх цонх — <a href="./10-2.html">10.2</a></li>
+<li><strong>Period-p cycle</strong> — Үет цикл (p үет) — <a href="./10-2.html">10.2</a></li>
+<li><strong>Perturbation</strong> — Хөндөлт — <a href="./2-4.html">2.4</a></li>
+<li><strong>Phase coherence</strong> — Фазын когерент чанар — <a href="./13-2.html">13.2</a></li>
+<li><strong>Phase difference</strong> — Фазын зөрүү — <a href="./4-2.html">4.2</a></li>
+<li><strong>Phase drift</strong> — Фазын гулсалт — <a href="./4-5.html">4.5</a></li>
+<li><strong>Phase fluid</strong> — Фазын шингэн — <a href="./2-2.html">2.2</a></li>
+<li><strong>Phase locking</strong> — Фазын түгжилт — <a href="./4-5.html">4.5</a></li>
+<li><strong>Phase plane</strong> — Фазын хавтгай — <a href="./5-1.html">5.1</a></li>
+<li><strong>Phase point</strong> — Фазын цэг — <a href="./2-2.html">2.2</a></li>
+<li><strong>Phase portrait</strong> — Фазын зураг — <a href="./2-2.html">2.2</a></li>
+<li><strong>Phase space</strong> — Фазын огторгуй — <a href="./1-2.html">1.2</a></li>
+<li><strong>Phase transition</strong> — Фазын шилжилт — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Phase-locked oscillators</strong> — Фазаараа түгжигдсэн осцилляторууд — <a href="./13-4.html">13.4</a></li>
+<li><strong>Pitchfork bifurcation</strong> — Сэрээ хэлбэрийн бифуркац — <a href="./3-4.html">3.4</a></li>
+<li><strong>Poincaré map</strong> — Пуанкарегийн буулгалт — <a href="./8-5.html">8.5</a></li>
+<li><strong>Poincaré section</strong> — Пуанкарегийн огтлол — <a href="./12-3.html">12.3</a></li>
+<li><strong>Poincaré–Bendixson theorem</strong> — Пуанкаре–Бендиксоны теорем — <a href="./6-2.html">6.2</a></li>
+<li><strong>Poincaré–Lindstedt method</strong> — Пуанкаре–Линдштедтийн арга — <a href="./7-ex.html">7 дасгал</a></li>
+<li><strong>Pointwise dimension</strong> — Цэгэн хэмжээс — <a href="./11-5.html">11.5</a></li>
+<li><strong>Polar coordinates</strong> — Туйлын координат — <a href="./6-3.html">6.3</a></li>
+<li><strong>Population</strong> — Популяц — <a href="./2-3.html">2.3</a></li>
+<li><strong>Positive definite</strong> — Эерэг тодорхойлогдсон — <a href="./7-2.html">7.2</a></li>
+<li><strong>Potential</strong> — Потенциал — <a href="./2-7.html">2.7</a></li>
+<li><strong>Potential energy</strong> — Потенциал энерги — <a href="./6-5.html">6.5</a></li>
+<li><strong>Prandtl number</strong> — Прандтлийн тоо — <a href="./9-2.html">9.2</a></li>
+<li><strong>Predator–prey model</strong> — Махчин–идшийн загвар — <a href="./6-ex.html">6 дасгал</a></li>
+<li><strong>Principle of competitive exclusion</strong> — Өрсөлдөөнт шахан гаргалтын зарчим — <a href="./6-4.html">6.4</a></li>
+</ul>
+</section>
+<section id="gl-en-q" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-q">Q</h3>
+<ul>
+<li><strong>Quasiperiodic</strong> — Квази үелэх — <a href="./8-6.html">8.6</a></li>
+</ul>
+</section>
+<section id="gl-en-r" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-r">R</h3>
+<ul>
+<li><strong>Random fractal</strong> — Санамсаргүй фрактал — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Random graph</strong> — Санамсаргүй граф — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Range of entrainment</strong> — Хөтлөлтийн муж — <a href="./4-5.html">4.5</a></li>
+<li><strong>Rayleigh number</strong> — Рэлейн тоо — <a href="./9-1.html">9.1</a></li>
+<li><strong>Refuge level</strong> — Хоргодох түвшин — <a href="./3-7.html">3.7</a></li>
+<li><strong>Regular perturbation theory</strong> — Регуляр хөндөлтийн онол — <a href="./7-6.html">7.6</a></li>
+<li><strong>Relaxation oscillation</strong> — Релаксацын хэлбэлзэл — <a href="./7-5.html">7.5</a></li>
+<li><strong>Renormalization</strong> — Ренормчлол — <a href="./1-1.html">1.1</a></li>
+<li><strong>Repeller</strong> — Түлхэгч — <a href="./2-1.html">2.1</a></li>
+<li><strong>Resonant forcing</strong> — Резонансын хүч — <a href="./7-6.html">7.6</a></li>
+<li><strong>Restoring force</strong> — Сэргээх хүч — <a href="./2-6.html">2.6</a></li>
+<li><strong>Reversible system</strong> — Эргэх чанартай систем — <a href="./6-6.html">6.6</a></li>
+<li><strong>Rotating frame</strong> — Эргэлдэх тооллын систем — <a href="./13-3.html">13.3</a></li>
+<li><strong>Rotation (pendulum)</strong> — Эргэлт (дүүжингийн) — <a href="./6-7.html">6.7</a></li>
+<li><strong>Round-off error</strong> — Тоймлолтын алдаа — <a href="./2-8.html">2.8</a></li>
+<li><strong>Rössler system</strong> — Рёсслерийн систем — <a href="./10-6.html">10.6</a></li>
+<li><strong>Runge–Kutta method</strong> — Рунге–Куттын арга — <a href="./2-8.html">2.8</a></li>
+</ul>
+</section>
+<section id="gl-en-s" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-s">S</h3>
+<ul>
+<li><strong>Saddle connection</strong> — Эмээлүүдийн холбоос — <a href="./6-6.html">6.6</a></li>
+<li><strong>Saddle cycle</strong> — Эмээлийн цикл — <a href="./9-2.html">9.2</a></li>
+<li><strong>Saddle point</strong> — Эмээлийн цэг — <a href="./5-1.html">5.1</a></li>
+<li><strong>Saddle-node bifurcation</strong> — Эмээл–зангилааны бифуркац — <a href="./3-1.html">3.1</a></li>
+<li><strong>Saddle-node bifurcation of cycles (fold)</strong> — Циклийн эмээл–зангилааны бифуркац (нугалаа) — <a href="./8-4.html">8.4</a></li>
+<li><strong>Scaling law</strong> — Масштабын хууль — <a href="./8-4.html">8.4</a></li>
+<li><strong>Scaling region</strong> — Масштабын муж — <a href="./11-5.html">11.5</a></li>
+<li><strong>Second-iterate map</strong> — Хоёр дахин давтсан буулгалт — <a href="./10-3.html">10.3</a></li>
+<li><strong>Secular term</strong> — Секуляр гишүүн — <a href="./7-6.html">7.6</a></li>
+<li><strong>Self-consistency</strong> — Өөртэйгөө нийцтэй — <a href="./13-5.html">13.5</a></li>
+<li><strong>Self-similarity</strong> — Өөртэйгөө төстэй чанар — <a href="./10-7.html">10.7</a></li>
+<li><strong>Self-sustained oscillation</strong> — Өөрийгөө тэтгэх хэлбэлзэл — <a href="./7-0.html">7.0</a></li>
+<li><strong>Sensitive dependence on initial conditions</strong> — Анхны нөхцөлөөс мэдрэмтгий хамаарал — <a href="./9-3.html">9.3</a></li>
+<li><strong>Separation of time scales</strong> — Хугацааны масштабын ялгаа — <a href="./3-7.html">3.7</a></li>
+<li><strong>Separation of variables</strong> — Хувьсагч ялгах арга — <a href="./2-5.html">2.5</a></li>
+<li><strong>Separatrix</strong> — Сепаратрис — <a href="./6-4.html">6.4</a></li>
+<li><strong>Sierpinski carpet</strong> — Серпинскийн хивс — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Sigmoid</strong> — Сигмоид — <a href="./2-3.html">2.3</a></li>
+<li><strong>Signal masking</strong> — Дохио далдлах — <a href="./9-6.html">9.6</a></li>
+<li><strong>Similarity dimension</strong> — Төстэй байдлын хэмжээс — <a href="./11-3.html">11.3</a></li>
+<li><strong>Simply connected</strong> — Нэгэн холбоост — <a href="./7-2.html">7.2</a></li>
+<li><strong>Sine map</strong> — Синусын буулгалт — <a href="./10-6.html">10.6</a></li>
+<li><strong>Singular limit</strong> — Сингуляр хязгаар — <a href="./3-5.html">3.5</a></li>
+<li><strong>Singular perturbation theory</strong> — Сингуляр хөндөлтийн онол — <a href="./3-5.html">3.5</a></li>
+<li><strong>Sink</strong> — Шингээгч — <a href="./2-1.html">2.1</a></li>
+<li><strong>Slope field</strong> — Налуугийн орон — <a href="./2-8.html">2.8</a></li>
+<li><strong>Slowly-varying amplitude and phase</strong> — Удаан өөрчлөгдөх далайц ба фаз — <a href="./7-6.html">7.6</a></li>
+<li><strong>Smale horseshoe</strong> — Смейлийн тах — <a href="./12-ex.html">12 дасгал</a></li>
+<li><strong>Snowflake curve</strong> — Цасан ширхгийн муруй — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Source</strong> — Үүсгэгч — <a href="./2-1.html">2.1</a></li>
+<li><strong>Spiral</strong> — Мушгиа — <a href="./5-2.html">5.2</a></li>
+<li><strong>Splay state</strong> — Дэлгэмэл төлөв — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Stability diagram</strong> — Тогтворжилтын диаграмм — <a href="./3-6.html">3.6</a></li>
+<li><strong>Stable fixed point</strong> — Тогтвортой үл хөдлөх цэг — <a href="./2-1.html">2.1</a></li>
+<li><strong>Stable manifold</strong> — Тогтвортой цогцлон — <a href="./5-1.html">5.1</a></li>
+<li><strong>Standard map</strong> — Стандарт буулгалт — <a href="./12-ex.html">12 дасгал</a></li>
+<li><strong>Star node</strong> — Дикритик зангилаа (од) — <a href="./5-1.html">5.1</a></li>
+<li><strong>State</strong> — Төлөв — <a href="./1-2.html">1.2</a></li>
+<li><strong>Steady state</strong> — Тогтворжсон төлөв — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Step size</strong> — Алхмын хэмжээ — <a href="./2-8.html">2.8</a></li>
+<li><strong>Strange attractor</strong> — Гайхалтай аттрактор — <a href="./1-1.html">1.1</a></li>
+<li><strong>Strange repeller</strong> — Гайхалтай түлхэгч — <a href="./11-ex.html">11 дасгал</a></li>
+<li><strong>Stretching and folding</strong> — Сунгалт ба нугалалт — <a href="./12-1.html">12.1</a></li>
+<li><strong>Structural stability</strong> — Бүтцийн тогтворжилт — <a href="./6-3.html">6.3</a></li>
+<li><strong>Subcritical</strong> — Субкритик — <a href="./3-4.html">3.4</a></li>
+<li><strong>Subcritical Hopf bifurcation</strong> — Субкритик Хопфын бифуркац — <a href="./8-2.html">8.2</a></li>
+<li><strong>Superconductor</strong> — Хэт дамжуулагч — <a href="./4-6.html">4.6</a></li>
+<li><strong>Supercritical</strong> — Суперкритик — <a href="./3-4.html">3.4</a></li>
+<li><strong>Supercritical Hopf bifurcation</strong> — Суперкритик Хопфын бифуркац — <a href="./8-2.html">8.2</a></li>
+<li><strong>Superposition</strong> — Суперпозиц — <a href="./1-2.html">1.2</a></li>
+<li><strong>Superstable</strong> — Супертогтвортой — <a href="./10-1.html">10.1</a></li>
+<li><strong>Surface of section</strong> — Огтлолын гадаргуу — <a href="./8-7.html">8.7</a></li>
+<li><strong>Symmetry</strong> — Тэгш хэм — <a href="./3-4.html">3.4</a></li>
+<li><strong>Synchronization</strong> — Синхрончлол — <a href="./4-5.html">4.5</a></li>
+<li><strong>Synchronized chaos</strong> — Синхрончлогдсон хаос — <a href="./9-6.html">9.6</a></li>
+</ul>
+</section>
+<section id="gl-en-t" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-t">T</h3>
+<ul>
+<li><strong>Tangent bifurcation</strong> — Шүргэлтийн бифуркац — <a href="./10-4.html">10.4</a></li>
+<li><strong>Tent map</strong> — Майхан буулгалт — <a href="./9-ex.html">9 дасгал</a></li>
+<li><strong>Terminal velocity</strong> — Тогтворжсон хурд — <a href="./2-ex.html">2 дасгал</a></li>
+<li><strong>Time delay</strong> — Хугацааны хоцролт — <a href="./12-4.html">12.4</a></li>
+<li><strong>Time horizon</strong> — Хугацааны хязгаар — <a href="./9-3.html">9.3</a></li>
+<li><strong>Time of flight</strong> — Нислэгийн хугацаа — <a href="./8-7.html">8.7</a></li>
+<li><strong>Time series</strong> — Хугацааны цуваа — <a href="./10-2.html">10.2</a></li>
+<li><strong>Time-reversal symmetry</strong> — Хугацааг эргүүлэх тэгш хэм — <a href="./6-6.html">6.6</a></li>
+<li><strong>Topological Cantor set</strong> — Топологийн Канторын олонлог — <a href="./11-3.html">11.3</a></li>
+<li><strong>Topological equivalence</strong> — Топологийн эквивалент чанар — <a href="./6-3.html">6.3</a></li>
+<li><strong>Torque</strong> — Эргүүлэх момент — <a href="./4-4.html">4.4</a></li>
+<li><strong>Torus</strong> — Тор — <a href="./8-6.html">8.6</a></li>
+<li><strong>Torus knot</strong> — Торын зангидаа — <a href="./8-6.html">8.6</a></li>
+<li><strong>Trace</strong> — Мөр (матрицын) — <a href="./5-2.html">5.2</a></li>
+<li><strong>Trajectory</strong> — Траектори — <a href="./1-2.html">1.2</a></li>
+<li><strong>Transcritical bifurcation</strong> — Транскритик бифуркац — <a href="./3-2.html">3.2</a></li>
+<li><strong>Transient</strong> — Шилжилтийн үе — <a href="./2-6.html">2.6</a></li>
+<li><strong>Transient chaos</strong> — Шилжилтийн хаос — <a href="./9-5.html">9.5</a></li>
+<li><strong>Trapping region</strong> — Хашигч муж — <a href="./7-3.html">7.3</a></li>
+<li><strong>Trefoil knot</strong> — Гурван навчит зангидаа — <a href="./8-6.html">8.6</a></li>
+<li><strong>Tricritical bifurcation</strong> — Трикритик бифуркац — <a href="./3-ex.html">3 дасгал</a></li>
+<li><strong>Twisted state</strong> — Мушгирсан төлөв — <a href="./13-ex.html">13 дасгал</a></li>
+<li><strong>Two-timing</strong> — Хоёр хугацааны арга — <a href="./7-6.html">7.6</a></li>
+</ul>
+</section>
+<section id="gl-en-u" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-u">U</h3>
+<ul>
+<li><strong>Uncountable set</strong> — Тоологдохгүй олонлог — <a href="./11-1.html">11.1</a></li>
+<li><strong>Uniform oscillator</strong> — Жигд осциллятор — <a href="./4-2.html">4.2</a></li>
+<li><strong>Unimodal map</strong> — Нэг оройтой буулгалт — <a href="./10-6.html">10.6</a></li>
+<li><strong>Universal function</strong> — Универсал функц — <a href="./10-7.html">10.7</a></li>
+<li><strong>Universality</strong> — Универсал чанар — <a href="./1-1.html">1.1</a></li>
+<li><strong>Unstable fixed point</strong> — Тогтворгүй үл хөдлөх цэг — <a href="./2-1.html">2.1</a></li>
+<li><strong>Unstable manifold</strong> — Тогтворгүй цогцлон — <a href="./5-1.html">5.1</a></li>
+<li><strong>U-sequence</strong> — Универсал дараалал (U-дараалал) — <a href="./10-6.html">10.6</a></li>
+</ul>
+</section>
+<section id="gl-en-v" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-v">V</h3>
+<ul>
+<li><strong>Van der Pol equation</strong> — Ван дер Полийн тэгшитгэл — <a href="./7-1.html">7.1</a></li>
+<li><strong>Vector field</strong> — Вектор орон — <a href="./2-1.html">2.1</a></li>
+<li><strong>Vector field on the circle</strong> — Тойрог дээрх вектор орон — <a href="./4-0.html">4.0</a></li>
+<li><strong>Volume contraction</strong> — Эзлэхүүний агшилт — <a href="./9-2.html">9.2</a></li>
+<li><strong>von Koch curve</strong> — Фон Кохын муруй — <a href="./11-3.html">11.3</a></li>
+</ul>
+</section>
+<section id="gl-en-w" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-w">W</h3>
+<ul>
+<li><strong>Washboard potential</strong> — Угаалгын самбарын потенциал — <a href="./4-ex.html">4 дасгал</a></li>
+<li><strong>Weakly nonlinear oscillator</strong> — Сул шугаман бус осциллятор — <a href="./7-6.html">7.6</a></li>
+<li><strong>Winding number</strong> — Ороолтын тоо — <a href="./8-ex.html">8 дасгал</a></li>
+</ul>
+</section>
+<section id="gl-en-z" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-z">Z</h3>
+<ul>
+<li><strong>Zero-eigenvalue bifurcation</strong> — Тэг хувийн утгын бифуркац — <a href="./8-1.html">8.1</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
+// Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
+// (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.tippy) return;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
+  const pages = {};
+  const here = location.href.split("#")[0];
+
+  function page(url) {
+    if (url === here) return Promise.resolve(document);
+    if (!pages[url]) {
+      pages[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+      pages[url].catch(function () { delete pages[url]; });
+    }
+    return pages[url];
+  }
+
+  // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
+  function problem(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
+  function preview(doc, id) {
+    let el = doc.getElementById(id);
+    if (!el) return null;
+    if (id.startsWith("int-")) el = el.closest("p") || el;
+    const box = document.createElement("div");
+    box.className = "xref-preview";
+    (el.tagName === "SPAN" && /^[ph]/.test(id) ? problem(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
+    box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
+    box.querySelectorAll("[id]").forEach(function (n) {
+      if (!n.closest("svg")) n.removeAttribute("id");
+    });
+    return box;
+  }
+
+  document.querySelectorAll('main a[href*="#"]').forEach(function (a) {
+    const id = decodeURIComponent(a.hash.slice(1));
+    if (!isTarget.test(id) || a.origin !== location.origin) return;
+    const url = a.href.split("#")[0];
+    let ready = false, loading = false, tapped = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
+      interactive: true, interactiveBorder: 10, placement: "bottom-start",
+      appendTo: function () { return document.body; },
+      touch: answer,
+      onShow: function (tip) {
+        if (ready) return;
+        if (!loading) {
+          loading = true;
+          page(url).then(function (doc) {
+            const box = preview(doc, id);
+            if (!box) return;
+            tip.setContent(box);
+            ready = true;
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () {}).finally(function () { loading = false; });
+        }
+        return false;
+      },
+      onMount: function (tip) {
+        // Бусад хуудаснаас авсан томьёог зурна
+        const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
+          return !m.querySelector("mjx-container");
+        });
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        try {
+          MathJax.typeset([tip.popper]);
+          done();
+        } catch (e) {
+          MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
+        }
+      }
+    });
+    if (!answer) return;
+    a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: «Хариу» дээр хүрэхэд хуудас солихгүй, цонхыг нээнэ
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; });
+    a.addEventListener("click", function (e) {
+      if (!tapped) return;
+      e.preventDefault();
+      tip.show();
+    });
+  });
+});
+
+// Мөрөнд багтахгүй урт томьёог (утасны дэлгэцэд) дотор нь гүйлгэдэг болгоно.
+window.addEventListener("load", function () {
+  const main = document.querySelector("main");
+  if (!main || !window.MathJax || !MathJax.startup) return;
+  function mark() {
+    const all = Array.from(main.querySelectorAll("span.math.inline"));
+    all.forEach(function (m) { m.classList.remove("math-wide"); });
+    const wide = all.filter(function (m) {
+      const c = m.querySelector("mjx-container"), box = m.closest("p, li, td, th, div");
+      if (!c || !box || m.closest("table")) return false;
+      const edge = box.getBoundingClientRect().right + 2;
+      return Array.from(c.querySelectorAll("mjx-math, mjx-math > *")).concat(c).some(function (e) {
+        return e.getBoundingClientRect().right > edge;
+      });
+    });
+    wide.forEach(function (m) { m.classList.add("math-wide"); });
+  }
+  MathJax.startup.promise.then(mark);
+  let width = window.innerWidth, timer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(mark, 300);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Харанхуй горим");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Харанхуй горим");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Хууллаа!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Хууллаа!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(шинэ tab-д нээгдэнэ)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Гүйлгэж үзэх код","output":"Гүйлгэж үзэх үр дүн"};
+  </script>
+<nav class="page-navigation" aria-label="Өмнөх ба дараах хуудас">
+  <div class="nav-page nav-page-previous">
+      <a href="./refs.html" class="pagination-link" aria-label="Ном зүй">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ном зүй</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

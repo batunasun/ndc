@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ном зүй – Шугаман бус динамик ба хаос</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./glossary.html" rel="next">
+<link href="./ans-13.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Олдсонгүй",
+    "search-matching-documents-text": "хуудас олдлоо",
+    "search-copy-link-title": "Хайлтын холбоосыг хуулах",
+    "search-hide-matches-text": "Нэмэлт илэрцийг нуух",
+    "search-more-match-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-more-matches-text": "илэрц энэ хуудсанд нэмж бий",
+    "search-clear-button-title": "Арилгах",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Болих",
+    "search-submit-button-title": "Хайх",
+    "search-label": "Хайх"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Үндсэн агуулга руу очих</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Хэрэгслийн мөр">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Гарчгийг нээх, хаах" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Байрлал"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./refs.html">Ном зүй</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Хайх" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Номын гарчиг">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Шугаман бус динамик ба хаос</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Харанхуй горим" aria-label="Харанхуй горим"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Хайх"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Тойм</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.0 Хаос, фрактал, динамик</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Динамикийн товч түүх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Шугаман бус байхын ач холбогдол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Ертөнцийг динамикийн өнцгөөс харах нь</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Шулуун дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Геометрээр сэтгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Үл хөдлөх цэг ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Популяцын өсөлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Шугаман тогтворжилтын шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Хэлбэлзэл боломжгүй болох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.7 Потенциал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.8 Тэгшитгэлийг компьютероор бодох нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Бифуркац</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Эмээл–зангилааны бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Транскритик бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Лазерын босго</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Эргэлдэх цагираг дээрх хэт замхралтай сувс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Төгс бус бифуркац ба катастроф</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Шавжийн олшрол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Тойрог дээрх урсгал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Жишээ ба тодорхойлолт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Жигд осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Жигд бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 Хэт замхралтай дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 Галт цох</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Хэт дамжуулагч Жозефсоны контакт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Тодорхойлолт ба жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Шугаман системийн ангилал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Хайр дурлалын харилцаа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Фазын хавтгай</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Оршин байх, цор ганц байх чанар ба топологийн үр дагавар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Үл хөдлөх цэг ба шугаманчлал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Туулай ба хонь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Консерватив систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.6 Эргэх чанартай систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.7 Дүүжин</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.8 Индексийн онол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Хязгаарын цикл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Жишээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Битүү орбитыг үгүйсгэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Пуанкаре–Бендиксоны теорем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Льенарын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Релаксацын хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Сул шугаман бус осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Бифуркацыг дахин авч үзэх нь</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Эмээл–зангилааны, транскритик, сэрээ хэлбэрийн бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Хопфын бифуркац</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Хэлбэлздэг химийн урвалууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Циклийн глобал бифуркацууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Хөтлөгчтэй дүүжин ба Жозефсоны контакт дахь гистерезис</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Холбоост осцилляторууд ба квази үелэх чанар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.7 Пуанкарегийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Лоренцийн тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Хаост усан хүрд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Лоренцийн тэгшитгэлийн энгийн шинжүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Гайхалтай аттрактор дээрх хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Лоренцийн буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Параметрийн огторгуйг судлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хаосыг ашиглан нууц мессеж илгээх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Нэг хэмжээст буулгалт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Үл хөдлөх цэг ба аалзны тор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Логистик буулгалт: тоон туршилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Логистик буулгалт: шинжилгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Үелэх цонхнууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Ляпуновын илтгэгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.6 Универсал чанар ба туршилтууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.7 Ренормчлол</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">11. Фрактал</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.1 Тоологдох ба тоологдохгүй олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.2 Канторын олонлог</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3 Өөртэйгөө төстэй фракталын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.4 Хайрцган хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5 Цэгэн ба корреляцын хэмжээс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">12. Гайхалтай аттрактор</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.1 Хамгийн энгийн жишээнүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.2 Эноны буулгалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.3 Рёсслерийн систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.4 Химийн хаос ба аттракторыг сэргээн байгуулах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12.5 Хөтлөгчтэй хоёр нүхтэй осциллятор</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">13. Курамотогийн загвар</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.0 Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.1 Удирдах тэгшитгэлүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.2 Дүрслэл ба эрэмбийн параметр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.3 Дундаж талбайн холбоос ба эргэлдэх тооллын систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.4 Тогтворжсон төлөв</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.5 Өөртэйгөө нийцтэй байх нөхцөл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13.6 Үлдсэн асуултууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-ex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13-р бүлгийн дасгал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Дасгалын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13-р бүлгийн дасгалын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-refs" class="quarto-section-identifier">Ном зүй</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Ишлэлүүдийг эх номын дагуу англиар үлдээв.</p>
+<p>Abraham, R. H., and Shaw, C. D. (1983) <em>Dynamics: The Geometry of Behavior. Part 2: Chaotic Behavior</em> (Aerial Press, Santa Cruz, CA).</p>
+<p>Abraham, R. H., and Shaw, C. D. (1988) <em>Dynamics: The Geometry of Behavior. Part 4: Bifurcation Behavior</em> (Aerial Press, Santa Cruz, CA).</p>
+<p>Abrams, D. M., and Strogatz, S. H. (2003) Modelling the dynamics of language death. <em>Nature</em> 424, 900.</p>
+<p>Acebrón, J. A., Bonilla, L. L., Pérez Vicente, C. J., Ritort, F. and Spigler, R. (2005) The Kuramoto model: A simple paradigm for synchronization phenomena. <em>Reviews of Modern Physics</em> 77, 137.</p>
+<p>Ahlers, G. (1989) Experiments on bifurcations and one-dimensional patterns in nonlinear systems far from equilibrium. In D. L. Stein, ed.&nbsp;<em>Lectures in the Sciences of Complexity</em> (Addison-Wesley, Reading, MA).</p>
+<p>Aihara, I., Takeda, R., Mizumoto, T., Otsuka, T., Takahashi, T., Okuno, H. G., and Aihara, K. (2011) Complex and transitive synchronization in a frustrated system of calling frogs. <em>Physical Review E</em> 83, 031913.</p>
+<p>Aitta, A., Ahlers, G., and Cannell, D. S. (1985) Tricritical phenomena in rotating Taylor-Couette flow. <em>Physical Review Letters</em> 54, 673.</p>
+<p>Alon, U. (2006) <em>An Introduction to Systems Biology: Design Principles of Biological Circuits</em> (Chapman &amp; Hall/CRC Mathematical &amp; Computational Biology, Taylor &amp; Francis, Boca Raton, FL).</p>
+<p>Anderson, P. W., and Rowell, J. M. (1963) Probable observation of the Josephson superconducting tunneling effect. <em>Physical Review Letters</em> 10, 230.</p>
+<p>Anderson, R. M. (1991) The Kermack-McKendrick epidemic threshold theorem. <em>Bulletin of Mathematical Biology</em> 53, 3.</p>
+<p>Andronov, A. A., Leontovich, E. A., Gordon, I. I., and Maier, A. G. (1973) <em>Qualitative Theory of Second-Order Dynamic Systems</em> (Wiley, New York).</p>
+<p>Arecchi, F. T., and Lisi, F. (1982) Hopping mechanism generating 1/f noise in nonlinear systems. <em>Physical Review Letters</em> 49, 94.</p>
+<p>Arenas, A., Díaz-Guilera, A., Kurths, J., Moreno, Y., and Zhou, C. (2008) Synchronization in complex networks. <em>Physics Reports</em> 469, 93.</p>
+<p>Argoul, F., Arneodo, A., Richetti, P., Roux, J. C., and Swinney, H. L. (1987) Chemical chaos: From hints to confirmation. <em>Accounts of Chemical Research</em> 20, 436.</p>
+<p>Argyris, A., Syvridis, D., Larger, L., Annovazzi-Lodi, V., Colet, P., Fischer, I., Garcia-Ojalvo, J., Mirasso, C. R., Pesquera, L., and Shore, K. A. (2005) Chaos-based communications at high bit rates using commercial fibre-optic links. <em>Nature</em> 438, 343.</p>
+<p>Arnold, V. I. (1978) <em>Mathematical Methods of Classical Mechanics</em> (Springer, New York).</p>
+<p>Aroesty, J., Lincoln, T., Shapiro, N., and Boccia, G. (1973) Tumor growth and chemotherapy: Mathematical methods, computer simulations, and experimental foundations. <em>Mathematical Biosciences</em> 17, 243.</p>
+<p>Arrowsmith, D. K., and Place, C. M. (1990) <em>An Introduction to Dynamical Systems</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Artés, J. C., Llibre, J., and Valls, C. (2018) Dynamics of the HigginsSelkov and Selkov systems. <em>Chaos, Solitons and Fractals</em> 114, 145.</p>
+<p>Attenborough, D. (1992) <em>The Trials of Life.</em> For synchronous fireflies, see the episode entitled “Talking to Strangers.”</p>
+<p>Bak, P. (1986) The devil’s staircase. <em>Physics Today</em>, Dec.&nbsp;1986, 38.</p>
+<p>Barnsley, M. F. (1988) <em>Fractals Everywhere</em> (Academic Press, Orlando, FL).</p>
+<p>Belousov, B. P. (1959) Oscillation reaction and its mechanism (in Russian). <em>Sbornik Referatov po Radiacioni Medicine</em>, p.&nbsp;145. 1958 Meeting.</p>
+<p>Benardete, D. M., Noonburg, V. W., and Pollina, B. (2008) Qualitative tools for studying periodic solutions and bifurcations as applied to the periodically harvested logistic equation. <em>American Mathematical Monthly</em> 115, 202.</p>
+<p>Bender, C. M., and Orszag, S. A. (1978) <em>Advanced Mathematical Methods for Scientists and Engineers</em> (McGraw-Hill, New York).</p>
+<p>Benedicks, M., and Carleson, L. (1991) The dynamics of the Hénon map. <em>Annals of Mathematics</em> 133, 73.</p>
+<p>Bergé, P., Pomeau, Y., and Vidal, C. (1984) <em>Order Within Chaos: Towards a Deterministic Approach to Turbulence</em> (Wiley, New York).</p>
+<p>Bick, C., Goodfellow, M., Laing, C. R., and Martens, E. A. (2020) Understanding the dynamics of biological and neural oscillator networks through exact mean-field reductions: A review. <em>The Journal of Mathematical Neuroscience</em> 10, 9.</p>
+<p>Borrelli, R. L., and Coleman, C. S. (1987) <em>Differential Equations: A Modeling Approach</em> (Prentice-Hall, Englewood Cliffs, NJ).</p>
+<p>Brauer, F. and Castillo-Chávez, C. (2001) <em>Mathematical Models in Population Biology and Epidemiology</em> (Springer, New York).</p>
+<p>Brechmann, P., and Rendall, A. D. (2018) Dynamics of the Selkov oscillator. <em>Mathematical Biosciences</em> 306, 152.</p>
+<p>Brechmann, P., and Rendall, A. D. (2021) Unbounded solutions of models for glycolysis. <em>Journal of Mathematical Biology</em> 82, 1.</p>
+<p>Briggs, K. (1991) A precise calculation of the Feigenbaum constants. <em>Mathematics of Computation</em> 57, 435.</p>
+<p>Brockmann, D. (2018) Ride my Kuramotocycle! <em>Complexity Explorables.</em> https://www.complexity-explorables.org/explorables/ride-mykuramotocycle/</p>
+<p>Buck, J. (1988) Synchronous rhythmic flashing of fireflies. II. <em>The Quarterly Review of Biology</em> 63, 265.</p>
+<p>Buck, J., and Buck, E. (1976) Synchronous fireflies. <em>Scientific American</em> 234, May, 74.</p>
+<p>Budyko, M. I. (1969) The effect of solar radiation variations on the climate of the Earth. <em>Tellus</em> 21, 611.</p>
+<p>Campbell, D. (1979) An introduction to nonlinear dynamics. In D. L. Stein, ed.&nbsp;<em>Lectures in the Sciences of Complexity</em> (Addison-Wesley, Reading, MA).</p>
+<p>Carlson, A. J., Ivy, A. C., Krasno, L. R., and Andrews, A. H. (1942) The physiology of free fall through the air: Delayed parachute jumps. <em>Quarterly Bulletin of the Northwestern University Medical School</em> 16, 254 (cited in Davis 1962).</p>
+<p>Cartwright, M. L. (1952) Van der Pol’s equation for relaxation oscillations. <em>Contributions to Nonlinear Oscillations</em>, Vol. 2, Princeton, 3.</p>
+<p>Castellano, C., Fortunato, S., and Loreto, V. (2009) Statistical physics of social dynamics. <em>Reviews of Modern Physics</em> 81, 591.</p>
+<p>Cesari, L. (1963) <em>Asymptotic Behavior and Stability Problems in Ordinary Differential Equations</em> (Academic, New York).</p>
+<p>Chance, B., Pye, E. K., Ghosh, A. K., and Hess, B., eds.&nbsp;(1973) <em>Biological and Biochemical Oscillators</em> (Academic Press, New York).</p>
+<p>Chiba, H. (2015) A proof of the Kuramoto conjecture for a bifurcation structure of the infinite-dimensional Kuramoto model. <em>Ergodic Theory and Dynamical Systems</em> 35, 762.</p>
+<p>Coddington, E. A., and Levinson, N. (1955) <em>Theory of Ordinary Differential Equations</em> (McGraw-Hill, New York).</p>
+<p>Coffman, K. G., McCormick, W D., Simoyi, R. H., and Swinney, H. L. (1987) Universality, multiplicity, and the effect of iron impurities in the Belousov-Zhabotinskii reaction. <em>Journal of Chemical Physics</em> 86, 119.</p>
+<p>Cohen, A. H., Ermentrout, G. B., Kiemel, T., Kopell, N., Sigvardt, K., and Williams, T. (1992) Modeling of intersegmental coordination in the lamprey central pattern generator for locomotion. <em>Trends in Neurosciences</em> 15, 434.</p>
+<p>Cohen, A. H., Holmes, P. J., and Rand, R. H. (1982). The nature of the coupling between segmental oscillators of the lamprey spinal generator for locomotion: A mathematical model. <em>Journal of Mathematical Biology</em> 13, 345.</p>
+<p>Collet, P., and Eckmann, J.-P. (1980) <em>Iterated Maps of the Interval as Dynamical Systems</em> (Birkhauser, Boston).</p>
+<p>Cox, A. (1982) Magnetostratigraphic time scale. In W. B. Harland et al., eds.&nbsp;<em>Geologic Time Scale</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Crutchfield, J. P., Farmer, J. D., Packard, N. H., and Shaw, R. S. (1986) Chaos. <em>Scientific American</em> 254, December, 46.</p>
+<p>Cuomo, K. M., and Oppenheim, A. V. (1992) Synchronized chaotic circuits and systems for communications. <em>MIT Research Laboratory of Electronics Technical Report</em> No.&nbsp;575.</p>
+<p>Cuomo, K. M., and Oppenheim, A. V. (1993) Circuit implementation of synchronized chaos, with applications to communications. <em>Physical Review Letters</em> 71, 65.</p>
+<p>Cuomo, K. M., Oppenheim, A. V., and Strogatz, S. H. (1993) Synchronization of Lorenz-based chaotic circuits with applications to communications. <em>IEEE Trans. Circuits and Systems II-Analog and Digital Signal Processing</em> 40, 626.</p>
+<p>Cvitanovic, P., ed.&nbsp;(1989a) <em>Universality in Chaos</em>, 2nd ed.&nbsp;(Adam Hilger, Bristol and New York).</p>
+<p>Cvitanovic, P. (1989b) Universality in chaos. In P Cvitanovic, ed.&nbsp;<em>Universality in Chaos</em>, 2nd ed.&nbsp;(Adam Hilger, Bristol and New York).</p>
+<p>Dakos, V., Scheffer, M., Van Nes, E. H., Brovkin, V., Petoukhov, V., and Held, H. (2008) Slowing down as an early warning signal for abrupt climate change. <em>Proceedings of the National Academy of Sciences</em> 105, 14308.</p>
+<p>Danø, S., Sørensen, P. G., and Hynne, F. (1999) Sustained oscillations in living cells. <em>Nature</em> 402, 320.</p>
+<p>Davis, H. T. (1962) <em>Introduction to Nonlinear Differential and Integral Equations</em> (Dover, New York).</p>
+<p>Devaney, R. L. (1989) <em>An Introduction to Chaotic Dynamical Systems</em>, 2nd ed.&nbsp;(Addison-Wesley, Redwood City, CA).</p>
+<p>Dewdney, A. K. (1985) A computer microscope zooms in for a look at the most complex object in mathematics. <em>Scientific American</em> 253 (2), 16.</p>
+<p>Dörfler, F. and Bullo, F. (2014) Synchronization in complex networks of phase oscillators: A survey. <em>Automatica</em> 50, 1539.</p>
+<p>Dowell, E. H., and Ilgamova, M. (1988) <em>Studies in Nonlinear Aeroelasticity</em> (Springer, New York).</p>
+<p>Drazin, P. G. (1992) <em>Nonlinear Systems</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Drazin, P. G., and Reid, W. H. (1981) <em>Hydrodynamic Stability</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Dubois, M., and Bergé, P. (1978) Experimental study of the velocity field in Rayleigh-Bénard convection. <em>Journal of Fluid Mechanics</em> 85, 641.</p>
+<p>Eckmann, J.-P., and Ruelle, D. (1985) Ergodic theory of chaos and strange attractors. <em>Reviews of Modern Physics</em> 57, 617.</p>
+<p>Edelstein–Keshet, L. (1988) <em>Mathematical Models in Biology</em> (Random House, New York).</p>
+<p>Eigen, M., and Schuster, P. (1978) The hypercycle: A principle of natural self-organization. Part B: The abstract hypercycle. <em>Naturwissenschaften</em> 65, 7.</p>
+<p>Engelbrecht, J. R., and Mirollo, R. (2020) Is the Ott-Antonsen manifold attracting? <em>Physical Review Research</em> 2, 023057.</p>
+<p>Epstein, I. R., Kustin, K., De Kepper, P., and Orban, M. (1983) Oscillating chemical reactions. <em>Scientific American</em> 248 (3), 112.</p>
+<p>Ermentrout, G. B. (1985) Synchronization in a pool of mutually coupled oscillators with random frequencies. <em>Journal of Mathematical Biology</em> 22, 1.</p>
+<p>Ermentrout, G. B. (1991) An adaptive model for synchrony in the firefly <em>Pteroptyx malaccae. Journal of Mathematical Biology</em> 29, 571.</p>
+<p>Ermentrout, G.B., and Kopell, N. (1984) Frequency plateaus in a chain of weakly coupled oscillators. <em>SIAM Journal on Mathematical Analysis</em> 15, 215.</p>
+<p>Ermentrout, G. B., and Kopell, N. (1990) Oscillator death in systems of coupled neural oscillators. <em>SIAM Journal on Applied Mathematics</em> 50, 125.</p>
+<p>Ermentrout, G. B., and Rinzel, J. (1984) Beyond a pacemaker’s entrainment limit: Phase walk-through. <em>American Journal of Physiology</em> 246, R102.</p>
+<p>Euler, L. (1777) De formulis exponentialibus replicatus. <em>Opera Omnia, Series Primus XV</em>, 268; <em>Acta Academiae Scientiarum Petropolitanae</em> 1, 38.</p>
+<p>Fairén, V., and Velarde, M. G. (1979) Time-periodic oscillations in a model for the respiratory process of a bacterial culture. <em>Journal of Mathematical Biology</em> 9, 147.</p>
+<p>Falconer, K. (1990) <em>Fractal Geometry: Mathematical Foundations and Applications</em> (Wiley, Chichester, England).</p>
+<p>Farmer, J. D. (1985) Sensitive dependence on parameters in nonlinear dynamics. <em>Physical Review Letters</em> 55, 351.</p>
+<p>Feder, J. (1988) <em>Fractals</em> (Plenum, New York).</p>
+<p>Feigenbaum, M. J. (1978) Quantitative universality for a class of nonlinear transformations. <em>Journal of Statistical Physics</em> 19, 25.</p>
+<p>Feigenbaum, M. J. (1979) The universal metric properties of nonlinear transformations. <em>Journal of Statistical Physics</em> 21, 69.</p>
+<p>Feigenbaum, M. J. (1980) Universal behavior in nonlinear systems. <em>Los Alamos Science</em> 1, 4.</p>
+<p>Feynman, R. P., Leighton, R. B., and Sands, M. (1965) <em>The Feynman Lectures on Physics</em> (Addison-Wesley, Reading, MA).</p>
+<p>Field, R., and Burger, M., eds.&nbsp;(1985) <em>Oscillations and Traveling Waves in Chemical Systems</em> (Wiley, New York).</p>
+<p>Filatrella, G., Nielsen, A. H., and Pedersen, N. F. (2008) Analysis of a power grid using a Kuramoto-like model. <em>The European Physical Journal B</em> 61, 485.</p>
+<p>Firth, W. J. (1986) Instabilities and chaos in lasers and optical resonators. In A. V. Holden, ed.&nbsp;<em>Chaos</em> (Princeton University Press, Princeton, NJ).</p>
+<p>Fraedrich, K. (1978) Structural and stochastic analysis of a zerodimensional climate system. <em>Quarterly Journal of the Royal Meteorological Society</em> 104, 461.</p>
+<p>Fraser, A. M., and Swinney, H. L. (1986) Independent coordinates for strange attractors from mutual information. <em>Physical Review A</em> 33, 1134.</p>
+<p>Garfinkel, A., Shevtsov, J., and Guo, Y. (2017) <em>Modeling Life: The Mathematics of Biological Systems</em> (Springer International Publishing AG)</p>
+<p>Gaspard, P. (1990) Measurement of the instability rate of a far-fromequilibrium steady state at an infinite period bifurcation. <em>Journal of Physical Chemistry</em> 94, 1.</p>
+<p>Geddes, J. B., Short, K. M., and Black, K. (1999) Extraction of signals from chaotic laser data. <em>Physical Review Letters</em> 83, 5389.</p>
+<p>Giglio, M., Musazzi, S., and Perini, V. (1981) Transition to chaotic behavior via a reproducible sequence of period-doubling bifurcations. <em>Physical Review Letters</em> 47, 243.</p>
+<p>Glazier, J. A., and Libchaber, A. (1988) Quasiperiodicity and dynamical systems: An experimentalist’s view. <em>IEEE Transactions on Circuits and Systems</em> 35, 790.</p>
+<p>Gleick, J. (1987) <em>Chaos: Making a New Science</em> (Viking, New York).</p>
+<p>Goldbeter, A. (1980) Models for oscillations and excitability in biochemical systems. In L. A. Segel, ed., <em>Mathematical Models in Molecular and Cellular Biology</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Grassberger, P. (1981) On the Hausdorff dimension of fractal attractors. <em>Journal of Statistical Physics</em> 26, 173.</p>
+<p>Grassberger, P., and Procaccia, I. (1983) Measuring the strangeness of strange attractors. <em>Physica D</em> 9, 189.</p>
+<p>Gray, P., and Scott, S. K. (1985) Sustained oscillations and other exotic patterns of behavior in isothermal reactions. <em>Journal of Physical Chemistry</em> 89, 22.</p>
+<p>Grebogi, C., Ott, E., and Yorke, J. A. (1983a) Crises, sudden changes in chaotic attractors and transient chaos. <em>Physica D</em> 7, 181.</p>
+<p>Grebogi, C., Ott, E., and Yorke, J. A. (1983b) Fractal basin boundaries, long-lived chaotic transients, and unstable-unstable pair bifurcation. <em>Physical Review Letters</em> 50, 935.</p>
+<p>Grebogi, C., Ott, E., and Yorke, J. A. (1987) Chaos, strange attractors, and fractal basin boundaries in nonlinear dynamics. <em>Science</em> 238, 632.</p>
+<p>Griffith, J. S. (1971) <em>Mathematical Neurobiology</em> (Academic Press, New York).</p>
+<p>Grimshaw, R. (1990) <em>Nonlinear Ordinary Differential Equations</em> (Blackwell, Oxford, England).</p>
+<p>Guckenheimer, J., and Holmes, P. (1983) <em>Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields</em> (Springer, New York).</p>
+<p>Haken, H. (1983) <em>Synergetics</em>, 3rd ed.&nbsp;(Springer, Berlin).</p>
+<p>Halsey, T., Jensen, M. H., Kadanoff, L. P., Procaccia, I. and Shraiman, B. I. (1986) Fractal measures and their singularities: The characterization of strange sets. <em>Physical Review A</em> 33, 1141.</p>
+<p>Hanson, F. E. (1978) Comparative studies of firefly pacemakers. <em>Federation Proceedings</em> 37, 2158.</p>
+<p>Hao, Bai-Lin, ed.&nbsp;(1990) <em>Chaos II</em> (World Scientific, Singapore).</p>
+<p>Hao, Bai-Lin, and Zheng, W.-M. (1989) Symbolic dynamics of unimodal maps revisited. <em>International Journal of Modern Physics B</em> 3, 235.</p>
+<p>Hardie, D. G., ed.&nbsp;(1999) <em>Protein Phosphorylation: A Practical Approach</em> (Oxford University Press, Oxford/New York).</p>
+<p>Harrison, R. G., and Biswas, D. J. (1986) Chaos in light. <em>Nature</em> 321, 394.</p>
+<p>He, R., and Vaidya, P. G. (1992) Analysis and synthesis of synchronous periodic and chaotic systems. <em>Physical Review A</em> 46, 7387.</p>
+<p>Helleman, R. H. G. (1980) Self-generated chaotic behavior in nonlinear mechanics. In E. G. D. Cohen, ed.&nbsp;<em>Fundamental Problems in Statistical Mechanics</em> 5, 165.</p>
+<p>Hénon, M. (1969) Numerical study of quadratic area-preserving mappings. <em>Quarterly of Applied Mathematics</em> 27, 291.</p>
+<p>Hénon, M. (1976) A two-dimensional mapping with a strange attractor. <em>Communications in Mathematical Physics</em> 50, 69.</p>
+<p>Hénon, M. (1983) Numerical exploration of Hamiltonian systems. In G. Iooss, R. H. G. Helleman, and R. Stora, eds.&nbsp;<em>Chaotic Behavior of Deterministic Systems</em> (North-Holland, Amsterdam).</p>
+<p>Higgins, J. (1964) A chemical mechanism for oscillation of glycolytic intermediates in yeast cells. <em>Proceedings of the National Academy of Sciences</em> 51, 989.</p>
+<p>Hirsch, J. E., Nauenberg, M., and Scalapino, D. J. (1982) Intermittency in the presence of noise: A renormalization group formulation. <em>Physics Letters A</em> 87, 391.</p>
+<p>Hobson, D. (1993) An efficient method for computing invariant manifolds of planar maps. <em>Journal of Computational Physics</em> 104, 14.</p>
+<p>Hofbauer, J., and Sigmund, K. (1998) <em>Evolutionary Games and Population Dynamics</em> (Cambridge University Press, Cambridge, UK).</p>
+<p>Holmes, P. (1979) A nonlinear oscillator with a strange attractor. <em>Philosophical Transactions of the Royal Society A</em> 292, 419.</p>
+<p>Hubbard, J. H., and West, B. H. (1991) <em>Differential Equations: A Dynamical Systems Approach, Part I</em> (Springer, New York).</p>
+<p>Hurewicz, W. (1958) <em>Lectures on Ordinary Differential Equations</em> (MIT Press, Cambridge, MA).</p>
+<p>Jackson, E. A. (1990) <em>Perspectives of Nonlinear Dynamics</em>, Vols. 1 and 2 (Cambridge University Press, Cambridge, England).</p>
+<p>Jensen, R. V. (1987) Classical chaos. <em>American Scientist</em> 75, 168.</p>
+<p>Jordan, D. W., and Smith, P. (1987) <em>Nonlinear Ordinary Differential Equations</em>, 2nd ed.&nbsp;(Oxford University Press, Oxford, England).</p>
+<p>Josephson, B. D. (1962) Possible new effects in superconductive tunneling. <em>Physics Letters</em> 1, 251.</p>
+<p>Josephson, B. D. (1982) Interview. <em>Omni</em>, July 1982, p.&nbsp;87.</p>
+<p>Kaper, H. and Engler, H. (2013) <em>Mathematics and Climate</em> (Society for Industrial and Applied Mathematics, Philadelphia).</p>
+<p>Kaplan, D. T., and Glass, L. (1993) Coarse-grained embeddings of time series: Random walks, Gaussian random processes, and deterministic chaos. <em>Physica D</em> 64, 431.</p>
+<p>Kaplan, J. L., and Yorke, J. A. (1979) Preturbulence: A regime observed in a fluid flow model of Lorenz. <em>Communications in Mathematical Physics</em> 67, 93.</p>
+<p>Kermack, W. O., and McKendrick, A. G. (1927) Contributions to the mathematical theory of epidemics—I. <em>Proceedings of the Royal Society A</em> 115, 700.</p>
+<p>Kirkup, B. C., and Riley, M. A. (2004) Antibiotic-mediated antagonism leads to a bacterial game of rock–paper–scissors in vivo. <em>Nature</em> 428, 412.</p>
+<p>Kiss, I. Z., Zhai, Y., and Hudson, J. L. (2002) Emerging coherence in a population of chemical oscillators. <em>Science</em> 296, 1676.</p>
+<p>Knoebel, R. A. (1981) Exponentials reiterated. <em>American Mathematical Monthly</em> 88, 235.</p>
+<p>Kocak, H. (1989) <em>Differential and Difference Equations Through Computer Experiments</em>, 2nd ed.&nbsp;(Springer, New York).</p>
+<p>Kolar, M., and Gumbs, G. (1992) Theory for the experimental observation of chaos in a rotating waterwheel. <em>Physical Review A</em> 45, 626.</p>
+<p>Kolata, G. B. (1977) Catastrophe theory: The emperor has no clothes. <em>Science</em> 196, 287.</p>
+<p>Kopell, N. (1988) Toward a theory of modelling central pattern generators. In A. Cohen, S. Grillner, S. Rossignol, eds.&nbsp;<em>Neural Control of Rhythmic Movements in Vertebrates</em> (J. Wiley, New York).</p>
+<p>Krebs, C. J. (1972) <em>Ecology: The Experimental Analysis of Distribution and Abundance</em> (Harper and Row, New York).</p>
+<p>Kuramoto, Y. (1975) Self-entrainment of a population of coupled nonlinear oscillators. In <em>International Symposium on Mathematical Problems in Theoretical Physics</em> (Springer, Berlin).</p>
+<p>Kuramoto, Y. (1984) <em>Chemical Oscillations, Waves, and Turbulence</em> (Springer, Berlin).</p>
+<p>Lengyel, I., and Epstein, I. R. (1991) Modeling of Turing structures in the chlorite-iodide-malonic acid-starch reaction. <em>Science</em> 251, 650.</p>
+<p>Lengyel, I., Rabai, G., and Epstein, I. R. (1990) Experimental and modeling study of oscillations in the chlorine dioxide-iodine-malonic acid reaction. <em>Journal of the American Chemical Society</em> 112, 9104.</p>
+<p>Levi, M., Hoppensteadt, F., and Miranker, W. (1978) Dynamics of the Josephson junction. <em>Quarterly of Applied Mathematics</em> 36, 167.</p>
+<p>Lewis, J., Slack, J. M. W., and Wolpert, L. (1977) Thresholds in development. <em>Journal of Theoretical Biology</em> 65, 579.</p>
+<p>Libchaber, A., Laroche, C., and Fauve, S. (1982) Period doubling cascade in mercury, a quantitative measurement. <em>Journal de Physique Lettres</em> 43, 211.</p>
+<p>Lichtenberg, A. J., and Lieberman, M. A. (1992) <em>Regular and Chaotic Dynamics</em>, 2nd ed.&nbsp;(Springer, New York).</p>
+<p>Lighthill, J. (1986) The recently recognized failure of predictability in Newtonian dynamics. <em>Proceedings of the Royal Society A</em> 407, 35.</p>
+<p>Lin, C. C., and Segel, L. (1988) <em>Mathematics Applied to Deterministic Problems in the Natural Sciences</em> (SIAM, Philadelphia).</p>
+<p>Ling, S., Xu, R., and Bandeira, A. S. (2019). On the landscape of synchronization networks: A perspective from nonconvex optimization. <em>SIAM Journal on Optimization</em> 29 1879.</p>
+<p>Linsay, P. (1981) Period doubling and chaotic behavior in a driven anharmonic oscillator. <em>Physical Review Letters</em> 47, 1349.</p>
+<p>Lorenz, E. N. (1963) Deterministic nonperiodic flow. <em>Journal of the Atmospheric Sciences</em> 20, 130.</p>
+<p>Lozi, R. (1978) Un attracteur étrange (?) du type attracteur de Hénon. <em>Le Journal de Physique Colloques</em> (Paris) 39, C5.</p>
+<p>Ludwig, D., Jones, D. D., and Holling, C. S. (1978) Qualitative analysis of insect outbreak systems: The spruce budworm and forest. <em>Journal of Animal Ecology</em> 47, 315.</p>
+<p>Ludwig, D., Aronson, D. G., and Weinberger, H. F. (1979) Spatial patterning of the spruce budworm. <em>Journal of Mathematical Biology</em> 8, 217.</p>
+<p>Ma, S.-K. (1976) <em>Modern Theory of Critical Phenomena</em> (Benjamin/ Cummings, Reading, MA).</p>
+<p>Ma, S.-K. (1985) <em>Statistical Mechanics</em> (World Scientific, Singapore).</p>
+<p>Maistrenko, Y. L., Popovych, O. V., and Tass, P. A. (2005) Chaotic attractor in the Kuramoto model. <em>International Journal of Bifurcation and Chaos</em> 15, 3457.</p>
+<p>Malkus, W. V. R. (1972) Non-periodic convection at high and low Prandtl number. <em>Mémoires Société Royale des Sciences de Liége</em>, Series 6, Vol. 4, 125.</p>
+<p>Mandelbrot, B. B. (1982) <em>The Fractal Geometry of Nature</em> (Freeman, San Francisco).</p>
+<p>Manneville, P. (1990) <em>Dissipative Structures and Weak Turbulence</em> (Academic, Boston).</p>
+<p>Marsden, J. E., and McCracken, M. (1976) <em>The Hopf Bifurcation and Its Applications</em> (Springer, New York).</p>
+<p>Marvel, S. A., Hong, H., Papush, A., and Strogatz, S. H. (2012) Encouraging moderation: Clues from a simple model of ideological conflict. <em>Physical Review Letters</em> 109, 118702.</p>
+<p>May, R. M. (1972) Limit cycles in predator-prey communities. <em>Science</em> 177, 900.</p>
+<p>May, R. M. (1976) Simple mathematical models with very complicated dynamics. <em>Nature</em> 261, 459.</p>
+<p>May, R. M. (1981) <em>Theoretical Ecology: Principles and Applications</em>, 2nd ed.&nbsp;(Blackwell, Oxford, England).</p>
+<p>May, R. M., and Anderson, R. M. (1987) Transmission dynamics of HIV infection. <em>Nature</em> 326, 137.</p>
+<p>May, R. M., and Oster, G. F (1980) Period-doubling and the onset of turbulence: An analytic estimate of the Feigenbaum ratio. <em>Physics Letters A</em> 78, 1.</p>
+<p>McCumber, D. E. (1968) Effect of ac impedance on dc voltage-current characteristics of superconductor weak-link junctions. <em>Journal of Applied Physics</em> 39, 3113.</p>
+<p>Meiss, J. D. (2017) <em>Differential Dynamical Systems, Revised Edition</em>. (Society for Industrial and Applied Mathematics, Philadelphia, PA).</p>
+<p>Merkin, J. H., Needham, D. J., and Scott, S. K. (1986) Oscillatory chemical reactions in closed vessels. <em>Proceedings of the Royal Society A</em> 406, 299.</p>
+<p>Merkin, J. H., Needham, D. J., and Scott, S. K. (1987) On the creation, growth and extinction of oscillatory solutions for a simple pooled chemical reaction scheme. <em>SIAM Journal on Applied Mathematics</em> 47, 1040.</p>
+<p>Metropolis, N., Stein, M. L., and Stein, P. R. (1973) On finite limit sets for transformations on the unit interval. <em>Journal of Combinatorial Theory, Series A</em> 15, 25.</p>
+<p>Milnor, J. (1985) On the concept of attractor. <em>Communications in Mathematical Physics</em> 99, 177.</p>
+<p>Milonni, P. W., and Eberly, J. H. (1988) <em>Lasers</em> (Wiley, New York).</p>
+<p>Minorsky, N. (1962) <em>Nonlinear Oscillations</em> (Van Nostrand, Princeton, NJ).</p>
+<p>Mirollo, R. E., and Strogatz, S. H. (1990a) Jump bifurcation and hysteresis in an infinite-dimensional dynamical system of coupled spins. <em>SIAM Journal on Applied Mathematics</em> 50, 108.</p>
+<p>Mirollo, R. E., and Strogatz, S. H. (1990b) Synchronization of pulsecoupled biological oscillators. <em>SIAM Journal on Applied Mathematics</em> 50, 1645.</p>
+<p>Mirollo, R. E., and Strogatz, S. H. (2007) The spectrum of the partially locked state for the Kuramoto model. <em>Journal of Nonlinear Science</em> 17, 309. See also Erratum, <em>Journal of Nonlinear Science</em> 18, 219.</p>
+<p>Mishra, A. A. and Sanghi, S. (2006) A study of the asymmetric Malkus waterwheel: The biased Lorenz equations. <em>Chaos</em> 16, 013114.</p>
+<p>Misiurewicz, M. (1980) Strange attractors for the Lozi mappings. <em>Annals of the New York Academy of Sciences</em> 357, 348.</p>
+<p>Moon, F. C. (1992) <em>Chaotic and Fractal Dynamics: An Introduction for Applied Scientists and Engineers</em> (Wiley, New York).</p>
+<p>Moon, F. C., and Holmes, P. J. (1979) A magnetoelastic strange attractor. <em>Journal of Sound and Vibration</em> 65, 275.</p>
+<p>Moon, F. C., and Li, G.-X. (1985) Fractal basin boundaries and homoclinic orbits for periodic motion in a two-well potential. <em>Physical Review Letters</em> 55, 1439.</p>
+<p>Moore-Ede, M. C., Sulzman, F. M., and Fuller, C. A. (1982) <em>The Clocks That Time Us</em> (Harvard University Press, Cambridge, MA).</p>
+<p>Munkres, J. R. (1975) <em>Topology: A First Course</em> (Prentice-Hall, Englewood Cliffs, NJ).</p>
+<p>Murray, J. D. (2002) <em>Mathematical Biology. I: An Introduction, 3rd edition</em> (Springer, New York).</p>
+<p>Murray, J. D. (2003) <em>Mathematical Biology. II: Spatial Models and Biomedical Applications, 3rd edition</em> (Springer, New York).</p>
+<p>Myrberg, P. J. (1958) Iteration von Quadratwurzeloperationen. <em>Annales Academiae Scientiarum Fennicae A. I. Mathematica</em> 259, 1.</p>
+<p>Nahin, P. J. (2007) <em>Chases and Escapes: The Mathematics of Pursuit and Evasion</em> (Princeton University Press, Princeton, NJ).</p>
+<p>Néda, Z., Ravasz, E., Vicsek, T., Brechet, Y., and Barabási, A. L. (2000) Physics of the rhythmic applause. <em>Physical Review E</em> 61, 6987.</p>
+<p>Newton, C. M. (1980) Biomathematics in oncology: Modelling of cellular systems. <em>Annual Reviews of Biophysics and Bioengineering</em> 9, 541.</p>
+<p>Nowak, M. A. (2006) <em>Evolutionary Dynamics: Exploring the Equations of Life</em> (Belknap/Harvard, Cambridge, MA).</p>
+<p>Odell, G. M. (1980) Qualitative theory of systems of ordinary differential equations, including phase plane analysis and the use of the Hopf bifurcation theorem. Appendix A.3. In L. A. Segel, ed., <em>Mathematical Models in Molecular and Cellular Biology</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Olsen, L. F., and Degn, H. (1985) Chaos in biological systems. <em>Quarterly Reviews of Biophysics</em> 18, 165.</p>
+<p>Ott, E. and Antonsen, T. M. (2008) Low dimensional behavior of large systems of globally coupled oscillators. <em>Chaos</em> 18, 037113.</p>
+<p>Ott, E. and Antonsen, T. M. (2009) Long time evolution of phase oscillator systems. <em>Chaos</em> 19, 023117.</p>
+<p>Packard, N. H., Crutchfield, J. P., Farmer, J. D., and Shaw, R. S. (1980) Geometry from a time series. <em>Physical Review Letters</em> 45, 712.</p>
+<p>Palmer, R. (1989) Broken ergodicity. In D. L. Stein, ed.&nbsp;<em>Lectures in the Sciences of Complexity</em> (Addison-Wesley, Reading, MA).</p>
+<p>Pantaleone, J. (2002) Synchronization of metronomes. <em>American Journal of Physics</em> 70, 992.</p>
+<p>Pazó, D. (2005) Thermodynamic limit of the first-order phase transition in the Kuramoto model. <em>Physical Review E</em> 72, 046211.</p>
+<p>Pearl, R. (1927) The growth of populations. <em>Quarterly Review of Biology</em> 2, 532.</p>
+<p>Pecora, L. M., and Carroll, T. L. (1990) Synchronization in chaotic systems. <em>Physical Review Letters</em> 64, 821.</p>
+<p>Pedersen, N. F. and Saermark, K. (1973) Analytical solution for a Josephson-junction model with capacitance. <em>Physica</em> 69, 572.</p>
+<p>Peitgen, H.-O., and Richter, P. H. (1986) <em>The Beauty of Fractals</em> (Springer, New York).</p>
+<p>Perko, L. (1991) <em>Differential Equations and Dynamical Systems</em> (Springer, New York).</p>
+<p>Pianka, E. R. (1981) Competition and niche theory. In R. M. May, ed.&nbsp;<em>Theoretical Ecology</em> : <em>Principles and Applications</em> (Blackwell, Oxford, England).</p>
+<p>Pielou, E. C. (1969) <em>An Introduction to Mathematical Ecology</em> (WileyInterscience, New York).</p>
+<p>Pikovsky, A. and Rosenblum, M. (2015) Dynamics of globally coupled oscillators: Progress and perspectives. <em>Chaos</em> 25, 097616.</p>
+<p>Politi, A., Oppo, G. L., and Badii, R. (1986) Coexistence of conservative and dissipative behavior in reversible dynamical systems. <em>Physical Review A</em> 33, 4055.</p>
+<p>Pomeau, Y., and Manneville, P. (1980) Intermittent transition to turbulence in dissipative dynamical systems. <em>Communications in Mathematical Physics</em> 74, 189.</p>
+<p>Poston, T., and Stewart, I. (1978) <em>Catastrophe Theory and Its Applications</em> (Pitman, London).</p>
+<p>Press, W. H., Teukolsky, S. A., Vetterling, W. T., and Flannery, B. P. (2007) <em>Numerical Recipes: The Art of Scientific Computing, 3rd edition</em> (Cambridge University Press, Cambridge, England).</p>
+<p>Rand, R. H., Storti, D. W., Upadhyaya, S. K., and Cooke, J. R. (1982). Dynamics of coupled stomatal oscillators. <em>Journal of Mathematical Biology</em> 15, 131.</p>
+<p>Rand, R. H., Cohen, A. H., and Holmes, P. J. (1988) Systems of coupled oscillators as models of central pattern generators. In A. Cohen, S. Grillner, and S. Rossignol, eds.&nbsp;<em>Neural Control of Rhythmic Movements in Vertebrates</em> (J. Wiley, New York).</p>
+<p>Rikitake, T. (1958) Oscillations of a system of disk dynamos. <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 54, 89.</p>
+<p>Rinaldi, S., Della Rossa, F., and Landi, P. (2013) A mathematical model of “Gone with the Wind.” <em>Physica A</em> 392, 3231.</p>
+<p>Rinzel, J., and Ermentrout, G. B. (1989) Analysis of neural excitability and oscillations. In C. Koch and I. Segev, eds.&nbsp;<em>Methods in Neuronal Modeling: From Synapses to Networks</em> (MIT Press, Cambridge, MA).</p>
+<p>Rippon, P. J. (1983) Infinite exponentials. <em>The Mathematical Gazette</em> 67 (441), 189.</p>
+<p>Robbins, K. A. (1977) A new approach to subcritical instability and turbulent transitions in a simple dynamo. <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 82, 309.</p>
+<p>Robbins, K. A. (1979) Periodic solutions and bifurcation structure at high r in the Lorenz system. <em>SIAM Journal on Applied Mathematics</em> 36, 457.</p>
+<p>Rodrigues, F. A., Peron, T. K. DM., Ji, P. and Kurths, J. (2016) The Kuramoto model in complex networks. <em>Physics Reports</em> 610, 1.</p>
+<p>Rössler, O. E. (1976) An equation for continuous chaos. <em>Physics Letters A</em> 57, 397.</p>
+<p>Roux, J. C., Simoyi, R. H., and Swinney, H. L. (1983) Observation of a strange attractor. <em>Physica D</em> 8, 257.</p>
+<p>Ruelle, D., and Takens, F. (1971) On the nature of turbulence. <em>Communications in Mathematical Physics</em> 20, 167.</p>
+<p>Saha, P., and Strogatz, S. H. (1995) The birth of period three. <em>Mathematics Magazine</em> 68 (1), 42.</p>
+<p>Sarfati, R., Hayes, J. C., and Peleg, O. (2021) Self-organization in natural swarms of <em>Photinus carolinus</em> synchronous fireflies. <em>Science Advances</em> 7, eabg9259.</p>
+<p>Schmitz, R. A., Graziani, K. R., and Hudson, J. L. (1977) Experimental evidence of chaotic states in the Belousov-Zhabotinskii reaction. <em>Journal of Chemical Physics</em> 67, 3040.</p>
+<p>Schnackenberg, J. (1979) Simple chemical reaction systems with limit cycle behavior. <em>Journal of Theoretical Biology</em> 81, 389.</p>
+<p>Schroeder, M. (1991) <em>Fractals, Chaos, Power Laws</em> (Freeman, New York).</p>
+<p>Schuster, H. G. (1989) <em>Deterministic Chaos</em>, 2nd ed.&nbsp;(VCH, Weinheim, Germany).</p>
+<p>Selkov, E. E. (1968) Self-oscillations in glycolysis. A simple kinetic model. <em>European Journal of Biochemistry</em> 4, 79.</p>
+<p>Sellers, W. D. (1969) A global climatic model based on the energy balance of the earth-atmosphere system. <em>Journal of Applied Meteorology and Climatology</em> 8, 392.</p>
+<p>Short, K. M. (1994) Steps toward unmasking secure communications. <em>International Journal of Bifurcation and Chaos</em> 4, 959.</p>
+<p>Short, K. M. (1996) Unmasking a modulated chaos communications scheme. <em>International Journal of Bifurcation and Chaos</em> 6, 367.</p>
+<p>Sigmund, K. (2010) <em>The Calculus of Selfishness</em> (Princeton University Press, Princeton, NJ).</p>
+<p>Simó, C. (1979) On the Hénon-Pomeau attractor. <em>Journal of Statistical Physics</em> 21, 465.</p>
+<p>Simoyi, R. H., Wolf, A., and Swinney, H. L. (1982) One-dimensional dynamics in a multicomponent chemical reaction. <em>Physical Review Letters</em> 49, 245.</p>
+<p>Sinervo, B., and Lively, C. M. (1996) The rock–paper–scissors game and the evolution of alternative male strategies. <em>Nature</em> 380, 240.</p>
+<p>Smale, S. (1967) Differentiable dynamical systems. <em>Bulletin of the American Mathematical Society</em> 73, 747.</p>
+<p>Sparrow, C. (1982) <em>The Lorenz Equations: Bifurcations, Chaos, and Strange Attractors</em>. Applied Mathematical Sciences 41. (Springer, New York).</p>
+<p>Stewart, I. (2000) The Lorenz attractor exists. <em>Nature</em> 406, 948.</p>
+<p>Stewart, W. C. (1968) Current-voltage characteristics of Josephson junctions. <em>Applied Physics Letters</em> 12, 277.</p>
+<p>Stoker, J. J. (1950) <em>Nonlinear Vibrations</em> (Wiley, New York).</p>
+<p>Stone, H. A., Nadim, A., and Strogatz, S. H. (1991) Chaotic streamlines inside drops immersed in steady Stokes flows. <em>Journal of Fluid Mechanics</em> 232, 629.</p>
+<p>Strogatz, S. H. (1986) <em>The Mathematical Structure of the Human Sleep- Wake Cycle</em>. Lecture Notes in Biomathematics, Vol. 69. (Springer, New York).</p>
+<p>Strogatz, S. H. (1987) Human sleep and circadian rhythms: A simple model based on two coupled oscillators. <em>Journal of Mathematical Biology</em> 25, 327.</p>
+<p>Strogatz, S. H. (1988) Love affairs and differential equations. <em>Mathematics Magazine</em> 61, 35.</p>
+<p>Strogatz, S. H. (2000) From Kuramoto to Crawford: Exploring the onset of synchronization in populations of coupled oscillators. <em>Physica D</em> 143, 1.</p>
+<p>Strogatz, S. H., Marcus, C. M., Westervelt, R. M., and Mirollo, R. E. (1988) Simple model of collective transport with phase slippage. <em>Physical Review Letters</em> 61, 2380.</p>
+<p>Strogatz, S. H., Marcus, C. M., Westervelt, R. M., and Mirollo, R. E. (1989) Collective dynamics of coupled oscillators with random pinning. <em>Physica D</em> 36, 23.</p>
+<p>Strogatz, S. H., and Mirollo, R. E. (1993) Splay states in globally coupled Josephson arrays: Analytical prediction of Floquet multipliers. <em>Physical Review E</em> 47, 220.</p>
+<p>Strogatz, S. H., and Westervelt, R. M. (1989) Predicted power laws for delayed switching of charge-density waves. <em>Physical Review B</em> 40, 10501.</p>
+<p>Sullivan, D. B., and Zimmerman, J. E. (1971) Mechanical analogs of time dependent Josephson phenomena. <em>American Journal of Physics</em> 39, 1504.</p>
+<p>Tabor, M. (1989) <em>Chaos and Integrability in Nonlinear Dynamics: An Introduction</em> (Wiley-Interscience, New York).</p>
+<p>Takens, F. (1981) Detecting strange attractors in turbulence. <em>Lecture Notes in Mathematics</em> 898, 366.</p>
+<p>Tass, P. A. (1999) <em>Phase Resetting in Medicine and Biology: Stochastic Modelling and Data Analysis</em> (Springer, Berlin).</p>
+<p>Tass, P. A. (2003) A model of desynchronizing deep brain stimulation with a demand-controlled coordinated reset of neural subpopulations. <em>Biological Cybernetics</em> 89, 81.</p>
+<p>Testa, J. S., Perez, J., and Jeffries, C. (1982) Evidence for universal chaotic behavior of a driven nonlinear oscillator. <em>Physical Review Letters</em> 48, 714.</p>
+<p>Thompson, J. M. T., and Stewart, H. B. (1986) <em>Nonlinear Dynamics and Chaos</em> (Wiley, Chichester, England).</p>
+<p>Tsang, K. Y., Mirollo, R. E., Strogatz, S. H., and Wiesenfeld, K. (1991) Dynamics of a globally coupled oscillator array. <em>Physica D</em> 48, 102.</p>
+<p>Tucker, W. (1999) The Lorenz attractor exists. <em>Comptes Rendus de l’Académie des Sciences-Series I-Mathematics</em> 328, 1197.</p>
+<p>Tucker, W. (2002) A rigorous ODE solver and Smale’s 14th problem. <em>Foundations of Computational Mathematics</em> 2, 53.</p>
+<p>Tyson, J. J. (1985) A quantitative account of oscillations, bistability, and travelling waves in the Belousov–Zhabotinskii reaction. In R. J. Field and M. Burger, eds.&nbsp;<em>Oscillations and Traveling Waves in Chemical Systems</em> (Wiley, New York).</p>
+<p>Tyson, J. J. (1991) Modeling the cell division cycle: cdc2 and cyclin interactions. <em>Proceedings of the National Academy of Sciences</em> 88, 7328.</p>
+<p>Van Duzer, T., and Turner, C. W. (1981) <em>Principles of Superconductive Devices and Circuits</em> (Elsevier, New York).</p>
+<p>Van Wiggeren, G. D. and Roy, R. (1998) Communications with chaotic lasers. <em>Science</em> 279, 1198.</p>
+<p>Vasquez, F., and Redner, S. (2004) Ultimate fate of constrained voters. <em>Journal of Physics A: Mathematical and General</em> 37, 8479.</p>
+<p>Veritasium (2019) <em>Chaos: The Science of the Butterfly Effect</em>. https://www.youtube.com/watch?v=fDek6cYijxI</p>
+<p>Viana, M. (2000) What’s new on Lorenz strange attractors? <em>Mathematical Intelligencer</em> 22 (3), 6.</p>
+<p>Vohra, S., Spano, M., Shlesinger, M., Pecora, L., and Ditto, W. (1992) <em>Proceedings of the First Experimental Chaos Conference</em> (World Scientific, Singapore).</p>
+<p>Wade, N. J. (1996) Descriptions of visual phenomena from Aristotle to Wheatstone. <em>Perception</em> 25, 1137.</p>
+<p>Weber, A., Zuschratter, W., and Hauser, M. J. (2020) Partial synchronisation of glycolytic oscillations in yeast cell populations. <em>Scientific Reports</em> 10, 19714.</p>
+<p>Weiss, C. O., and Vilaseca, R. (1991) <em>Dynamics of Lasers</em> (VCH, Weinheim, Germany).</p>
+<p>Wiesenfeld, K., Colet, P., and Strogatz, S. H. (1998) Frequency locking in Josephson arrays: Connection with the Kuramoto model. <em>Physical Review E</em> 57, 1563.</p>
+<p>Wiggins, S. (1990) <em>Introduction to Applied Nonlinear Dynamical Systems and Chaos</em> (Springer, New York).</p>
+<p>Winfree, A. T. (1972) Spiral waves of chemical activity. <em>Science</em> 175, 634.</p>
+<p>Winfree, A. T. (1974) Rotating chemical reactions. <em>Scientific American</em> 230(6), 82.</p>
+<p>Winfree, A. T. (1980) <em>The Geometry of Biological Time</em> (Springer, New York).</p>
+<p>Winfree, A. T. (1984) The prehistory of the Belousov–Zhabotinsky reaction. <em>Journal of Chemical Education</em> 61, 661.</p>
+<p>Winfree, A. T. (1987) <em>When Time Breaks Down</em> (Princeton University Press, Princeton, NJ).</p>
+<p>Winfree, A. T., and Strogatz, S. H. (1984) Organizing centers for threedimensional chemical waves. <em>Nature</em> 311, 611.</p>
+<p>Xie, J., Sreenivasan, S., Korniss, G., Zhang, W., Lim, C., and Szymanski, B. K. (2011) Social consensus through the influence of committed minorities. <em>Physical Review E</em> 84, 011130.</p>
+<p>Xiong, W., and Ferrell, J. E., Jr.&nbsp;(2003) A positive-feedback-based bistable ‘memory module’ that governs a cell fate decision. <em>Nature</em> 426, 460.</p>
+<p>Yeh, W. J., and Kao, Y. H. (1982) Universal scaling and chaotic behavior of a Josephson junction analog. <em>Physical Review Letters</em> 49, 1888.</p>
+<p>Yorke, E. D., and Yorke, J. A. (1979) Metastable chaos: Transition to sustained chaotic behavior in the Lorenz model. <em>Journal of Statistical Physics</em> 21, 263.</p>
+<p>Zahler, R. S., and Sussman, H. J. (1977) Claims and accomplishments of applied catastrophe theory. <em>Nature</em> 269, 759.</p>
+<p>Zaikin, A. N., and Zhabotinsky, A. M. (1970) Concentration wave propagation in two-dimensional liquid-phase self-organizing system. <em>Nature</em> 225, 535.</p>
+<p>Zeeman, E. C. (1977) <em>Catastrophe Theory: Selected Papers 1972–1977</em> (Addison-Wesley, Reading, MA).</p>
+
+
+
+</main> <!-- /main -->
+<script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
+// Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
+// (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.tippy) return;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
+  const pages = {};
+  const here = location.href.split("#")[0];
+
+  function page(url) {
+    if (url === here) return Promise.resolve(document);
+    if (!pages[url]) {
+      pages[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+      pages[url].catch(function () { delete pages[url]; });
+    }
+    return pages[url];
+  }
+
+  // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
+  function problem(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
+  function preview(doc, id) {
+    let el = doc.getElementById(id);
+    if (!el) return null;
+    if (id.startsWith("int-")) el = el.closest("p") || el;
+    const box = document.createElement("div");
+    box.className = "xref-preview";
+    (el.tagName === "SPAN" && /^[ph]/.test(id) ? problem(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
+    box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
+    box.querySelectorAll("[id]").forEach(function (n) {
+      if (!n.closest("svg")) n.removeAttribute("id");
+    });
+    return box;
+  }
+
+  document.querySelectorAll('main a[href*="#"]').forEach(function (a) {
+    const id = decodeURIComponent(a.hash.slice(1));
+    if (!isTarget.test(id) || a.origin !== location.origin) return;
+    const url = a.href.split("#")[0];
+    let ready = false, loading = false, tapped = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
+      interactive: true, interactiveBorder: 10, placement: "bottom-start",
+      appendTo: function () { return document.body; },
+      touch: answer,
+      onShow: function (tip) {
+        if (ready) return;
+        if (!loading) {
+          loading = true;
+          page(url).then(function (doc) {
+            const box = preview(doc, id);
+            if (!box) return;
+            tip.setContent(box);
+            ready = true;
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () {}).finally(function () { loading = false; });
+        }
+        return false;
+      },
+      onMount: function (tip) {
+        // Бусад хуудаснаас авсан томьёог зурна
+        const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
+          return !m.querySelector("mjx-container");
+        });
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        try {
+          MathJax.typeset([tip.popper]);
+          done();
+        } catch (e) {
+          MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
+        }
+      }
+    });
+    if (!answer) return;
+    a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: «Хариу» дээр хүрэхэд хуудас солихгүй, цонхыг нээнэ
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; });
+    a.addEventListener("click", function (e) {
+      if (!tapped) return;
+      e.preventDefault();
+      tip.show();
+    });
+  });
+});
+
+// Мөрөнд багтахгүй урт томьёог (утасны дэлгэцэд) дотор нь гүйлгэдэг болгоно.
+window.addEventListener("load", function () {
+  const main = document.querySelector("main");
+  if (!main || !window.MathJax || !MathJax.startup) return;
+  function mark() {
+    const all = Array.from(main.querySelectorAll("span.math.inline"));
+    all.forEach(function (m) { m.classList.remove("math-wide"); });
+    const wide = all.filter(function (m) {
+      const c = m.querySelector("mjx-container"), box = m.closest("p, li, td, th, div");
+      if (!c || !box || m.closest("table")) return false;
+      const edge = box.getBoundingClientRect().right + 2;
+      return Array.from(c.querySelectorAll("mjx-math, mjx-math > *")).concat(c).some(function (e) {
+        return e.getBoundingClientRect().right > edge;
+      });
+    });
+    wide.forEach(function (m) { m.classList.add("math-wide"); });
+  }
+  MathJax.startup.promise.then(mark);
+  let width = window.innerWidth, timer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(mark, 300);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Харанхуй горим");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Харанхуй горим");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Хууллаа!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Хууллаа!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(шинэ tab-д нээгдэнэ)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Гүйлгэж үзэх код","output":"Гүйлгэж үзэх үр дүн"};
+  </script>
+<nav class="page-navigation" aria-label="Өмнөх ба дараах хуудас">
+  <div class="nav-page nav-page-previous">
+      <a href="./ans-13.html" class="pagination-link" aria-label="13-р бүлгийн дасгалын хариу">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">13-р бүлгийн дасгалын хариу</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./glossary.html" class="pagination-link" aria-label="Нэр томьёоны толь">
+        <span class="nav-page-text">Нэр томьёоны толь</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
