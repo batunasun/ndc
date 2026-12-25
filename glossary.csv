@@ -1,0 +1,366 @@
+Англи,Монгол,Эх сурвалж,Хэсэг
+Adiabatic elimination,Адиабат зайлуулалт,шинэ,3-ex
+Adjacency matrix,Хөршлөлийн матриц,шинэ,13-ex
+All-to-all coupling,Бүгд бүгдтэй холбоос,шинэ,13-1
+Allee effect,Аллигийн нөлөө,шинэ,2-ex
+Amplitude equations,Далайцын тэгшитгэлүүд,шинэ,9-1
+Analytical solution,Аналитик шийд,na,2-1
+Angular frequency,Өнцөг давтамж,шинэ,4-2
+Antiphase synchronization,Эсрэг фазын синхрончлол,шинэ,8-ex
+Aperiodic,Үелэх бус,шинэ,9-3
+Area-contracting map,Талбай шахах буулгалт,шинэ,12-2
+Area-preserving map,Талбай хадгалах буулгалт,шинэ,12-1
+Asymptotically stable,Асимптот тогтвортой,"diff, mtv",5-1
+Attracting fixed point,Татагч үл хөдлөх цэг,шинэ,5-1
+Attracting limit cycle,Татагч хязгаарын цикл,шинэ,7-0
+Attractor,Аттрактор,na,2-1
+Attractor reconstruction,Аттракторыг сэргээн байгуулах,шинэ,12-4
+Autocatalysis,Автокатализ,шинэ,2-ex
+Averaged equations,Дундажласан тэгшитгэл,шинэ,7-6
+Baker's map,Талхчны буулгалт,шинэ,12-1
+Basin boundary,Татагдах мужийн хил,шинэ,6-4
+Basin of attraction,Татагдах муж,шинэ,6-4
+Beats,Цохилт,diff,4-2
+Bias current,Хазайлтын гүйдэл,шинэ,4-6
+Bifurcation,Бифуркац,diff,2-4
+Bifurcation curve,Бифуркацын муруй,шинэ,3-6
+Binary shift map,Хоёртын шилжилтийн буулгалт,шинэ,10-ex
+Binocular rivalry,Хоёр нүдний өрсөлдөөн,шинэ,8-ex
+Bistable,Бистабиль (хоёр тогтвортой төлөвт),шинэ,2-7
+Blow-up,Тэсрэлт (төгсгөлөг хугацаанд),шинэ,2-5
+Borderline case,Заагийн тохиолдол,шинэ,5-2
+Bottleneck,Нарийсал,шинэ,4-3
+Box dimension (capacity),Хайрцган хэмжээс (багтаамж),шинэ,11-4
+Buckling,Нугаралт,diff,3-0
+Cantor set,Канторын олонлог,шинэ,11-2
+Cardinality,Чадал (олонлогийн),шинэ,11-1
+Carrying capacity,Даац,diff,2-3
+Catastrophe,Катастроф,шинэ,3-6
+Cauchy (Lorentzian) distribution,Кошийн (Лоренцын) тархалт,шинэ,13-5
+Center,Төв,"diff, mtv",5-2
+Center manifold theory,Төвийн цогцлонгийн онол,шинэ,6-ex
+Chaos,Эмх замбараагүй байдал (хаос),diff,1-1
+Characteristic (Floquet) multiplier,Характеристик (Флокегийн) үржигдэхүүн,шинэ,8-7
+Characteristic equation,Характеристик тэгшитгэл,diff,5-2
+Characteristic time scale,Хугацааны характеристик масштаб,шинэ,2-4
+Chemical oscillator,Химийн осциллятор,шинэ,8-3
+Closed orbit,Битүү орбит,шинэ,5-1
+Cobweb,Аалзны тор,шинэ,8-7
+Codimension-2 bifurcation,Ко-хэмжээс 2 бифуркац,шинэ,3-6
+Coherent branch,Когерент салаа,шинэ,13-5
+Collective behavior,Хамтын төрх,шинэ,13-0
+Complete graph,Бүрэн граф,шинэ,13-1
+Complex order parameter,Комплекс эрэмбийн параметр,шинэ,13-2
+Compromise frequency,Буултын давтамж,шинэ,8-6
+Conjugacy,Хосмог чанар,шинэ,10-ex
+Conservative system,Консерватив систем,шинэ,6-5
+Conserved quantity,Хадгалагдах хэмжигдэхүүн,шинэ,6-5
+Continuity equation,Тасралтгүйн тэгшитгэл,шинэ,9-1
+Correlation dimension,Корреляцын хэмжээс,шинэ,11-5
+Countable set,Тоологдох олонлог,шинэ,11-1
+Coupled oscillators,Холбоост осцилляторууд,шинэ,8-6
+Coupling strength,Холбоосын хүч,шинэ,8-6
+Crisis,Хямрал,шинэ,10-ex
+Critical coupling,Критик холбоос,шинэ,13-5
+Critical current,Критик гүйдэл,шинэ,4-6
+Critical slowing down,Критик удаашрал,шинэ,2-ex
+Cusp catastrophe,Буцах цэгийн катастроф,шинэ,3-6
+Cusp point,Буцах цэг,шинэ,3-6
+Cycle graph,Циклийн граф,шинэ,7-ex
+Damped,Замхралтай,diff,1-2
+Decimal shift map,Аравтын шилжилтийн буулгалт,шинэ,10-ex
+Degenerate Hopf bifurcation,Бөхсөн Хопфын бифуркац,шинэ,8-2
+Degenerate node,Бөхсөн зангилаа,mtv,5-2
+Dense orbit,Нягт орбит,шинэ,8-6
+Detuning,Давтамжийн зөрүү (дунджаас),шинэ,13-3
+Devil's staircase,Чөтгөрийн шат,шинэ,11-ex
+Diagonal argument,Диагоналийн үндэслэл,шинэ,11-1
+Difference equation,Ялгаварт тэгшитгэл,шинэ,10-0
+Dimension,Хэмжээс,шинэ,1-2
+Dimensionless group,Хэмжээсгүй бүлэг,шинэ,3-5
+Direction field,Чиглэлийн орон,"diff, mtv",6-1
+Dissipative system,Диссипатив систем,шинэ,9-2
+Double-well potential,Хоёр нүхтэй потенциал,шинэ,2-7
+Drifting oscillators,Гулсагч осцилляторууд,шинэ,13-4
+Duffing equation,Дуффингийн тэгшитгэл,шинэ,6-ex
+Dulac's criterion,Дюлакийн шалгуур,шинэ,7-2
+Dynamics,Динамик,шинэ,1-0
+Eigendirection (slow / fast),Хувийн чиглэл (удаан / хурдан),шинэ,5-2
+Eigensolution,Хувийн шийд,шинэ,5-2
+Eigenvalue,Хувийн утга,"diff, mtv",5-2
+Eigenvector,Хувийн вектор,diff,5-2
+Elliptic integral,Эллипс интеграл,шинэ,6-ex
+Embedding dimension,Шигтгээний хэмжээс,шинэ,12-4
+Energy surface,Энергийн гадаргуу,шинэ,6-5
+Energy-balance model,Энергийн балансын загвар,шинэ,2-ex
+Entrainment,Хөтлөлт,шинэ,4-5
+Epidemic,Тахал,шинэ,3-ex
+Equilibrium solution,Тэнцвэрийн шийд,diff,2-2
+Euler's method,Эйлерийн арга,diff,2-8
+Exchange of stabilities,Тогтворжилтын солилцоо,шинэ,3-2
+Excitable system,Өдөөгддөг систем,шинэ,4-ex
+Existence and uniqueness of solutions,Шийд оршин байх ба цор ганц байх,diff,2-5
+Fat fractal,Тарган фрактал,шинэ,11-ex
+Ferromagnet,Ферромагнит,шинэ,3-ex
+Figtree,Инжрийн мод,шинэ,10-7
+First integral,Нэгдүгээр интеграл,mtv,6-5
+First-return map,Анхны эргэн ирэлтийн буулгалт,шинэ,8-5
+Fixed point,Үл хөдлөх цэг,na,2-1
+Flip bifurcation,Флип бифуркац,шинэ,10-3
+Flow,Урсгал,шинэ,2-1
+Forced double-well oscillator,Хөтлөгчтэй хоёр нүхтэй осциллятор,шинэ,12-5
+Forced oscillator,Албадмал осциллятор,diff,1-2
+Fourier coefficients,Фурьегийн коэффициентүүд,diff,7-6
+Fractal,Фрактал,шинэ,1-0
+Fractal basin boundary,Татагдах мужийн фрактал хил,шинэ,12-5
+Functional equation,Функциональ тэгшитгэл,шинэ,10-7
+Ghost,Сүнс (үл хөдлөх цэгийн үлдэгдэл),шинэ,4-3
+Global bifurcation,Глобал бифуркац,шинэ,8-4
+Globally stable,Глобал тогтвортой,шинэ,2-2
+Glycolysis,Гликолиз,шинэ,7-3
+Gompertz law,Гомперцийн хууль,шинэ,2-ex
+Gradient system,Градиент систем,шинэ,7-2
+Growth rate,Өсөлтийн хурд,шинэ,2-3
+Half-stable,Хагас тогтвортой,diff,2-4
+Half-stable limit cycle,Хагас тогтвортой хязгаарын цикл,шинэ,7-0
+Hamiltonian system,Гамильтоны систем,шинэ,6-ex
+Hardening / softening spring,Хатуурах / зөөлрөх пүрш,шинэ,7-6
+Hartman–Grobman theorem,Хартман–Гробманы теорем,шинэ,6-3
+Hausdorff dimension,Хаусдорфын хэмжээс,шинэ,11-4
+Heteroclinic cycle,Гетероклиник цикл,шинэ,7-ex
+Heteroclinic trajectory,Гетероклиник траектори,шинэ,6-6
+Higher harmonics,Дээд гармоник,шинэ,7-ex
+Homeomorphism,Гомеоморфизм,шинэ,6-3
+Homoclinic (saddle-loop) bifurcation,Гомоклиник (эмээл–гогцооны) бифуркац,шинэ,8-4
+Homoclinic orbit,Гомоклиник орбит,шинэ,6-5
+Hopf bifurcation,Хопфын бифуркац,diff,8-2
+Hyperbolic fixed point,Гипербол үл хөдлөх цэг,шинэ,6-3
+Hysteresis,Гистерезис,шинэ,3-4
+Hénon map,Эноны буулгалт,шинэ,12-2
+Imperfection parameter,Төгс бус байдлын параметр,шинэ,3-6
+Improved Euler method,Сайжруулсан Эйлерийн арга,diff,2-8
+In-phase solution,Ижил фазын шийд,шинэ,8-7
+Incoherent state,Когерент бус төлөв,шинэ,13-5
+Index of a closed curve,Битүү муруйн индекс,шинэ,6-8
+Index theory,Индексийн онол,шинэ,6-8
+Infinite-period bifurcation,Төгсгөлгүй үет бифуркац,шинэ,8-4
+Initial condition,Анхны нөхцөл,diff,1-2
+Initial value problem,Анхны нөхцөлтэй бодлого,diff,2-5
+Integro-differential equation,Интеграл-дифференциал тэгшитгэл,шинэ,9-1
+Intermittency,Завсарлагат чанар,шинэ,10-4
+Intermittent chaos,Завсарлагат хаос,шинэ,9-5
+Invariant set,Инвариант олонлог,шинэ,9-3
+Ising model,Изингийн загвар,шинэ,3-ex
+Iterated map,Давталтат буулгалт,шинэ,1-2
+Iteration pattern (symbol sequence),Давталтын хэв маяг (тэмдэгт дараалал),шинэ,10-ex
+Jacobian matrix,Якобийн матриц,diff,6-3
+Josephson junction,Жозефсоны контакт,шинэ,4-6
+Kuramoto model,Курамотогийн загвар,шинэ,13-1
+Laser threshold,Лазерын босго,шинэ,3-3
+Law of mass action,Масс үйлчлэлийн хууль,diff,2-ex
+Liapunov exponent,Ляпуновын илтгэгч,шинэ,9-3
+Liapunov function,Ляпуновын функц,шинэ,7-2
+Liapunov stable,Ляпуновын утгаар тогтвортой,mtv,5-1
+Libration,Савлалт,шинэ,6-7
+Limit cycle,Хязгаарын цикл,"diff, mtv",1-3
+Linear stability analysis,Шугаман тогтворжилтын шинжилгээ,шинэ,2-4
+Linear system,Шугаман систем,"diff, mtv",1-2
+Linearization,Шугаманчлал,diff,2-4
+Linearized map,Шугаманчилсан буулгалт,шинэ,10-1
+Linearized Poincaré map,Шугаманчилсан Пуанкарегийн буулгалт,шинэ,8-7
+Linearized system,Шугаманчилсан систем,diff,6-3
+Lissajous figure,Лиссажугийн дүрс,шинэ,8-ex
+Liénard plane,Льенарын хавтгай,шинэ,7-ex
+Liénard's equation,Льенарын тэгшитгэл,шинэ,7-4
+Locally stable,Локал тогтвортой,шинэ,2-2
+Locking threshold,Түгжигдэх босго,шинэ,13-5
+Logistic equation,Логистик тэгшитгэл,diff,2-3
+Logistic map,Логистик буулгалт,шинэ,10-2
+Lorenz equations,Лоренцийн тэгшитгэл,шинэ,9-0
+Lorenz map,Лоренцийн буулгалт,шинэ,9-4
+Lorenz section,Лоренцийн огтлол,шинэ,12-3
+Lotka–Volterra model,Лотка–Вольтеррын загвар,"diff, na",6-4
+Lozi map,Лозийн буулгалт,шинэ,12-ex
+Map,Буулгалт,шинэ,10-0
+Mathieu equation,Матьегийн тэгшитгэл,шинэ,7-ex
+Mean-field coupling,Дундаж талбайн холбоос,шинэ,13-3
+Measure,Хэмжүүр,шинэ,11-2
+Melnikov's method,Мельниковын арга,шинэ,8-5
+Menger sponge,Менгерийн хөвөн,шинэ,11-ex
+Method of averaging,Дундажлалын арга,шинэ,7-6
+Multifractal,Мультифрактал,шинэ,11-5
+Multifractal spectrum,Мультифрактал спектр,шинэ,11-5
+Multiplier,Үржигдэхүүн,шинэ,10-1
+Natural frequency,Хувийн давтамж,шинэ,13-1
+Neutrally stable,Саармаг тогтвортой,шинэ,5-1
+Newton's method,Ньютоны арга,шинэ,10-ex
+Node,Зангилаа,"diff, mtv",5-1
+Noisy periodicity,Шуугиант үелэх чанар,шинэ,9-5
+Nonautonomous system,Автоном бус систем,diff,1-2
+Nonlinear system,Шугаман бус систем,diff,1-2
+Nonuniform oscillator,Жигд бус осциллятор,шинэ,4-3
+Nonuniqueness,Цор ганц биш байх,шинэ,2-5
+Normal form,Нормал хэлбэр,шинэ,3-1
+Nullcline,Тэг изоклин,шинэ (изоклин: diff),6-1
+Numerical integration,Тоон интегралчлал,na,2-8
+One-dimensional (first-order) system,Нэг хэмжээст (нэгдүгээр эрэмбийн) систем,шинэ,2-0
+One-dimensional map,Нэг хэмжээст буулгалт,шинэ,10-0
+One-to-one correspondence,Харилцан нэг утгатай харгалзаа,шинэ,11-1
+Orbit,Орбит,шинэ,10-0
+Orbit diagram,Орбитын диаграмм,шинэ,10-2
+Ordinary differential equation,Ердийн дифференциал тэгшитгэл,"diff, mtv",1-2
+Oscillation,Хэлбэлзэл,"diff, mtv",2-6
+Oscillator,Осциллятор,шинэ,1-1
+Ott–Antonsen ansatz,Отт–Антонсены анзац,шинэ,13-ex
+Outbreak,Олшрол,шинэ,3-7
+Overdamped limit,Хэт замхралтай хязгаар,diff,3-5
+Overdamped pendulum,Хэт замхралтай дүүжин,diff,4-4
+Overdamped system,Хэт замхралтай систем,diff,2-6
+Parameter space,Параметрийн огторгуй,шинэ,3-6
+Partial differential equation,Тухайн уламжлалт дифференциал тэгшитгэл,diff,1-2
+Partially locked state,Хэсэгчлэн түгжигдсэн төлөв,шинэ,13-4
+Pastry map,Нарийн цувилттай буулгалт,шинэ,12-1
+Period-doubling,Үе хоёрчлогдолт,шинэ,10-2
+Period-doubling bifurcation,Үе хоёрчлогдох бифуркац,шинэ,10-2
+Period-p cycle,Үет цикл (p үет),шинэ,10-2
+Periodic solution,Үелэх шийд,"diff, mtv",2-6
+Periodic window,Үелэх цонх,шинэ,10-2
+Perturbation,Хөндөлт,diff,2-4
+Phase coherence,Фазын когерент чанар,шинэ,13-2
+Phase difference,Фазын зөрүү,шинэ,4-2
+Phase drift,Фазын гулсалт,шинэ,4-5
+Phase fluid,Фазын шингэн,шинэ,2-2
+Phase locking,Фазын түгжилт,шинэ,4-5
+Phase plane,Фазын хавтгай,"diff, mtv",5-1
+Phase point,Фазын цэг,шинэ,2-2
+Phase portrait,Фазын зураг,diff,2-2
+Phase space,Фазын огторгуй,шинэ,1-2
+Phase transition,Фазын шилжилт,шинэ,3-ex
+Phase-locked oscillators,Фазаараа түгжигдсэн осцилляторууд,шинэ,13-4
+Pitchfork bifurcation,Сэрээ хэлбэрийн бифуркац,diff,3-4
+Poincaré map,Пуанкарегийн буулгалт,шинэ,8-5
+Poincaré section,Пуанкарегийн огтлол,шинэ,12-3
+Poincaré–Bendixson theorem,Пуанкаре–Бендиксоны теорем,diff,6-2
+Poincaré–Lindstedt method,Пуанкаре–Линдштедтийн арга,шинэ,7-ex
+Pointwise dimension,Цэгэн хэмжээс,шинэ,11-5
+Polar coordinates,Туйлын координат,mtv,6-3
+Population,Популяц,diff,2-3
+Positive definite,Эерэг тодорхойлогдсон,шинэ,7-2
+Potential,Потенциал,шинэ,2-7
+Potential energy,Потенциал энерги,шинэ,6-5
+Prandtl number,Прандтлийн тоо,шинэ,9-2
+Predator–prey model,Махчин–идшийн загвар,"diff, na",6-ex
+Principle of competitive exclusion,Өрсөлдөөнт шахан гаргалтын зарчим,шинэ,6-4
+Quasiperiodic,Квази үелэх,шинэ,8-6
+Random fractal,Санамсаргүй фрактал,шинэ,11-ex
+Random graph,Санамсаргүй граф,шинэ,13-ex
+Range of entrainment,Хөтлөлтийн муж,шинэ,4-5
+Rayleigh number,Рэлейн тоо,шинэ,9-1
+Refuge level,Хоргодох түвшин,шинэ,3-7
+Regular perturbation theory,Регуляр хөндөлтийн онол,шинэ,7-6
+Relaxation oscillation,Релаксацын хэлбэлзэл,шинэ,7-5
+Renormalization,Ренормчлол,шинэ,1-1
+Repeller,Түлхэгч,шинэ,2-1
+Resonant forcing,Резонансын хүч,шинэ,7-6
+Restoring force,Сэргээх хүч,шинэ,2-6
+Reversible system,Эргэх чанартай систем,шинэ,6-6
+Rotating frame,Эргэлдэх тооллын систем,шинэ,13-3
+Rotation (pendulum),Эргэлт (дүүжингийн),шинэ,6-7
+Round-off error,Тоймлолтын алдаа,diff,2-8
+Runge–Kutta method,Рунге–Куттын арга,"diff, mtv",2-8
+Rössler system,Рёсслерийн систем,шинэ,10-6
+Saddle connection,Эмээлүүдийн холбоос,шинэ,6-6
+Saddle cycle,Эмээлийн цикл,шинэ,9-2
+Saddle point,Эмээлийн цэг,diff,5-1
+Saddle-node bifurcation,Эмээл–зангилааны бифуркац,шинэ,3-1
+Saddle-node bifurcation of cycles (fold),Циклийн эмээл–зангилааны бифуркац (нугалаа),шинэ,8-4
+Scaling law,Масштабын хууль,шинэ,8-4
+Scaling region,Масштабын муж,шинэ,11-5
+Second-iterate map,Хоёр дахин давтсан буулгалт,шинэ,10-3
+Secular term,Секуляр гишүүн,шинэ,7-6
+Self-consistency,Өөртэйгөө нийцтэй,шинэ,13-5
+Self-similarity,Өөртэйгөө төстэй чанар,шинэ,10-7
+Self-sustained oscillation,Өөрийгөө тэтгэх хэлбэлзэл,шинэ,7-0
+Sensitive dependence on initial conditions,Анхны нөхцөлөөс мэдрэмтгий хамаарал,diff,9-3
+Separation of time scales,Хугацааны масштабын ялгаа,шинэ,3-7
+Separation of variables,Хувьсагч ялгах арга,diff,2-5
+Separatrix,Сепаратрис,"diff, mtv",6-4
+Sierpinski carpet,Серпинскийн хивс,шинэ,11-ex
+Sigmoid,Сигмоид,шинэ,2-3
+Signal masking,Дохио далдлах,шинэ,9-6
+Similarity dimension,Төстэй байдлын хэмжээс,шинэ,11-3
+Simply connected,Нэгэн холбоост,шинэ,7-2
+Sine map,Синусын буулгалт,шинэ,10-6
+Singular limit,Сингуляр хязгаар,шинэ,3-5
+Singular perturbation theory,Сингуляр хөндөлтийн онол,шинэ,3-5
+Sink,Шингээгч,diff,2-1
+Slope field,Налуугийн орон,diff,2-8
+Slowly-varying amplitude and phase,Удаан өөрчлөгдөх далайц ба фаз,шинэ,7-6
+Smale horseshoe,Смейлийн тах,шинэ,12-ex
+Snowflake curve,Цасан ширхгийн муруй,шинэ,11-ex
+Source,Үүсгэгч,diff,2-1
+Spiral,Мушгиа,diff,5-2
+Splay state,Дэлгэмэл төлөв,шинэ,13-ex
+Stability diagram,Тогтворжилтын диаграмм,шинэ,3-6
+Stable fixed point,Тогтвортой үл хөдлөх цэг,шинэ,2-1
+Stable manifold,Тогтвортой цогцлон,шинэ,5-1
+Standard map,Стандарт буулгалт,шинэ,12-ex
+Star node,Дикритик зангилаа (од),mtv,5-1
+State,Төлөв,na,1-2
+Steady state,Тогтворжсон төлөв,na,2-ex
+Step size,Алхмын хэмжээ,diff,2-8
+Strange attractor,Гайхалтай аттрактор,diff,1-1
+Strange repeller,Гайхалтай түлхэгч,шинэ,11-ex
+Stretching and folding,Сунгалт ба нугалалт,шинэ,12-1
+Structural stability,Бүтцийн тогтворжилт,шинэ,6-3
+Subcritical,Субкритик,шинэ,3-4
+Subcritical Hopf bifurcation,Субкритик Хопфын бифуркац,шинэ,8-2
+Superconductor,Хэт дамжуулагч,шинэ,4-6
+Supercritical,Суперкритик,шинэ,3-4
+Supercritical Hopf bifurcation,Суперкритик Хопфын бифуркац,шинэ,8-2
+Superposition,Суперпозиц,diff,1-2
+Superstable,Супертогтвортой,шинэ,10-1
+Surface of section,Огтлолын гадаргуу,шинэ,8-7
+Symmetry,Тэгш хэм,diff,3-4
+Synchronization,Синхрончлол,шинэ,4-5
+Synchronized chaos,Синхрончлогдсон хаос,шинэ,9-6
+Tangent bifurcation,Шүргэлтийн бифуркац,шинэ,10-4
+Tent map,Майхан буулгалт,шинэ,9-ex
+Terminal velocity,Тогтворжсон хурд,diff,2-ex
+Time delay,Хугацааны хоцролт,шинэ,12-4
+Time horizon,Хугацааны хязгаар,шинэ,9-3
+Time of flight,Нислэгийн хугацаа,шинэ,8-7
+Time series,Хугацааны цуваа,шинэ,10-2
+Time-reversal symmetry,Хугацааг эргүүлэх тэгш хэм,шинэ,6-6
+Topological Cantor set,Топологийн Канторын олонлог,шинэ,11-3
+Topological equivalence,Топологийн эквивалент чанар,шинэ,6-3
+Torque,Эргүүлэх момент,шинэ,4-4
+Torus,Тор,шинэ,8-6
+Torus knot,Торын зангидаа,шинэ,8-6
+Trace,Мөр (матрицын),diff,5-2
+Trajectory,Траектори,"diff, mtv",1-2
+Transcritical bifurcation,Транскритик бифуркац,шинэ,3-2
+Transient,Шилжилтийн үе,diff,2-6
+Transient chaos,Шилжилтийн хаос,шинэ,9-5
+Trapping region,Хашигч муж,шинэ,7-3
+Trefoil knot,Гурван навчит зангидаа,шинэ,8-6
+Tricritical bifurcation,Трикритик бифуркац,шинэ,3-ex
+Twisted state,Мушгирсан төлөв,шинэ,13-ex
+Two-timing,Хоёр хугацааны арга,шинэ,7-6
+U-sequence,Универсал дараалал (U-дараалал),шинэ,10-6
+Uncountable set,Тоологдохгүй олонлог,шинэ,11-1
+Uniform oscillator,Жигд осциллятор,шинэ,4-2
+Unimodal map,Нэг оройтой буулгалт,шинэ,10-6
+Universal function,Универсал функц,шинэ,10-7
+Universality,Универсал чанар,шинэ,1-1
+Unstable fixed point,Тогтворгүй үл хөдлөх цэг,шинэ,2-1
+Unstable manifold,Тогтворгүй цогцлон,шинэ,5-1
+Van der Pol equation,Ван дер Полийн тэгшитгэл,шинэ,7-1
+Vector field,Вектор орон,"diff, mtv",2-1
+Vector field on the circle,Тойрог дээрх вектор орон,шинэ,4-0
+Volume contraction,Эзлэхүүний агшилт,шинэ,9-2
+von Koch curve,Фон Кохын муруй,шинэ,11-3
+Washboard potential,Угаалгын самбарын потенциал,шинэ,4-ex
+Weakly nonlinear oscillator,Сул шугаман бус осциллятор,шинэ,7-6
+Winding number,Ороолтын тоо,шинэ,8-ex
+Zero-eigenvalue bifurcation,Тэг хувийн утгын бифуркац,шинэ,8-1

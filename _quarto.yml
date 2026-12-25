@@ -1,0 +1,223 @@
+project:
+  type: book
+  render:
+    - "*.qmd"
+
+lang: mn
+
+language:
+  title-block-author-single: "Зохиогч"
+  title-block-author-plural: "Зохиогчид"
+  copy-button-tooltip: "Кодыг хуулах"
+  copy-button-tooltip-success: "Хууллаа!"
+  back-to-top: "Дээш буцах"
+  skip-to-content: "Үндсэн агуулга руу очих"
+  section-title-footnotes: "Зүүлт тайлбар"
+  callout-note-title: "Тэмдэглэл"
+  callout-tip-title: "Зөвлөмж"
+  search-label: "Хайх"
+  search-text-placeholder: "Хайх"
+  search-no-results-text: "Олдсонгүй"
+  search-matching-documents-text: "хуудас олдлоо"
+  search-copy-link-title: "Хайлтын холбоосыг хуулах"
+  search-hide-matches-text: "Нэмэлт илэрцийг нуух"
+  search-more-match-text: "илэрц энэ хуудсанд нэмж бий"
+  search-more-matches-text: "илэрц энэ хуудсанд нэмж бий"
+  search-clear-button-title: "Арилгах"
+  search-detached-cancel-button-title: "Болих"
+  search-submit-button-title: "Хайх"
+  toggle-section: "Хэсгийг дэлгэх, хураах"
+  toggle-sidebar: "Гарчгийг нээх, хаах"
+  toggle-dark-mode: "Харанхуй горим"
+  toggle-navigation: "Цэсийг нээх, хаах"
+  navigation-site-label: "Номын гарчиг"
+  navigation-section-label: "Хэсэг"
+  navigation-toolbar-label: "Хэрэгслийн мөр"
+  navigation-page-label: "Өмнөх ба дараах хуудас"
+  navigation-breadcrumbs-label: "Байрлал"
+  scrollable-code-label: "Гүйлгэж үзэх код"
+  scrollable-output-label: "Гүйлгэж үзэх үр дүн"
+  link-external-newwindow-label: "(шинэ tab-д нээгдэнэ)"
+
+book:
+  title: "Шугаман бус динамик ба эмх замбараагүй байдал"
+  subtitle: "Физик, биологи, хими, инженерчлэл дэх хэрэглээ. 3 дахь хэвлэл"
+  author: "Стивен Х. Строгац"
+  sidebar:
+    logo: images/must-logo.png
+    # Зөвхөн уншиж байгаа бүлэг дэлгээстэй байна
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - part: "1. Тойм"
+      chapters:
+        - 1-0.qmd
+        - 1-1.qmd
+        - 1-2.qmd
+        - 1-3.qmd
+    - part: "2. Шулуун дээрх урсгал"
+      chapters:
+        - 2-0.qmd
+        - 2-1.qmd
+        - 2-2.qmd
+        - 2-3.qmd
+        - 2-4.qmd
+        - 2-5.qmd
+        - 2-6.qmd
+        - 2-7.qmd
+        - 2-8.qmd
+        - 2-ex.qmd
+    - part: "3. Бифуркац"
+      chapters:
+        - 3-0.qmd
+        - 3-1.qmd
+        - 3-2.qmd
+        - 3-3.qmd
+        - 3-4.qmd
+        - 3-5.qmd
+        - 3-6.qmd
+        - 3-7.qmd
+        - 3-ex.qmd
+    - part: "4. Тойрог дээрх урсгал"
+      chapters:
+        - 4-0.qmd
+        - 4-1.qmd
+        - 4-2.qmd
+        - 4-3.qmd
+        - 4-4.qmd
+        - 4-5.qmd
+        - 4-6.qmd
+        - 4-ex.qmd
+    - part: "5. Шугаман систем"
+      chapters:
+        - 5-0.qmd
+        - 5-1.qmd
+        - 5-2.qmd
+        - 5-3.qmd
+        - 5-ex.qmd
+    - part: "6. Фазын хавтгай"
+      chapters:
+        - 6-0.qmd
+        - 6-1.qmd
+        - 6-2.qmd
+        - 6-3.qmd
+        - 6-4.qmd
+        - 6-5.qmd
+        - 6-6.qmd
+        - 6-7.qmd
+        - 6-8.qmd
+        - 6-ex.qmd
+    - part: "7. Хязгаарын цикл"
+      chapters:
+        - 7-0.qmd
+        - 7-1.qmd
+        - 7-2.qmd
+        - 7-3.qmd
+        - 7-4.qmd
+        - 7-5.qmd
+        - 7-6.qmd
+        - 7-ex.qmd
+    - part: "8. Бифуркацыг дахин авч үзэх нь"
+      chapters:
+        - 8-0.qmd
+        - 8-1.qmd
+        - 8-2.qmd
+        - 8-3.qmd
+        - 8-4.qmd
+        - 8-5.qmd
+        - 8-6.qmd
+        - 8-7.qmd
+        - 8-ex.qmd
+    - part: "9. Лоренцийн тэгшитгэл"
+      chapters:
+        - 9-0.qmd
+        - 9-1.qmd
+        - 9-2.qmd
+        - 9-3.qmd
+        - 9-4.qmd
+        - 9-5.qmd
+        - 9-6.qmd
+        - 9-ex.qmd
+    - part: "10. Нэг хэмжээст буулгалт"
+      chapters:
+        - 10-0.qmd
+        - 10-1.qmd
+        - 10-2.qmd
+        - 10-3.qmd
+        - 10-4.qmd
+        - 10-5.qmd
+        - 10-6.qmd
+        - 10-7.qmd
+        - 10-ex.qmd
+    - part: "11. Фрактал"
+      chapters:
+        - 11-0.qmd
+        - 11-1.qmd
+        - 11-2.qmd
+        - 11-3.qmd
+        - 11-4.qmd
+        - 11-5.qmd
+        - 11-ex.qmd
+    - part: "12. Гайхалтай аттрактор"
+      chapters:
+        - 12-0.qmd
+        - 12-1.qmd
+        - 12-2.qmd
+        - 12-3.qmd
+        - 12-4.qmd
+        - 12-5.qmd
+        - 12-ex.qmd
+    - part: "13. Курамотогийн загвар"
+      chapters:
+        - 13-0.qmd
+        - 13-1.qmd
+        - 13-2.qmd
+        - 13-3.qmd
+        - 13-4.qmd
+        - 13-5.qmd
+        - 13-6.qmd
+        - 13-ex.qmd
+    - part: "Дасгалын хариу"
+      chapters:
+        - ans-2.qmd
+        - ans-3.qmd
+        - ans-4.qmd
+        - ans-5.qmd
+        - ans-6.qmd
+        - ans-7.qmd
+        - ans-8.qmd
+        - ans-9.qmd
+        - ans-10.qmd
+        - ans-11.qmd
+        - ans-12.qmd
+        - ans-13.qmd
+    - refs.qmd
+    - glossary.qmd
+
+format:
+  html:
+    toc-title: "Дэд гарчиг"
+    theme:
+      light: cosmo
+      dark: darkly
+    css: custom.css
+    toc: true
+    # Зүүн цэсэнд урт гарчиг багтахаар бага зэрэг өргөсгөв (анхны утга 250px)
+    grid:
+      sidebar-width: 290px
+    # Эх номын дугаарлалтыг (1.1, Зураг 1.1.1, (1)) гараар бичсэн тул автомат дугаар хэрэглэхгүй
+    number-sections: false
+    code-copy: true
+    # Гадаад холбоосыг шинэ tab-д нээнэ (номын доторх нь нэг tab-д)
+    link-external-newwindow: true
+    # Хайлтын системд оруулахгүй (зөвхөн холбоос авсан хүн нээнэ)
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+        <script>
+        // Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+        window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+          menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+        </script>
+    # Холбоос дээр хулгана аваачихад агуулгыг харуулах цонх
+    include-after-body: xref-hover.html
