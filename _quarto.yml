@@ -43,6 +43,7 @@ book:
   title: "Шугаман бус динамик ба хаос"
   subtitle: "Физик, биологи, хими, инженерчлэл дэх хэрэглээ. 3 дахь хэвлэл"
   author: "Стивен Х. Строгац"
+  cover-image: images/cover.png
   sidebar:
     logo: images/must-logo.png
     # Зөвхөн уншиж байгаа бүлэг дэлгээстэй байна
