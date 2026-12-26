@@ -175,3 +175,7 @@ body.quarto-dark .ans-btn:hover, body.quarto-dark .ans-btn:focus { border-color:
 .dyn-map table { min-width: 640px; width: 100%; font-size: .74em; line-height: 1.5; }
 .dyn-map td, .dyn-map th { vertical-align: top; }
 .dyn-map > p:last-child { text-align: center; }
+
+/* Урьдчилан бичсэн өндөр нь зургийн харьцааг гажуудуулахгүй (lazy-images.lua) */
+main img[height], .xref-preview img[height] { height: auto; }
+:where(main, .xref-preview) img { max-width: 100%; }
