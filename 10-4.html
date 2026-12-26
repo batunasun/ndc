@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1187,13 +1187,13 @@ window.Quarto = {
 <p>Эхлээд тэмдэглэгээ. <span class="math inline">\(f(x) = rx(1 - x)\)</span> гэе; тэгвэл логистик буулгалт нь <span class="math inline">\(x_{n+1} = f(x_n)\)</span>. Дараа нь <span class="math inline">\(x_{n+2} = f(f(x_n))\)</span> буюу товчоор <span class="math inline">\(x_{n+2} = f^2(x_n)\)</span>. Үүнтэй адилаар <span class="math inline">\(x_{n+3} = f^3(x_n)\)</span>.</p>
 <p>Гурав дахин давтсан <span class="math inline">\(f^3(x)\)</span> буулгалт нь 3 үет циклийн төрөлтийг ойлгох түлхүүр. Тодорхойлолт ёсоор 3 үет циклийн дурын <span class="math inline">\(p\)</span> цэг гурван давталт тутам давтагдах тул ийм цэгүүд <span class="math inline">\(p = f^3(p)\)</span>-г хангаж, улмаар гурав дахин давтсан буулгалтын үл хөдлөх цэгүүд болно. Харамсалтай нь <span class="math inline">\(f^3(x)\)</span> наймдугаар зэргийн олон гишүүнт тул үл хөдлөх цэгүүдийг ил олж чадахгүй. Гэхдээ график хангалттай ойлголт өгнө. <a href="#f10-4-1">Зураг 10.4.1</a>-д <span class="math inline">\(r = 3.835\)</span> үеийн <span class="math inline">\(f^3(x)\)</span>-ийг байгуулав.</p>
 <div id="f10-4-1" class="book-figure">
-<p><img src="images/fig-10-4-1.png" class="img-fluid"></p>
+<p><img src="images/fig-10-4-1.png" loading="lazy" width="1004" height="695"></p>
 <p><strong>Зураг 10.4.1.</strong></p>
 </div>
 <p>График ба диагональ шулууны огтлолцлууд <span class="math inline">\(f^3(x) = x\)</span>-ийн шийдүүдэд харгалзана. Найман шийд бий: зургаа нь бидний сонирхдог, цэгээр тэмдэглэсэн, харин хоёр нь жинхэнэ 3 үет биш хуурамч; тэд үнэндээ үл хөдлөх цэгүүд, өөрөөр хэлбэл <span class="math inline">\(f(x^*) = x^*\)</span> байх 1 үет цэгүүд. <a href="#f10-4-1">Зураг 10.4.1</a> дэх хар цэгүүд тогтвортой 3 үет циклд харгалзана; эдгээр цэг дээр <span class="math inline">\(f^3(x)\)</span>-ийн налалт бага байгаа нь циклийн тогтворжилттой нийцэж байгааг анзаар. Харин хоосон цэгээр тэмдэглэсэн цикл дээр налалт 1-ээс давна; иймд тэр 3 үет цикл тогтворгүй.</p>
 <p>Одоо <span class="math inline">\(r\)</span>-ийг хаост горим руу бууруулъя. Тэгвэл <a href="#f10-4-1">Зураг 10.4.1</a>-ийн график хэлбэрээ өөрчилнө: толгодууд доошилж, хөндийнүүд дээшилнэ. Иймд муруй диагоналиас холдоно. <a href="#f10-4-2">Зураг 10.4.2</a>-т <span class="math inline">\(r = 3.8\)</span> үед тэмдэглэсэн зургаан огтлолцол алга болсныг харуулав. Иймд <span class="math inline">\(r = 3.8\)</span> ба <span class="math inline">\(r = 3.835\)</span>-ын хоорондох ямар нэг утганд <span class="math inline">\(f^3(x)\)</span>-ийн график диагональд <em>шүргэсэн</em> байх ёстой. <span class="math inline">\(r\)</span>-ийн энэ критик утганд тогтвортой, тогтворгүй 3 үет циклүүд нийлж, <strong><em>шүргэлтийн бифуркацаар</em></strong> (tangent bifurcation) устана. Энэ шилжилт үелэх цонхны эхлэлийг тодорхойлно.</p>
 <div id="f10-4-2" class="book-figure">
-<p><img src="images/fig-10-4-2.png" class="img-fluid"></p>
+<p><img src="images/fig-10-4-2.png" loading="lazy" width="1003" height="689"></p>
 <p><strong>Зураг 10.4.2.</strong></p>
 </div>
 <p>Шүргэлтийн бифуркац дээрх <span class="math inline">\(r\)</span>-ийн утга <span class="math inline">\(1 + \sqrt8 = 3.8284\ldots\)</span> болохыг аналитикаар харуулж болно (Myrberg 1958). Энэ гоё үр дүнг сурах бичиг, өгүүлэлд олонтаа дурддаг боловч үргэлж баталгаагүй. Энэ үр дүн <a href="./10-3.html#ex10-3-3">Жишээ 10.3.3</a>-т тааралдсан <span class="math inline">\(1 + \sqrt6\)</span>-тай төстэй тул гаргахад нь мөн адил амархан байх ёстой гэж би үргэлж боддог байсан бөгөөд нэг удаа ердийн гэрийн даалгавар болгож өгсөн юм. Пөөх! Тун хэцүү юм билээ. Зааврыг <a href="./10-ex.html#p10-4-10">Дасгал 10.4.10</a>-аас, миний ангийн олж чадсан хамгийн анхан шатны шийд болох Партха Сахагийн бодолтыг Saha, Strogatz (1995)-аас үз. Та үүнээс ч сайныг хийж чадах байх; тэгвэл надад мэдэгдээрэй!</p>
@@ -1201,14 +1201,14 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="s10-4-a">Завсарлагат чанар</h2>
 <p>3 үет цонхноос дөнгөж доорх <span class="math inline">\(r\)</span>-д систем хаосын сонирхолтой төрлийг үзүүлнэ. <a href="#f10-4-3">Зураг 10.4.3</a>-т <span class="math inline">\(r = 3.8282\)</span> үеийн ердийн орбитыг үзүүлэв.</p>
 <div id="f10-4-3" class="book-figure">
-<p><img src="images/fig-10-4-3.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-4-3.png" class="wide" loading="lazy" width="1238" height="471"></p>
 <p><strong>Зураг 10.4.3.</strong></p>
 </div>
 <p>Орбитын нэг хэсэг нь хар цэгээр тэмдэглэсэнчлэн тогтвортой 3 үет цикл шиг харагдана. Гэтэл 3 үет цикл нэгэнт байхгүй болсон тул энэ нь жихүүдэс төрүүлнэ! Бид 3 үет циклийн <em>сүнсийг</em> харж байна.</p>
 <p>Сүнс харахад гайхах хэрэггүй: тэд эмээл–зангилааны бифуркацын ойролцоо үргэлж гардаг (<a href="./4-3.html">4.3</a> ба <a href="./8-1.html">8.1-р хэсэг</a>), шүргэлтийн бифуркац нь ердөө эмээл–зангилааны бифуркацын өөр нэр юм. Харин шинэ зүйл нь орбит сүнс шиг 3 үет цикл рүү <em>дахин дахин</em> эргэж ирэх бөгөөд зочлолтуудын хооронд завсарлагатай хаост үеүд болдгийг анзаар. Иймд энэ үзэгдлийг <strong><em>завсарлагат чанар</em></strong> (intermittency) гэдэг (Pomeau, Manneville 1980).</p>
 <p><a href="#f10-4-4">Зураг 10.4.4</a>-т завсарлагат чанарын цаадах геометрийг үзүүлэв.</p>
 <div id="f10-4-4" class="book-figure">
-<p><img src="images/fig-10-4-4.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-4-4.png" class="wide" loading="lazy" width="1424" height="541"></p>
 <p><strong>Зураг 10.4.4.</strong></p>
 </div>
 <p><a href="#f10-4-4">Зураг 10.4.4</a>a-д диагональ ба <span class="math inline">\(f^3(x)\)</span>-ийн графикийн хоорондох гурван нарийн сувгийг анзаар. Эдгээр суваг шүргэлтийн бифуркацын дараа <span class="math inline">\(f^3(x)\)</span>-ийн толгод, хөндийнүүд диагоналиас холдоход үүссэн. Одоо <a href="#f10-4-4">Зураг 10.4.4</a>a-гийн жижиг хайрцаг дахь, <a href="#f10-4-4">Зураг 10.4.4</a>b-д томруулсан сувагт анхаарлаа хандуул. Орбит сувгаар шургаж гарахад олон давталт шаардана. Иймд өнгөрөх явцад <span class="math inline">\(f^3(x_n) \approx x_n\)</span> байх тул орбит 3 үет цикл шиг харагдана; энэ нь бид яагаад сүнс хардгийг тайлбарлана.</p>
@@ -1217,7 +1217,7 @@ window.Quarto = {
 <p>Туршилтын системд завсарлагат чанар нь хааяа жигд бус тэсрэлтээр тасалддаг, бараг үелэх хөдөлгөөн болж илэрнэ. Систем бүрэн детерминист боловч тэсрэлтүүдийн хоорондох хугацаа санамсаргүй хувьсагч шиг статистик тархалттай. Удирдах параметрийг үелэх цонхноос холдуулахад тэсрэлтүүд улам ойр ойрхон болсоор систем бүрэн хаост болно. Энэ дэвшлийг <strong><em>хаост шилжих завсарлагат зам</em></strong> гэнэ.</p>
 <p><a href="#f10-4-5">Зураг 10.4.5</a>-д лазер дахь хаост шилжих завсарлагат замын туршилтын жишээг үзүүлэв (Harrison, Biswas 1986).</p>
 <div id="f10-4-5" class="book-figure">
-<p><img src="images/fig-10-4-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-4-5.png" loading="lazy" width="389" height="1100"></p>
 <p><strong>Зураг 10.4.5.</strong></p>
 </div>
 <p>Лазераас цацарсан гэрлийн эрчмийг хугацаанаас хамааруулан байгуулсан. <a href="#f10-4-5">Зураг 10.4.5</a>-ын хамгийн доод хэсэгт лазер үелэхээр импульслэж байна. Системийн удирдах параметрийг (лазерын хөндий дэх толины хазайлтыг) өөрчлөхөд завсарлагат чанар руу бифуркац болно. <a href="#f10-4-5">Зураг 10.4.5</a>-ын доороос дээш явахад хаост тэсрэлтүүд улам ойр ойрхон болохыг харна.</p>
@@ -1262,6 +1262,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1343,7 +1359,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

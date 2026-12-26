@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1184,14 +1184,14 @@ window.Quarto = {
 <p>Энэ нь <a href="./2-3.html">2.3-р хэсгийн</a> логистик тэгшитгэлтэй төстэй боловч одоо <span class="math inline">\(x\)</span>, <span class="math inline">\(r\)</span> хоёулаа эерэг ч, сөрөг ч байж болно.</p>
 <p><a href="#f3-2-1">Зураг 3.2.1</a>-д <span class="math inline">\(r\)</span> өөрчлөгдөхөд вектор орон хэрхэн өөрчлөгдөхийг үзүүлэв. <span class="math inline">\(r\)</span>-ийн <em>бүх</em> утганд <span class="math inline">\(x^* = 0\)</span> дээр үл хөдлөх цэг байгааг анзаар.</p>
 <div id="f3-2-1" class="book-figure">
-<p><img src="images/fig-3-2-1.png" class="wide img-fluid"></p>
+<p><img src="images/fig-3-2-1.png" class="wide" loading="lazy" width="1423" height="412"></p>
 <p><strong>Зураг 3.2.1.</strong></p>
 </div>
 <p><span class="math inline">\(r &lt; 0\)</span> үед <span class="math inline">\(x^* = r\)</span> дээр тогтворгүй, <span class="math inline">\(x^* = 0\)</span> дээр тогтвортой үл хөдлөх цэгтэй. <span class="math inline">\(r\)</span> өсөхөд тогтворгүй үл хөдлөх цэг координатын эх рүү дөхөж, <span class="math inline">\(r = 0\)</span> үед түүнтэй нийлнэ. Эцэст нь <span class="math inline">\(r &gt; 0\)</span> үед координатын эх тогтворгүй, <span class="math inline">\(x^* = r\)</span> тогтвортой болно. Зарим хүн хоёр үл хөдлөх цэгийн хооронд <strong><em>тогтворжилтын солилцоо</em></strong> болсон гэж ярьдаг.</p>
 <p>Эмээл–зангилааны ба транскритик бифуркацын чухал ялгааг анхаараарай: транскритик тохиолдолд хоёр үл хөдлөх цэг бифуркацын дараа алга болохгүй, харин тогтворжилтоо л солино.</p>
 <p><a href="#f3-2-2">Зураг 3.2.2</a>-т транскритик бифуркацын бифуркацын диаграммыг үзүүлэв. <a href="./3-1.html#f3-1-4">Зураг 3.1.4</a>-ийн адил <span class="math inline">\(r\)</span> параметрийг үл хамаарах хувьсагч, <span class="math inline">\(x^* = 0\)</span> ба <span class="math inline">\(x^* = r\)</span> үл хөдлөх цэгүүдийг хамаарах хувьсагч гэж үзнэ.</p>
 <div id="f3-2-2" class="book-figure">
-<p><img src="images/fig-3-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-3-2-2.png" loading="lazy" width="824" height="497"></p>
 <p><strong>Зураг 3.2.2.</strong></p>
 </div>
 <div id="ex3-2-1" class="book-example">
@@ -1276,6 +1276,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
   function problem(el) {
     const parts = [el.closest("p")];
@@ -1355,7 +1371,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

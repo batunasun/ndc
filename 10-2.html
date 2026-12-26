@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1191,7 +1191,7 @@ x_{n+1} = rx_n(1 - x_n) \tag{1}
 <p>харуулсан; энэ нь популяцын өсөлтийн логистик тэгшитгэлийн (<a href="./2-3.html">2.3-р хэсэг</a>) дискрет хугацааны аналог. Энд <span class="math inline">\(x_n \ge 0\)</span> нь <span class="math inline">\(n\)</span>-р үе дэх популяцын хэмжээсгүй хэмжүүр, <span class="math inline">\(r \ge 0\)</span> нь дотоод өсөлтийн хурд.</p>
 <p><a href="#f10-2-1">Зураг 10.2.1</a>-д үзүүлсэнчлэн <a href="#e10-2-1">(1)</a>-ийн график нь <span class="math inline">\(x = \frac12\)</span> дээр <span class="math inline">\(r/4\)</span> максимум утгатай парабол. Бид <span class="math inline">\(r\)</span> удирдах параметрийг <span class="math inline">\(0 \le r \le 4\)</span> мужаар хязгаарлана; тэгвэл <a href="#e10-2-1">(1)</a> нь <span class="math inline">\(0 \le x \le 1\)</span> завсрыг өөр рүү нь буулгана. (<span class="math inline">\(x\)</span>, <span class="math inline">\(r\)</span>-ийн бусад утганд зан төлөв хавьгүй сонирхол багатай; <a href="./10-ex.html#p10-2-1">Дасгал 10.2.1</a>-ийг үз.)</p>
 <div id="f10-2-1" class="book-figure">
-<p><img src="images/fig-10-2-1.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-1.png" loading="lazy" width="583" height="525"></p>
 <p><strong>Зураг 10.2.1.</strong></p>
 </div>
 <section id="s10-2-a" class="level2 unnumbered">
@@ -1200,18 +1200,18 @@ x_{n+1} = rx_n(1 - x_n) \tag{1}
 <p>Бага <span class="math inline">\(r &lt; 1\)</span> өсөлтийн хурдад популяц үргэлж мөхнө: <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(x_n \to 0\)</span>. Энэ гунигт үр дүнг аалзны тороор баталж болно (<a href="./10-ex.html#p10-2-2">Дасгал 10.2.2</a>).</p>
 <p><span class="math inline">\(1 &lt; r &lt; 3\)</span> үед популяц өсөж, эцэстээ тэг бус тогтсон төлөвт хүрнэ (<a href="#f10-2-2">Зураг 10.2.2</a>).</p>
 <div id="f10-2-2" class="book-figure">
-<p><img src="images/fig-10-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-2.png" loading="lazy" width="862" height="458"></p>
 <p><strong>Зураг 10.2.2.</strong></p>
 </div>
 <p>Энд үр дүнг <span class="math inline">\(x_n\)</span>-ийн <span class="math inline">\(n\)</span>-ээс хамаарсан <strong><em>хугацааны цуваа</em></strong> болгож байгуулав. Дарааллыг ойлгомжтой болгохын тулд дискрет <span class="math inline">\((n, x_n)\)</span> цэгүүдийг хэрчмээр холбосон, гэхдээ арзгар муруйн зөвхөн булангууд нь утга учиртай гэдгийг сана.</p>
 <p>Илүү их <span class="math inline">\(r\)</span>-д, тухайлбал <span class="math inline">\(r = 3.3\)</span> үед популяц дахин өсөх боловч одоо өмнөх тогтсон төлөвийн <em>орчимд хэлбэлзэж</em>, нэг үед их, дараагийн үед бага популяцтай ээлжилнэ (<a href="#f10-2-3">Зураг 10.2.3</a>). <span class="math inline">\(x_n\)</span> хоёр давталт тутам давтагддаг энэ төрлийн хэлбэлзлийг <strong><em>2 үет цикл</em></strong> гэнэ.</p>
 <div id="f10-2-3" class="book-figure">
-<p><img src="images/fig-10-2-3.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-3.png" loading="lazy" width="863" height="454"></p>
 <p><strong>Зураг 10.2.3.</strong></p>
 </div>
 <p>Бүр их <span class="math inline">\(r\)</span>-д, тухайлбал <span class="math inline">\(r = 3.5\)</span> үед популяц <em>дөрвөн</em> үе тутам давтагдах цикл рүү дөхнө; өмнөх циклийн үе хоёр дахин ихсэж <strong><em>4 үет</em></strong> болсон байна (<a href="#f10-2-4">Зураг 10.2.4</a>).</p>
 <div id="f10-2-4" class="book-figure">
-<p><img src="images/fig-10-2-4.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-4.png" loading="lazy" width="864" height="448"></p>
 <p><strong>Зураг 10.2.4.</strong></p>
 </div>
 <p><span class="math inline">\(r\)</span> өсөхөд 8, 16, 32, … үет циклд хүргэх цаашдын <strong><em>үе хоёрчлогдолтууд</em></strong> болно. Тодруулбал, <span class="math inline">\(r_n\)</span> нь <span class="math inline">\(2^n\)</span> үет цикл анх гарч ирэх <span class="math inline">\(r\)</span>-ийн утгыг тэмдэглэе. Тэгвэл компьютерын туршилтаас</p>
@@ -1237,17 +1237,17 @@ r_\infty &amp;= 3.569946\ldots &amp;&amp; \quad \infty
 <h2 class="unnumbered anchored" data-anchor-id="s10-2-b">Хаос ба үелэх цонхнууд</h2>
 <p>Gleick (1987, 69-р тал)-ийн бичсэнээр Мэй логистик буулгалтыг коридорын самбар дээр аспирантууддаа зориулсан бодлого болгон бичээд, «<span class="math inline">\(r &gt; r_\infty\)</span> үед чухам ямар чөтгөр болдог юм бэ?» гэж асуужээ. Хариу нь төвөгтэй болж таарав: <span class="math inline">\(r\)</span>-ийн олон утганд <span class="math inline">\(\{x_n\}\)</span> дараалал хэзээ ч үл хөдлөх цэг, үелэх орбит дээр тогтдоггүй; харин урт хугацааны зан төлөв нь <a href="#f10-2-5">Зураг 10.2.5</a>-д үзүүлсэн шиг үелэх бус. Энэ нь Лоренцийн тэгшитгэлийн судалгаанд (<a href="./9-0.html">9-р бүлэг</a>) тааралдсан хаосын дискрет хугацааны хувилбар юм.</p>
 <div id="f10-2-5" class="book-figure">
-<p><img src="images/fig-10-2-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-5.png" loading="lazy" width="965" height="518"></p>
 <p><strong>Зураг 10.2.5.</strong></p>
 </div>
 <p>Харгалзах аалзны торны диаграмм гайхмаар төвөгтэй (<a href="#f10-2-6">Зураг 10.2.6</a>).</p>
 <div id="f10-2-6" class="book-figure">
-<p><img src="images/fig-10-2-6.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-6.png" loading="lazy" width="655" height="607"></p>
 <p><strong>Зураг 10.2.6.</strong></p>
 </div>
 <p><span class="math inline">\(r\)</span> өсөхөд систем улам улам хаост болно гэж та таамаглаж магадгүй, гэвч үнэндээ динамик нь түүнээс нарийн. <span class="math inline">\(r\)</span>-ийн бүх утган дахь урт хугацааны зан төлөвийг нэг дор харахын тулд <strong><em>орбитын диаграммыг</em></strong> байгуулна; энэ гайхамшигт зураг шугаман бус динамикийн бэлгэ тэмдэг болсон (<a href="#f10-2-7">Зураг 10.2.7</a>).</p>
 <div id="f10-2-7" class="book-figure">
-<p><img src="images/fig-10-2-7.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-7.png" loading="lazy" width="1127" height="1625"></p>
 <p><strong>Зураг 10.2.7.</strong> Зунхао Зоугийн (Zonghao Zou) зөвшөөрлөөр</p>
 </div>
 <p><a href="#f10-2-7">Зураг 10.2.7</a>-д системийн аттракторыг <span class="math inline">\(r\)</span>-ийн функц болгож байгуулав. Орбитын диаграммыг өөрөө үүсгэхийн тулд хоёр «давталт»-тай компьютерын програм бичих хэрэгтэй. Эхлээд <span class="math inline">\(r\)</span>-ийн утгыг сонго. Дараа нь ямар нэг санамсаргүй <span class="math inline">\(x_0\)</span> анхны нөхцөлөөс эхэлсэн орбитыг үүсгэ. Систем эцсийн зан төлөвтөө тогтохыг хүлээж 300 орчим удаа давт. Шилжилтийн үе замхарсны дараа тэр <span class="math inline">\(r\)</span>-ийн дээр олон цэгийг, тухайлбал <span class="math inline">\(x_{301}, \ldots, x_{600}\)</span>-г байгуул. Дараа нь <span class="math inline">\(r\)</span>-ийн хөрш утга руу шилжиж давтсаар, эцэст нь бүх зургийг хамарна.</p>
@@ -1289,6 +1289,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1370,7 +1386,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

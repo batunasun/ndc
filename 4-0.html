@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1182,7 +1182,7 @@ window.Quarto = {
 \]</span></p>
 <p>тэгшитгэл <strong><em>тойрог дээрх вектор оронд</em></strong> харгалзана. Энд <span class="math inline">\(\theta\)</span> нь тойргийн цэг, <span class="math inline">\(\dot\theta\)</span> нь <span class="math inline">\(\dot\theta = f(\theta)\)</span> дүрмээр тодорхойлогдох тэр цэг дэх хурдны вектор. Шулууны адил тойрог нэг хэмжээст боловч нэг чухал шинэ чанартай: бөөм нэг чиглэлд урссаар эцэст нь эхэлсэн газартаа буцаж ирж болно (<a href="#f4-0-1">Зураг 4.0.1</a>). Иймд энэ номд анх удаа үелэх шийд боломжтой болж байна! Өөрөөр хэлбэл, <em>тойрог дээрх вектор орон хэлбэлзэж чадах системийн хамгийн үндсэн загвар болно</em>.</p>
 <div id="f4-0-1" class="book-figure">
-<p><img src="images/fig-4-0-1.png" class="img-fluid"></p>
+<p><img src="images/fig-4-0-1.png" loading="lazy" width="255" height="270"></p>
 <p><strong>Зураг 4.0.1.</strong></p>
 </div>
 <p>Гэвч бусад бүх талаараа тойрог дээрх урсгал шулуун дээрх урсгалтай төстэй тул энэ бүлэг богино. Зарим энгийн осцилляторын динамикийг үзээд, дараа нь эдгээр тэгшитгэл маш олон хэрэглээнд гардгийг харуулна. Жишээлбэл, галт цохын анивчилт ба хэт дамжуулагч Жозефсоны контактын хүчдэлийн хэлбэлзэл давтамжаараа арав орчим эрэмбээр ялгаатай атлаа ижил тэгшитгэлээр загварчлагдсан!</p>
@@ -1221,6 +1221,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1302,7 +1318,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

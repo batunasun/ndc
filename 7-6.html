@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1199,7 +1199,7 @@ window.Quarto = {
 \]</span></span></p>
 <p>Ямар үзэгдэл гарч болохыг харуулахын тулд <a href="#f7-6-1">Зураг 7.6.1</a>-д <span class="math inline">\(\varepsilon = 0.1\)</span>, координатын эхэд ойр анхны нөхцөлтэй ван дер Полийн тэгшитгэлийн компьютерээр гаргасан шийдийг <span class="math inline">\((x, \dot x)\)</span> фазын хавтгайд үзүүлэв. Траектори нь аажуухан ороох мушгиа; далайц мэдэгдэхүйц өсөхөд олон цикл хэрэгтэй. Эцэст нь траектори 2-той ойролцоо радиустай, бараг тойрог хязгаарын цикл рүү асимптотоор дөхнө.</p>
 <div id="f7-6-1" class="book-figure">
-<p><img src="images/fig-7-6-1.png" class="img-fluid"></p>
+<p><img src="images/fig-7-6-1.png" loading="lazy" width="920" height="692"></p>
 <p><strong>Зураг 7.6.1.</strong></p>
 </div>
 <p>Бид энэ хязгаарын циклийн хэлбэр, үе, радиусыг урьдчилан хэлж чаддаг баймаар байна. Осциллятор бидний бүрэн ойлгодог энгийн гармоник осцилляторт «ойр» гэдгийг шинжилгээ маань ашиглана.</p>
@@ -1267,7 +1267,7 @@ x(t, \varepsilon) = \sin t - \varepsilon t\sin t + O(\varepsilon^2). \tag{17}
 <p>Энэ <a href="#e7-6-7">(7)</a> яг шийдтэй хэрхэн харьцуулагдах вэ? <a href="./7-ex.html#p7-6-1">Дасгал 7.6.1</a>-д хоёр томьёо дараах утгаар таарахыг харуулахыг танаас хүснэ: <a href="#e7-6-7">(7)</a>-г <span class="math inline">\(\varepsilon\)</span>-ийн зэрэгт цуваагаар задалбал эхний хоёр гишүүн нь <a href="#e7-6-17">(17)</a>. Үнэндээ <a href="#e7-6-17">(17)</a> нь жинхэнэ шийдийн <em>нийлдэг</em> цуваан задаргааны эхлэл. Дурын <em>тогтмол</em> <span class="math inline">\(t\)</span>-д <span class="math inline">\(\varepsilon\)</span> хангалттай бага л бол, тодруулбал засвар гишүүн (үнэндээ <span class="math inline">\(O(\varepsilon^2t^2)\)</span>) өчүүхэн байхаар <span class="math inline">\(\varepsilon t \ll 1\)</span> бол <a href="#e7-6-17">(17)</a> сайн ойролцоолол өгнө.</p>
 <p>Гэвч ердийн үед бид тогтмол <span class="math inline">\(t\)</span> биш, <em>тогтмол <span class="math inline">\(\varepsilon\)</span></em> үеийн төлөв байдлыг сонирхдог. Энэ тохиолдолд хөндөлтийн ойролцоолол зөвхөн <span class="math inline">\(t \ll O(1/\varepsilon)\)</span> хугацаанд ажиллана гэж хүлээж болно. Энэ хязгаарлалтыг харуулахын тулд <a href="#f7-6-2">Зураг 7.6.2</a>-т <span class="math inline">\(\varepsilon = 0.1\)</span> үеийн <a href="#e7-6-7">(7)</a> яг шийд ба <a href="#e7-6-17">(17)</a> хөндөлтийн цувааг зурав. Хүлээсний дагуу хөндөлтийн цуваа <span class="math inline">\(t \ll 1/\varepsilon = 10\)</span> бол нэлээд сайн ажиллах боловч түүнээс хойш эвдэрнэ.</p>
 <div id="f7-6-2" class="book-figure">
-<p><img src="images/fig-7-6-2.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-6-2.png" class="wide" loading="lazy" width="961" height="730"></p>
 <p><strong>Зураг 7.6.2.</strong></p>
 </div>
 <p>Олон нөхцөлд ойролцоолол маань жинхэнэ шийдийн чанарын төлөв байдлыг <em>бүх</em> <span class="math inline">\(t\)</span>-д, эсвэл ядаж их <span class="math inline">\(t\)</span>-д тусгаасай гэж хүснэ. <a href="#f7-6-2">Зураг 7.6.2</a>-оос илэрхий харагдахчлан энэ шалгуураар <a href="#e7-6-17">(17)</a> бүтэлгүйтсэн. Хоёр гол асуудал бий:</p>
@@ -1369,7 +1369,7 @@ x &amp;= e^{-T}\sin\tau + O(\varepsilon) \\
 </div>
 <p><a href="#f7-6-3">Зураг 7.6.3</a>-т <span class="math inline">\(\varepsilon = 0.1\)</span> үед хоёр хугацааны <a href="#e7-6-33">(33)</a> шийдийг <a href="#e7-6-7">(7)</a> яг шийдтэй харьцуулав. <span class="math inline">\(\varepsilon\)</span> тийм ч бага биш хэдий ч хоёр муруйг ялгах бараг боломжгүй. Энэ бол аргын онцлог: ихэнхдээ байх ёстойгоосоо илүү сайн ажилладаг.</p>
 <div id="f7-6-3" class="book-figure">
-<p><img src="images/fig-7-6-3.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-6-3.png" class="wide" loading="lazy" width="967" height="728"></p>
 <p><strong>Зураг 7.6.3.</strong></p>
 </div>
 <p><a href="#ex7-6-1">Жишээ 7.6.1</a>-ийг цааш үргэлжлүүлэхийг хүсвэл <span class="math inline">\(x_1\)</span> ба өндөр эрэмбийн засваруудыг олж болно, эсвэл давтамжийн <span class="math inline">\(O(\varepsilon^2)\)</span> алдаанаас үүсэх урт хугацааны фазын шилжилтийг судлахаар <span class="math inline">\(\mathcal T = \varepsilon^2t\)</span> <em>хэт удаан</em> хугацааг оруулж болно. Гэхдээ <a href="#f7-6-3">Зураг 7.6.3</a> бид аль хэдийн сайн ойролцоололтой болохыг харуулна.</p>
@@ -1534,7 +1534,7 @@ x(t, \varepsilon) &amp;\sim x_0(\tau, T) + O(\varepsilon) \\
 <p><a href="#e7-6-56">(56)</a> тэгшитгэл осциллятор хязгаарын цикл рүүгээ мушгиран гарах <em>шилжилтийн</em> динамикийг дүрсэлнэ. <a href="#ex7-6-2">Жишээ 7.6.2</a>-ын адил <span class="math inline">\(T \to \infty\)</span> үед <span class="math inline">\(r(T) \to 2\)</span> болохыг анзаар.</p>
 <p><a href="#f7-6-4">Зураг 7.6.4</a>-т <span class="math inline">\(\varepsilon = 0.1\)</span>, <span class="math inline">\(x(0) = 1\)</span>, <span class="math inline">\(\dot x(0) = 0\)</span> анхны нөхцөлтэй ван дер Полийн тэгшитгэлийн тоон интегралчлалаар гаргасан «яг» шийдийг зурав. Харьцуулахын тулд <a href="#e7-6-55">(55)</a>-аар таамагласан, удаан өөрчлөгдөх <span class="math inline">\(r(T)\)</span> далайцыг бас үзүүлэв. Нийцэл нь гайхалтай. Бүрхүүлийн нь оронд <a href="#e7-6-56">(56)</a> шийдийг бүтнээр нь зурж болох байсан; тэгвэл хоёр муруй <a href="#f7-6-3">Зураг 7.6.3</a>-ынх шиг бараг ялгагдахгүй болно. ■</p>
 <div id="f7-6-4" class="book-figure">
-<p><img src="images/fig-7-6-4.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-6-4.png" class="wide" loading="lazy" width="969" height="728"></p>
 <p><strong>Зураг 7.6.4.</strong></p>
 </div>
 </div>
@@ -1609,6 +1609,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1690,7 +1706,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

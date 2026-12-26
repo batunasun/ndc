@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1194,7 +1194,7 @@ J(t) &amp;= \text{$t$ агшин дахь Жульеттагийн Ромеод 
 <p>энд түүхтэй нийцэхийн тулд <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> параметрүүд эерэг.</p>
 <p>Тэдний харилцааны гунигт төгсгөл нь мэдээж хайр ба үзэн ядалтын төгсгөлгүй мөчлөг: захирах систем <span class="math inline">\((R, J) = (0, 0)\)</span> дээр төвтэй. Ядаж л нийт хугацааны дөрөвний нэгт нэгэн зэрэг хайрлаж чаддаг (<a href="#f5-3-1">Зураг 5.3.1</a>).</p>
 <div id="f5-3-1" class="book-figure">
-<p><img src="images/fig-5-3-1.png" class="img-fluid"></p>
+<p><img src="images/fig-5-3-1.png" loading="lazy" width="511" height="345"></p>
 <p><strong>Зураг 5.3.1.</strong></p>
 </div>
 <p>Одоо ерөнхий шугаман системээр захирагдах хосуудын ирээдүйг авч үзье:</p>
@@ -1229,7 +1229,7 @@ A = \begin{pmatrix} a &amp; b \\ b &amp; a \end{pmatrix}
 \]</span></p>
 <p><span class="math inline">\(a + b &gt; a - b\)</span> тул <span class="math inline">\((1, 1)\)</span> хувийн вектор координатын эх эмээлийн цэг үед тогтворгүй цогцлонг, тогтвортой зангилаа үед удаан хувийн чиглэлийг үүсгэнэ. <a href="#f5-3-2">Зураг 5.3.2</a>-т хоёр тохиолдлын фазын зургийг үзүүлэв.</p>
 <div id="f5-3-2" class="book-figure">
-<p><img src="images/fig-5-3-2.png" class="wide img-fluid"></p>
+<p><img src="images/fig-5-3-2.png" class="wide" loading="lazy" width="1195" height="589"></p>
 <p><strong>Зураг 5.3.2.</strong></p>
 </div>
 <p><span class="math inline">\(a^2 &gt; b^2\)</span> бол харилцаа үргэлж бөхөж, харилцан хайхрамжгүй байдалд хүрнэ. Сургамж нь: хэт болгоомжлол хүйтэн хөндий байдалд хүргэнэ.</p>
@@ -1270,6 +1270,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1351,7 +1367,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1218,14 +1218,14 @@ y = \frac{w}{\mu}
 <p>болно.</p>
 <p>Одоо <span class="math inline">\((x, y)\)</span> фазын хавтгай дахь ердийн траекторийг авч үзье. Хөдөлгөөнийг ойлгох түлхүүр нь тэг изоклинууд. Бүх траектори <a href="#f7-5-1">Зураг 7.5.1</a>-д үзүүлсэн шиг явна гэж бид хэлье; координатын эхээс бусад дурын цэгээс эхэлсэн траектори <span class="math inline">\(y = F(x)\)</span> <em>куб тэг изоклин</em> руу хэвтээгээр <em>шидэгдэнэ</em>. Дараа нь тэг изоклиныг дагаж өвдөг хүртлээ (<a href="#f7-5-1">Зураг 7.5.1</a>-ийн <span class="math inline">\(B\)</span> цэг) <em>мөлхөн</em> доошилж, үүний дараа кубын нөгөө салаа руу <span class="math inline">\(C\)</span> дээр шидэгдэнэ. Дараа нь траектори дараагийн үсрэх цэг <span class="math inline">\(D\)</span>-д хүртлээ кубын дагуу дахин мөлхөж, цааш хөдөлгөөн үелэн үргэлжилнэ.</p>
 <div id="f7-5-1" class="book-figure">
-<p><img src="images/fig-7-5-1.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-5-1.png" class="wide" loading="lazy" width="854" height="591"></p>
 <p><strong>Зураг 7.5.1.</strong></p>
 </div>
 <p>Энэ зургийг үндэслэхийн тулд анхны нөхцөл куб тэг изоклинд хэт ойр биш, өөрөөр хэлбэл <span class="math inline">\(y - F(x) \sim O(1)\)</span> гэе. Тэгвэл <a href="#e7-5-4">(4)</a>-өөс <span class="math inline">\(|\dot x| \sim O(\mu) \gg 1\)</span>, харин <span class="math inline">\(|\dot y| \sim O(\mu^{-1}) \ll 1\)</span>; иймд хурд хэвтээ чиглэлд асар их, босоо чиглэлд өчүүхэн тул траекториуд бараг <em>хэвтээ</em> хөдөлнө. Анхны нөхцөл тэг изоклинаас дээгүүр бол <span class="math inline">\(y - F(x) &gt; 0\)</span> тул <span class="math inline">\(\dot x &gt; 0\)</span>; иймд траектори тэг изоклин <em>руу</em> хажуу тийш хөдөлнө. Гэвч траектори <span class="math inline">\(y - F(x) \sim O(\mu^{-2})\)</span> болтол ойртмогц <span class="math inline">\(\dot x\)</span>, <span class="math inline">\(\dot y\)</span> хоёулаа <span class="math inline">\(O(\mu^{-1})\)</span> болж жишиц болно. Дараа нь юу болох вэ? Траектори <a href="#f7-5-1">Зураг 7.5.1</a>-д үзүүлснээр тэг изоклиныг босоогоор огтолж, дараа нь салааны ар талаар <span class="math inline">\(O(\mu^{-1})\)</span> хэмжээний хурдтай аажуухан хөдөлж, өвдөгт хүрээд дахин хажуу тийш үсэрнэ. ■</p>
 </div>
 <p>Энэ шинжилгээ хязгаарын цикл бие биеэсээ эрс ялгаатай <em>хоёр хугацааны масштабтай</em> болохыг харуулна: мөлхөлт <span class="math inline">\(\Delta t \sim O(\mu)\)</span>, үсрэлт <span class="math inline">\(\Delta t \sim O(\mu^{-1})\)</span> шаардана. Хоёр масштаб хоёулаа ван дер Полийн тэгшитгэлийг <span class="math inline">\(\mu = 10\)</span>, <span class="math inline">\((x_0, y_0) = (2, 0)\)</span> анхны нөхцөлөөр тоон интегралчилж гаргасан <a href="#f7-5-2">Зураг 7.5.2</a> дахь <span class="math inline">\(x(t)\)</span>-ийн хэлбэрээс илт харагдана.</p>
 <div id="f7-5-2" class="book-figure">
-<p><img src="images/fig-7-5-2.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-5-2.png" class="wide" loading="lazy" width="1158" height="503"></p>
 <p><strong>Зураг 7.5.2.</strong></p>
 </div>
 <div id="ex7-5-2" class="book-example">
@@ -1287,6 +1287,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1368,7 +1384,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

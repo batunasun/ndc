@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1186,7 +1186,7 @@ window.Quarto = {
 <p>Эхлээд системийг удаан хугацаанд өөрчлөгдүүлж (ердийнхөөрөө анхны шилжилтийн үеийг хасаад), аттрактор дээрх маш олон <span class="math inline">\(\{\mathbf x_i,\ i = 1, \ldots, n\}\)</span> цэгийн олонлогийг үүсгэнэ. Илүү сайн статистик авахын тулд энэ процедурыг хэд хэдэн өөр траекторид давтаж болно. Гэвч практикт гайхалтай аттрактор дээрх бараг бүх траектори урт хугацаандаа ижил статистиктай тул нэг траекторийг туйлын удаан хугацаанд ажиллуулахад хангалттай. Одоо аттрактор дээр олон цэгтэй болсон тул хайрцган хэмжээсийг бодохыг оролдож болох боловч өмнө дурдсанчлан тэр арга практик биш.</p>
 <p>Grassberger, Procaccia (1983) стандарт болсон илүү үр ашигтай аргыг дэвшүүлсэн. <span class="math inline">\(A\)</span> аттрактор дээр <span class="math inline">\(\mathbf x\)</span> цэгийг тогтмол ав. <span class="math inline">\(N_{\mathbf x}(\varepsilon)\)</span> нь <span class="math inline">\(\mathbf x\)</span> дээр төвтэй <span class="math inline">\(\varepsilon\)</span> радиустай бөмбөлөг доторх <span class="math inline">\(A\)</span> дээрх <span class="math inline">\(\mathbf x_i\)</span> цэгүүдийн тоог тэмдэглэе (<a href="#f11-5-1">Зураг 11.5.1</a>).</p>
 <div id="f11-5-1" class="book-figure">
-<p><img src="images/fig-11-5-1.png" class="img-fluid"></p>
+<p><img src="images/fig-11-5-1.png" loading="lazy" width="786" height="680"></p>
 <p><strong>Зураг 11.5.1.</strong></p>
 </div>
 <p>Бөмбөлөг доторх ихэнх цэг <span class="math inline">\(\mathbf x\)</span>-ийг дайрах траекторийн ойр орчмын хэсэгтэй холбоогүй; харин зүгээр л <span class="math inline">\(\mathbf x\)</span>-ийн ойролцоо өнгөрсөн, эрт эсвэл хожуу хэсгүүдээс ирнэ. Иймд <span class="math inline">\(N_{\mathbf x}(\varepsilon)\)</span> нь ердийн траектори <span class="math inline">\(\mathbf x\)</span>-ийн <span class="math inline">\(\varepsilon\)</span> орчинд хэр ойр ойрхон зочилдгийг хэмжинэ.</p>
@@ -1202,7 +1202,7 @@ C(\varepsilon) \propto \varepsilon^d
 <p>Корреляцын хэмжээс аттрактор дээрх цэгүүдийн <em>нягтыг</em> тооцдог тул эзлэгдсэн бүх хайрцгийг хэдэн цэг агуулахаас үл хамааран адил жинлэдэг хайрцган хэмжээсээс ялгаатай. (Математикаар хэлбэл, корреляцын хэмжээс зөвхөн фрактал өөрөө биш, фрактал дээр тулгуурлагдсан <em>инвариант хэмжүүрийг</em> хамарна.) Ерөнхийдөө <span class="math inline">\(d_{\text{корреляц}} \le d_{\text{хайрцаг}}\)</span>, гэхдээ ихэвчлэн маш ойрхон байдаг (Grassberger, Procaccia 1983).</p>
 <p><span class="math inline">\(d\)</span>-г үнэлэхийн тулд <span class="math inline">\(\log C(\varepsilon)\)</span>-ыг <span class="math inline">\(\log\varepsilon\)</span>-оос хамааруулан байгуулна. <span class="math inline">\(C(\varepsilon) \propto \varepsilon^d\)</span> харьцаа <em>бүх</em> <span class="math inline">\(\varepsilon\)</span>-д биелдэг байсан бол <span class="math inline">\(d\)</span> налалттай шулуун гарах байсан. Практикт зэрэгт хууль зөвхөн <span class="math inline">\(\varepsilon\)</span>-ы завсрын мужид биелнэ (<a href="#f11-5-2">Зураг 11.5.2</a>).</p>
 <div id="f11-5-2" class="book-figure">
-<p><img src="images/fig-11-5-2.png" class="img-fluid"></p>
+<p><img src="images/fig-11-5-2.png" loading="lazy" width="568" height="404"></p>
 <p><strong>Зураг 11.5.2.</strong></p>
 </div>
 <p>Их <span class="math inline">\(\varepsilon\)</span>-д муруй ханана, учир нь <span class="math inline">\(\varepsilon\)</span> бөмбөлгүүд бүтэн аттракторыг агуулах тул <span class="math inline">\(N_{\mathbf x}(\varepsilon)\)</span> цааш өсөж чадахгүй. Нөгөө талаар туйлын бага <span class="math inline">\(\varepsilon\)</span>-д <span class="math inline">\(\varepsilon\)</span> бөмбөлөг бүр дэх цорын ганц цэг нь <span class="math inline">\(\mathbf x\)</span> өөрөө. Иймд зэрэгт хууль зөвхөн</p>
@@ -1217,7 +1217,7 @@ C(\varepsilon) \propto \varepsilon^d
 <p><strong>Жишээ 11.5.1.</strong> Стандарт <span class="math inline">\(r = 28\)</span>, <span class="math inline">\(\sigma = 10\)</span>, <span class="math inline">\(b = \frac83\)</span> параметрийн утгад Лоренцийн аттракторын корреляцын хэмжээсийг үнэл.</p>
 <p><em>Бодолт.</em> <a href="#f11-5-3">Зураг 11.5.3</a>-т Grassberger, Procaccia-гийн үр дүнг үзүүлэв. (Тэдний тэмдэглэгээнд бөмбөлгийн радиус нь <span class="math inline">\(\ell\)</span>, корреляцын хэмжээс нь <span class="math inline">\(\nu\)</span> болохыг анзаар.) <span class="math inline">\(d_{\text{корр}} = 2.05 \pm 0.01\)</span> налалттай шулуун өгөгдөлтэй маш сайн таарна; зөвхөн их <span class="math inline">\(\varepsilon\)</span>-д хүлээгдсэн ханалт гарна.</p>
 <div id="f11-5-3" class="book-figure">
-<p><img src="images/fig-11-5-3.png" class="img-fluid"></p>
+<p><img src="images/fig-11-5-3.png" loading="lazy" width="595" height="868"></p>
 <p><strong>Зураг 11.5.3.</strong> Grassberger, Procaccia (1983), 196-р тал</p>
 </div>
 <p>Эдгээр үр дүнг системийг Рунге–Куттын аргаар тоогоор интегралчилж гаргасан. Хугацааны алхам 0.25 байсан бөгөөд 15,000 цэг бодсон. Grassberger, Procaccia (1983) мөн нийлэлт хурдан байсныг мэдээлсэн; ердөө хэдэн мянган цэг ашиглан корреляцын хэмжээсийг <span class="math inline">\(\pm5\)</span> хувийн дотор үнэлж болсон. ■</p>
@@ -1226,13 +1226,13 @@ C(\varepsilon) \propto \varepsilon^d
 <p><strong>Жишээ 11.5.2.</strong> Хаосын эхлэлд харгалзах <span class="math inline">\(r = r_\infty = 3.5699456\ldots\)</span> параметрийн утга дээрх <span class="math inline">\(x_{n+1} = rx_n(1 - x_n)\)</span> логистик буулгалтыг авч үзье. Аттрактор нь чанд өөртэйгөө төстэй биш ч Канторынхтой төстэй олонлог болохыг харуул. Дараа нь корреляцын хэмжээсийг тоогоор бод.</p>
 <p><em>Бодолт.</em> Аттракторыг рекурсээр байгуулж дүрслэн харъя. Ойролцоогоор хэлбэл аттрактор <span class="math inline">\(n \gg 1\)</span> байх <span class="math inline">\(2^n\)</span> үет цикл шиг харагдана. <a href="#f11-5-4">Зураг 11.5.4</a>-т <span class="math inline">\(n\)</span>-ийн бага утгуудын ердийн зарим <span class="math inline">\(2^n\)</span> үет циклийг бүдүүвчээр үзүүлэв.</p>
 <div id="f11-5-4" class="book-figure">
-<p><img src="images/fig-11-5-4.png" class="wide img-fluid"></p>
+<p><img src="images/fig-11-5-4.png" class="wide" loading="lazy" width="1182" height="419"></p>
 <p><strong>Зураг 11.5.4.</strong></p>
 </div>
 <p><a href="#f11-5-4">Зураг 11.5.4</a>-ийн зүүн хэсгийн цэгүүд супертогтвортой <span class="math inline">\(2^n\)</span> үет циклүүдийг илэрхийлнэ. Баруун хэсэгт <span class="math inline">\(x\)</span>-ийн харгалзах утгуудыг үзүүлэв. <span class="math inline">\(n \to \infty\)</span> үед гарах олонлог янз бүрийн хэмжээтэй зайгаар тусгаарлагдсан цэгүүдтэй топологийн Канторын олонлог руу дөхнө. Гэхдээ олонлог чанд өөртэйгөө төстэй биш; зайнууд байрлалаасаа хамаарч өөр өөр үржигдэхүүнээр масштаблагдана. Өөрөөр хэлбэл, орбитын диаграммын зарим «салаа» ижил <span class="math inline">\(r\)</span> дээр бусдаасаа өргөн. (Энэ жигд бус байдлыг <a href="./10-6.html#f10-6-2">Зураг 10.6.2</a>-ын компьютероор үүсгэсэн орбитын диаграммуудыг үзсэний дараа <a href="./10-6.html">10.6-р хэсэгт</a> дурдсан.)</p>
 <p>Хязгаарын олонлогийн корреляцын хэмжээсийг Grassberger, Procaccia (1983) үнэлсэн. Тэд <span class="math inline">\(x_0 = \frac12\)</span>-оос эхлэн 30,000 цэгтэй ганц траектори үүсгэсэн. <span class="math inline">\(\log C(\varepsilon)\)</span>-ын <span class="math inline">\(\log\varepsilon\)</span>-оос хамаарах график <span class="math inline">\(d_{\text{корр}} = 0.500 \pm 0.005\)</span> налалттай шулуунтай сайн таарна (<a href="#f11-5-5">Зураг 11.5.5</a>). Хүлээгдсэнчлэн энэ нь <span class="math inline">\(d_{\text{хайрцаг}} \approx 0.538\)</span> хайрцган хэмжээсээс бага (Grassberger 1981). ■</p>
 <div id="f11-5-5" class="book-figure">
-<p><img src="images/fig-11-5-5.png" class="img-fluid"></p>
+<p><img src="images/fig-11-5-5.png" loading="lazy" width="984" height="747"></p>
 <p><strong>Зураг 11.5.5.</strong> Grassberger, Procaccia (1983), 193-р тал</p>
 </div>
 </div>
@@ -1243,7 +1243,7 @@ C(\varepsilon) \propto \varepsilon^d
 <p>Цэгэн хэмжээсийн ойлголт масштаблалтын локал өөрчлөлтийг тоогоор илэрхийлэх боломж олгоно. <span class="math inline">\(A\)</span> мультифрактал өгөгдсөн бол <span class="math inline">\(S_\alpha\)</span> нь <span class="math inline">\(\alpha\)</span> цэгэн хэмжээстэй бүх цэгээс тогтох <span class="math inline">\(A\)</span>-гийн дэд олонлог байг. <span class="math inline">\(\alpha\)</span> нь <span class="math inline">\(A\)</span> дээрх ердийн масштабын үржигдэхүүн бол олонтаа тааралдах тул <span class="math inline">\(S_\alpha\)</span> харьцангуй том олонлог байна; <span class="math inline">\(\alpha\)</span> ховор бол <span class="math inline">\(S_\alpha\)</span> бага олонлог байна. Илүү тоон болгохын тулд <span class="math inline">\(S_\alpha\)</span> бүр өөрөө фрактал тул «хэмжээ»-г нь фрактал хэмжээсээр нь хэмжих нь зүйтэйг анзаар. Тэгэхээр <span class="math inline">\(f(\alpha)\)</span> нь <span class="math inline">\(S_\alpha\)</span>-ийн хэмжээсийг тэмдэглэе. <span class="math inline">\(f(\alpha)\)</span>-г <span class="math inline">\(A\)</span>-гийн <strong><em>мультифрактал спектр</em></strong> буюу <strong><em>масштабын индексүүдийн спектр</em></strong> гэнэ (Halsey et al.&nbsp;1986).</p>
 <p>Ойролцоогоор хэлбэл, мультифракталыг өөр өөр <span class="math inline">\(\alpha\)</span> цэгэн хэмжээстэй фракталуудын сүлжилдсэн олонлог гэж бодож болох ба <span class="math inline">\(f(\alpha)\)</span> нь тэдний харьцангуй жинг хэмжинэ. Маш их, маш бага <span class="math inline">\(\alpha\)</span> магадлал багатай тул <span class="math inline">\(f(\alpha)\)</span>-гийн хэлбэр ихэвчлэн <a href="#f11-5-6">Зураг 11.5.6</a> шиг харагдана. <span class="math inline">\(f(\alpha)\)</span>-гийн максимум утга хайрцган хэмжээс болж таардаг (Halsey et al.&nbsp;1986).</p>
 <div id="f11-5-6" class="book-figure">
-<p><img src="images/fig-11-5-6.png" class="img-fluid"></p>
+<p><img src="images/fig-11-5-6.png" loading="lazy" width="641" height="347"></p>
 <p><strong>Зураг 11.5.6.</strong></p>
 </div>
 <p>Хаосын эхлэл дээрх системүүдэд мультифракталууд <a href="./10-6.html">10.6-р хэсэгт</a> дурдсан универсал чанарын онолын илүү хүчирхэг хувилбарт хүргэнэ. Одоо универсал хэмжигдэхүүн нь ганц тоо биш, <span class="math inline">\(f(\alpha)\)</span> <em>функц</em>; иймд энэ нь хавьгүй их мэдээлэл, илүү хатуу шалгалтын боломжийг өгнө. Онолын таамаглалуудыг хаосын эхлэл дээрх олон янзын туршилтын системд шалгаж, гайхалтай амжилтад хүрсэн. Тоймыг Glazier, Libchaber (1988)-аас үз. Нөгөө талаар бидэнд мультифракталын чанд математик онол дутсаар байна; асуудлуудын хэлэлцүүлгийг Falconer (1990)-ээс үз.</p>
@@ -1283,6 +1283,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1364,7 +1380,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

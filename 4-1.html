@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1182,7 +1182,7 @@ window.Quarto = {
 <p><em>Бодолт.</em> Тойрог дээр координатыг ердийн байдлаар оноож, <span class="math inline">\(\theta = 0\)</span>-ийг «зүүн зүг» рүү чиглүүлж, <span class="math inline">\(\theta\)</span>-г цагийн зүүний эсрэг өсгөнө.</p>
 <p>Вектор орныг зурахын тулд эхлээд <span class="math inline">\(\dot\theta = 0\)</span>-ээр тодорхойлогдох үл хөдлөх цэгүүдийг олно. Эдгээр нь <span class="math inline">\(\theta^* = 0\)</span> ба <span class="math inline">\(\theta^* = \pi\)</span>. Тогтворжилтыг нь тодорхойлохдоо дээд хагас тойрогт <span class="math inline">\(\sin\theta &gt; 0\)</span> гэдгийг анзаар. Иймд <span class="math inline">\(\dot\theta &gt; 0\)</span> тул урсгал цагийн зүүний эсрэг байна. Үүнтэй адил, <span class="math inline">\(\dot\theta &lt; 0\)</span> байх доод хагас тойрогт урсгал цагийн зүүний дагуу. Иймд <a href="#f4-1-1">Зураг 4.1.1</a>-д үзүүлснээр <span class="math inline">\(\theta^* = \pi\)</span> тогтвортой, <span class="math inline">\(\theta^* = 0\)</span> тогтворгүй.</p>
 <div id="f4-1-1" class="book-figure">
-<p><img src="images/fig-4-1-1.png" class="img-fluid"></p>
+<p><img src="images/fig-4-1-1.png" loading="lazy" width="553" height="271"></p>
 <p><strong>Зураг 4.1.1.</strong></p>
 </div>
 <p>Үнэндээ энэ жишээг бид өмнө нь үзсэн; <a href="./2-1.html">2.1-р хэсэгт</a> бий. Тэнд <span class="math inline">\(\dot x = \sin x\)</span>-ийг <em>шулуун</em> дээрх вектор орон гэж үзсэн. <a href="./2-1.html#f2-1-1">Зураг 2.1.1</a>-ийг <a href="#f4-1-1">Зураг 4.1.1</a>-тэй харьцуулж, энэ системийг тойрог дээрх вектор орон гэж бодох нь хавьгүй ойлгомжтойг анзаараарай. ■</p>
@@ -1230,6 +1230,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1311,7 +1327,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

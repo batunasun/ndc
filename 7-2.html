@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1224,7 +1224,7 @@ window.Quarto = {
 <li><p>Бүх <span class="math inline">\(\mathbf x \ne \mathbf x^*\)</span>-д <span class="math inline">\(\dot V &lt; 0\)</span>. (<a href="#f7-2-1">Зураг 7.2.1</a>-д бүдүүвчээр үзүүлснээр бүх траектори <span class="math inline">\(\mathbf x^*\)</span> руу «уруудан» урсана.)</p></li>
 </ol>
 <div id="f7-2-1" class="book-figure">
-<p><img src="images/fig-7-2-1.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-1.png" loading="lazy" width="333" height="268"></p>
 <p><strong>Зураг 7.2.1.</strong></p>
 </div>
 <p>Тэгвэл <span class="math inline">\(\mathbf x^*\)</span> глобал асимптот тогтвортой: бүх анхны нөхцөлд <span class="math inline">\(t \to \infty\)</span> үед <span class="math inline">\(\mathbf x(t) \to \mathbf x^*\)</span>. Тухайлбал, систем битүү орбитгүй. (Баталгааг Jordan, Smith 1987-оос үз.)</p>
@@ -1244,7 +1244,7 @@ window.Quarto = {
 </div>
 <p><em>Баталгаа.</em> Бүхэлдээ <span class="math inline">\(R\)</span> мужид орших <span class="math inline">\(C\)</span> битүү орбит байсан гэе. <span class="math inline">\(A\)</span> нь <span class="math inline">\(C\)</span>-ийн доторх муж байг (<a href="#f7-2-2">Зураг 7.2.2</a>).</p>
 <div id="f7-2-2" class="book-figure">
-<p><img src="images/fig-7-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-2.png" loading="lazy" width="585" height="370"></p>
 <p><strong>Зураг 7.2.2.</strong></p>
 </div>
 <p>Тэгвэл Гриний теоремоор</p>
@@ -1313,6 +1313,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1394,7 +1410,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1178,14 +1178,14 @@ window.Quarto = {
 
 <p><strong><em>Хязгаарын цикл</em></strong> гэдэг нь тусгаарлагдсан битүү траектори юм. <em>Тусгаарлагдсан</em> гэдэг нь хөрш траекториуд битүү биш гэсэн үг; тэд хязгаарын цикл рүү эсвэл түүнээс холдон мушгирна (<a href="#f7-0-1">Зураг 7.0.1</a>).</p>
 <div id="f7-0-1" class="book-figure">
-<p><img src="images/fig-7-0-1.png" class="wide img-fluid"></p>
+<p><img src="images/fig-7-0-1.png" class="wide" loading="lazy" width="1456" height="342"></p>
 <p><strong>Зураг 7.0.1.</strong></p>
 </div>
 <p>Хөрш бүх траектори хязгаарын цикл рүү дөхвөл хязгаарын циклийг <strong><em>тогтвортой</em></strong> буюу <em>татагч</em> гэнэ. Эс бөгөөс хязгаарын цикл <strong><em>тогтворгүй</em></strong>, эсвэл онцгой тохиолдолд <strong><em>хагас тогтвортой</em></strong> байна.</p>
 <p>Тогтвортой хязгаарын циклүүд шинжлэх ухаанд маш чухал: тэд <em>өөрөө өөрийгөө тэтгэх хэлбэлзэлтэй</em> системийг загварчилна. Өөрөөр хэлбэл, эдгээр систем гадны үелэх хүчгүйгээр ч хэлбэлзэнэ. Тоо томшгүй олон жишээнээс цөөхнийг дурдвал: зүрхний цохилт; хэмнэл үүсгэгч нейроны үелэх идэвхжил; хүний биеийн температур, даавар ялгаралтын өдрийн хэмнэл; аяндаа хэлбэлздэг химийн урвал; гүүр, онгоцны далавчны аюултай өөрөө өдөөгдөх чичирхийлэл. Тохиолдол бүрд тодорхой үе, хэлбэр, далайцтай стандарт хэлбэлзэл байдаг. Системийг бага зэрэг хөндвөл үргэлж стандарт цикл рүүгээ буцна.</p>
 <p>Хязгаарын цикл бол мөн чанараараа шугаман бус үзэгдэл; шугаман системд гарах боломжгүй. Мэдээж <span class="math inline">\(\dot{\mathbf x} = A\mathbf x\)</span> шугаман систем битүү орбиттой байж болно, гэхдээ тэдгээр <em>тусгаарлагдсан</em> биш: <span class="math inline">\(\mathbf x(t)\)</span> үелэх шийд бол дурын <span class="math inline">\(c \ne 0\)</span> тогтмолд <span class="math inline">\(c\mathbf x(t)\)</span> мөн үелэх шийд. Иймд <span class="math inline">\(\mathbf x(t)\)</span> битүү орбитуудын нэг параметрт бүлээр хүрээлэгдсэн байна (<a href="#f7-0-2">Зураг 7.0.2</a>).</p>
 <div id="f7-0-2" class="book-figure">
-<p><img src="images/fig-7-0-2.png" class="img-fluid"></p>
+<p><img src="images/fig-7-0-2.png" loading="lazy" width="485" height="485"></p>
 <p><strong>Зураг 7.0.2.</strong></p>
 </div>
 <p>Иймээс шугаман хэлбэлзлийн далайцыг бүхэлд нь анхны нөхцөл тодорхойлно; далайцад гарсан өчүүхэн хөндөлт ч үүрд үлдэнэ. Харин хязгаарын циклийн хэлбэлзлийг системийн өөрийнх нь бүтэц тодорхойлдог.</p>
@@ -1225,6 +1225,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1306,7 +1322,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

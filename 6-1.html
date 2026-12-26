@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1191,13 +1191,13 @@ window.Quarto = {
 \]</span></p>
 <p>энд <span class="math inline">\(f_1\)</span>, <span class="math inline">\(f_2\)</span> өгөгдсөн функцүүд. Энэ системийг вектор тэмдэглэгээгээр илүү товчоор <span class="math inline">\(\dot{\mathbf x} = \mathbf f(\mathbf x)\)</span> гэж бичиж болно, энд <span class="math inline">\(\mathbf x = (x_1, x_2)\)</span>, <span class="math inline">\(\mathbf f(\mathbf x) = (f_1(\mathbf x), f_2(\mathbf x))\)</span>. Энд <span class="math inline">\(\mathbf x\)</span> нь фазын хавтгайн цэгийг, <span class="math inline">\(\dot{\mathbf x}\)</span> нь тэр цэг дэх хурдны векторыг илэрхийлнэ. Вектор орны дагуу урсахдаа фазын цэг <span class="math inline">\(\mathbf x(t)\)</span> шийдийг зурах бөгөөд энэ нь фазын хавтгайгаар мушгирах траекторид харгалзана (<a href="#f6-1-1">Зураг 6.1.1</a>).</p>
 <div id="f6-1-1" class="book-figure">
-<p><img src="images/fig-6-1-1.png" class="img-fluid"></p>
+<p><img src="images/fig-6-1-1.png" loading="lazy" width="432" height="170"></p>
 <p><strong>Зураг 6.1.1.</strong></p>
 </div>
 <p>Мөн цэг бүр анхны нөхцөл болж чадах тул бүхэл фазын хавтгай траекториудаар дүүрсэн байна.</p>
 <p>Шугаман бус системийн траекторийг аналитикаар олох найдвар ихэвчлэн байдаггүй. Ил томьёо байсан ч их төвөгтэй тул төдийлөн ойлголт өгдөггүй. Оронд нь бид шийдүүдийн <em>чанарын</em> төлөв байдлыг тодорхойлохыг хичээнэ. Бидний зорилго бол системийн фазын зургийг шууд <span class="math inline">\(\mathbf f(\mathbf x)\)</span>-ийн чанараас олох явдал. Маш олон янзын фазын зураг байж болно; нэг жишээг <a href="#f6-1-2">Зураг 6.1.2</a>-т үзүүлэв.</p>
 <div id="f6-1-2" class="book-figure">
-<p><img src="images/fig-6-1-2.png" class="wide img-fluid"></p>
+<p><img src="images/fig-6-1-2.png" class="wide" loading="lazy" width="1005" height="504"></p>
 <p><strong>Зураг 6.1.2.</strong></p>
 </div>
 <p>Фазын зургийн хамгийн тод онцлогууд нь:</p>
@@ -1229,14 +1229,14 @@ window.Quarto = {
 <p><em>Бодолт.</em> Эхлээд <span class="math inline">\(\dot x = 0\)</span>, <span class="math inline">\(\dot y = 0\)</span>-ийг зэрэг бодож үл хөдлөх цэгийг олно. Цорын ганц шийд нь <span class="math inline">\((x^*, y^*) = (-1, 0)\)</span>. Тогтворжилтыг нь тодорхойлохдоо <span class="math inline">\(\dot y = -y\)</span>-ийн шийд <span class="math inline">\(y(t) = y_0e^{-t}\)</span> тул <span class="math inline">\(t \to \infty\)</span> үед <span class="math inline">\(y(t) \to 0\)</span> болохыг анзаарна. Иймд <span class="math inline">\(e^{-y} \to 1\)</span> тул урт хугацаанд <span class="math inline">\(x\)</span>-ийн тэгшитгэл <span class="math inline">\(\dot x \approx x + 1\)</span> болно; энэ нь экспоненциалаар өсөх шийдтэй тул үл хөдлөх цэг тогтворгүй гэж бодогдоно. Үнэндээ <span class="math inline">\(x\)</span> тэнхлэг дээрх анхны нөхцөлөөр хязгаарлавал <span class="math inline">\(y_0 = 0\)</span> тул бүх хугацаанд <span class="math inline">\(y(t) = 0\)</span>. Иймд <span class="math inline">\(x\)</span> тэнхлэг дээрх урсгалыг яг <span class="math inline">\(\dot x = x + 1\)</span> захирна. Тиймээс үл хөдлөх цэг тогтворгүй.</p>
 <p>Фазын зургийг зурахад <span class="math inline">\(\dot x = 0\)</span> эсвэл <span class="math inline">\(\dot y = 0\)</span> байх муруйгаар тодорхойлогдох <strong><em>тэг изоклинуудыг</em></strong> (nullcline) зурах нь тустай. Тэг изоклин урсгал яг хэвтээ эсвэл яг босоо байх газрыг заана (<a href="#f6-1-3">Зураг 6.1.3</a>). Жишээлбэл, <span class="math inline">\(\dot y = 0\)</span> байх газарт урсгал хэвтээ бөгөөд <span class="math inline">\(\dot y = -y\)</span> тул энэ нь <span class="math inline">\(y = 0\)</span> шулуун дээр болно. Энэ шулууны дагуу <span class="math inline">\(\dot x = x + 1 &gt; 0\)</span> буюу <span class="math inline">\(x &gt; -1\)</span> үед урсгал баруун тийш байна.</p>
 <div id="f6-1-3" class="book-figure">
-<p><img src="images/fig-6-1-3.png" class="wide img-fluid"></p>
+<p><img src="images/fig-6-1-3.png" class="wide" loading="lazy" width="900" height="579"></p>
 <p><strong>Зураг 6.1.3.</strong></p>
 </div>
 <p>Үүнтэй адил, <a href="#f6-1-3">Зураг 6.1.3</a>-т үзүүлсэн муруй дээр <span class="math inline">\(\dot x = x + e^{-y} = 0\)</span> тул урсгал босоо. <span class="math inline">\(y &gt; 0\)</span> байх дээд хэсэгт <span class="math inline">\(\dot y &lt; 0\)</span> тул урсгал доош чиглэнэ.</p>
 <p>Тэг изоклинууд хавтгайг <span class="math inline">\(\dot x\)</span>, <span class="math inline">\(\dot y\)</span> янз бүрийн тэмдэгтэй мужуудад бас хуваана. Ердийн зарим векторыг <a href="#f6-1-3">Зураг 6.1.3</a>-т зурсан. Одоог хүртэл олсон хязгаарлагдмал мэдээлэлтэй ч <a href="#f6-1-3">Зураг 6.1.3</a> урсгалын ерөнхий зургийн сайн ойлголт өгнө.</p>
 <p>Одоо бодлогыг компьютерээр гүйцээе. <a href="#f6-1-4">Зураг 6.1.4</a>-т чиглэлийн орныг хэрчмүүдээр заасан бөгөөд хэдэн траекторийг үзүүлэв. Траекториуд үргэлж локал налууг дагаж байгааг анзаар. Үл хөдлөх цэг эмээлийн цэгийн шугаман бус хувилбар болох нь одоо харагдаж байна. ■</p>
 <div id="f6-1-4" class="book-figure">
-<p><img src="images/fig-6-1-4.png" class="img-fluid"></p>
+<p><img src="images/fig-6-1-4.png" loading="lazy" width="737" height="565"></p>
 <p><strong>Зураг 6.1.4.</strong></p>
 </div>
 </div>
@@ -1276,6 +1276,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1357,7 +1373,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

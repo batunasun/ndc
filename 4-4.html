@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f937210e03fe036a20aa5e3af38608b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0fc751e236a65392406ed0135e141129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a4469af8cef488df92266e5ccc221e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9e3577b38e1dc5c1691bd453209d2ee5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1178,7 +1178,7 @@ window.Quarto = {
 
 <p>Одоо жигд бус осцилляторын энгийн механик жишээ болох тогтмол эргүүлэх моментоор хөтлөгдсөн хэт замхралтай дүүжинг авч үзье. <span class="math inline">\(\theta\)</span> нь дүүжин ба доош чиглэсэн босоо шулууны хоорондох өнцөг бөгөөд цагийн зүүний эсрэг өснө гэе (<a href="#f4-4-1">Зураг 4.4.1</a>).</p>
 <div id="f4-4-1" class="book-figure">
-<p><img src="images/fig-4-4-1.png" class="img-fluid"></p>
+<p><img src="images/fig-4-4-1.png" loading="lazy" width="444" height="443"></p>
 <p><strong>Зураг 4.4.1.</strong></p>
 </div>
 <p>Тэгвэл Ньютоны хуулиас</p>
@@ -1206,12 +1206,12 @@ bL^2\dot\theta + mgL\sin\theta = \Gamma \tag{2}
 <p>энд <span class="math inline">\(\theta' = d\theta/d\tau\)</span>.</p>
 <p><span class="math inline">\(\gamma\)</span> хэмжээсгүй бүлэг нь гаднын моментыг хүндийн хүчний хамгийн их моментод харьцуулсан харьцаа. <span class="math inline">\(\gamma &gt; 1\)</span> бол хүндийн хүчний момент гаднын моментыг хэзээ ч тэнцүүлж чадахгүй тул <em>дүүжин тасралтгүй эргэлдэнэ</em>. Хүндийн хүч нэг талд нь гаднын моментод тусалж, нөгөө талд нь эсэргүүцдэг тул эргэлтийн хурд жигд бус (<a href="#f4-4-2">Зураг 4.4.2</a>).</p>
 <div id="f4-4-2" class="book-figure">
-<p><img src="images/fig-4-4-2.png" class="img-fluid"></p>
+<p><img src="images/fig-4-4-2.png" loading="lazy" width="575" height="445"></p>
 <p><strong>Зураг 4.4.2.</strong></p>
 </div>
 <p><span class="math inline">\(\gamma \to 1^+\)</span> үед дүүжин удаан талдаа <span class="math inline">\(\theta = \pi/2\)</span>-ийг давж өгсөхөд улам их хугацаа зарцуулна. <span class="math inline">\(\gamma = 1\)</span> үед <span class="math inline">\(\theta^* = \pi/2\)</span> дээр үл хөдлөх цэг гарч ирж, <span class="math inline">\(\gamma &lt; 1\)</span> үед хоёр болж салаална (<a href="#f4-4-3">Зураг 4.4.3</a>). Физикийн үүднээс хоёр тэнцвэрийн байрлалын доод талынх нь тогтвортой болох нь ойлгомжтой.</p>
 <div id="f4-4-3" class="book-figure">
-<p><img src="images/fig-4-4-3.png" class="img-fluid"></p>
+<p><img src="images/fig-4-4-3.png" loading="lazy" width="326" height="399"></p>
 <p><strong>Зураг 4.4.3.</strong></p>
 </div>
 <p><span class="math inline">\(\gamma\)</span> буурахад хоёр үл хөдлөх цэг бие биеэсээ холдоно. Эцэст нь <span class="math inline">\(\gamma = 0\)</span> үед гаднын момент алга болж, оройд тогтворгүй (урвуу дүүжин), ёроолд тогтвортой тэнцвэр байна.</p>
@@ -1250,6 +1250,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Энгийн бодлого (p…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул нөхцөлийг дараагийн бодлого, гарчиг хүртэл цуглуулна.
@@ -1331,7 +1347,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
